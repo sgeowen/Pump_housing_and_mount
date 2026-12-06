@@ -1,10 +1,10 @@
 # Pump Housing & Mount — 10-Unit 3D CAD Pro
 
-Interactive browser-based 3D CAD viewer, 1D hydraulic simulator, spatial clash analyzer, 2D parametric engineering drawings studio (SVG / DXF / 1:1 PDF / Cut-List CSV), and live BOM tracker for the **ELDON MAS0504021R1021 (RAL 1021 Safety Yellow)** 10-unit peristaltic pump manifold — and its upcoming **41×41 mm Unistrut brick wall mount & chain-suspended barrel assembly**.
+Interactive 3D CAD viewer, 1D hydraulic simulator, spatial clash analyzer, 2D parametric engineering drawings studio (SVG / DXF / 1:1 PDF / Cut-List CSV), and live BOM tracker for the **ELDON MAS0504021R1021 (RAL 1021 Safety Yellow)** 10-unit peristaltic pump manifold — and its upcoming **41×41 mm Unistrut brick wall mount & chain-suspended barrel assembly**.
 
-- **Live 3D Viewer (GitHub Pages):** https://sgeowen.github.io/Pump_housing_and_mount/
+- **[Launch 3D CAD Viewer (`pump-housing-cad.html`)](https://sgeowen.github.io/Pump_housing_and_mount/pump-housing-cad.html)**
+- **Works everywhere:** `pump-housing-cad.html` is bundled as a self-contained single HTML file from the modular `src/` codebase — it opens directly on GitHub Pages **and** via local double-click (`file://`) with no build tools or local server required.
 - **Units:** Strict metric (`1 Three.js unit = 1 mm`)
-- **Zero-build deployment:** Pure native ES modules + CSS served directly from `main` on GitHub Pages.
 
 ---
 
@@ -18,15 +18,15 @@ Interactive browser-based 3D CAD viewer, 1D hydraulic simulator, spatial clash a
 
 ---
 
-## Local Development & Preview
+## Opening & Developing Locally
 
-Because the viewer uses native ES modules (`<script type="module" src="./src/main.js">`), serve the repository over HTTP rather than opening `index.html` directly via `file://`:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000` in your browser. No `npm install` or build step is required.
+- **Quick open (no server needed):** Double-click `pump-housing-cad.html` directly in any modern browser.
+- **Rebuilding after editing `src/` or `styles/cad.css`:**
+  ```bash
+  node scripts/build.mjs
+  # or: npm run build
+  ```
+  (Uses built-in Node.js modules only — no `npm install` required.)
 
 ### Keyboard Controls
 
@@ -44,24 +44,27 @@ Then open `http://localhost:8000` in your browser. No `npm install` or build ste
 ## Project Structure
 
 ```text
-├── index.html                   # App shell (HUD, sidebar, drawers, modals, Three.js importmap)
-├── styles/cad.css               # Custom CAD UI, slider, scrollbar, SVG & 1:1 print styles
+├── pump-housing-cad.html          # Self-contained built 3D CAD viewer (GitHub Pages + file:// ready)
+├── scripts/build.mjs              # Zero-dependency Node.js bundler (src/ + styles/ -> pump-housing-cad.html)
+├── package.json                   # Convenience "build" script (zero dependencies)
+├── styles/cad.css                 # Responsive Vanilla CSS industrial CAD design system
 ├── src/
-│   ├── main.js                  # Entrypoint, Three.js setup, post-processing, animation loop
-│   ├── config/constants.js      # Locked metric dimensions (M), unit palette, fluid properties
-│   ├── state/appState.js        # Reactive UI state, sim state, routingData & shared scene ctx
-│   ├── three/                   # Procedural PBR textures, materials, geometries & camera helpers
-│   ├── scene/                   # Modular 3D assemblies (enclosure, pumps, wells, hardware, piping, wiring, dims)
-│   ├── analysis/clashCheck.js   # Spatial-hash tube clearance & clash checker
-│   ├── simulation/hydraulics.js # 1D Darcy-Weisbach hydraulic solver & live flow UI
+│   ├── template.html              # Source HTML shell used by scripts/build.mjs
+│   ├── main.js                    # Entrypoint, Three.js setup, animation loop, window.__CAD_PRO__
+│   ├── config/constants.js        # Locked metric dimensions (M), unit palette, fluid properties
+│   ├── state/appState.js          # Reactive UI state, sim state, routingData & shared scene ctx
+│   ├── three/                     # Procedural PBR textures, materials, geometries, camera & lazy PostFX
+│   ├── scene/                     # Modular 3D assemblies (enclosure, pumps, wells, hardware, piping, wiring, dims)
+│   ├── analysis/clashCheck.js     # Spatial-hash tube clearance & clash checker
+│   ├── simulation/hydraulics.js   # 1D Darcy-Weisbach hydraulic solver & live flow UI
 │   ├── drawings/drawingsStudio.js # Parametric 2D SVG / DXF / 1:1 PDF / CSV studio
-│   ├── bom/bomTracker.js        # Live BOM tracker & CSV export
-│   └── ui/controls.js           # DOM event bindings, sliders & keyboard navigation
+│   ├── bom/bomTracker.js          # Live BOM tracker & CSV export
+│   └── ui/controls.js             # DOM event bindings, sliders & keyboard navigation
 ├── docs/
-│   ├── ARCHITECTURE.md          # Module architecture & coordinate conventions
-│   ├── WALL_MOUNT_SPEC.md       # Spec for upcoming 41×41 mm Unistrut brick wall mount & hanging barrels
-│   └── ROADMAP.md               # Phased delivery roadmap
-└── .github/                     # Pull request & issue templates
+│   ├── ARCHITECTURE.md            # Module architecture & coordinate conventions
+│   ├── WALL_MOUNT_SPEC.md         # Spec for upcoming 41×41 mm Unistrut brick wall mount & hanging barrels
+│   └── ROADMAP.md                 # Phased delivery roadmap
+└── .github/                       # Pull request & issue templates
 ```
 
 ---

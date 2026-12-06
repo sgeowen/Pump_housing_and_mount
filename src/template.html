@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ELDON MAS0504021R1021 — 10-Unit Pump Housing 3D CAD Pro</title>
+  <meta name="description" content="Interactive 3D CAD viewer, 1D hydraulic simulator, spatial clash analyzer, 2D parametric SVG/DXF drawings studio, and live BOM tracker for the ELDON MAS0504021R1021 10-unit peristaltic pump enclosure." />
+  <link rel="icon" href="data:," />
+
+  <!-- Inter & JetBrains Mono Fonts (non-blocking, graceful system fallback if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <!-- Three.js 0.160.0 ES Module Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="./styles/cad.css" />
+</head>
+<body>
+  <!-- 3D WebGL Viewport -->
+  <main id="viewport" aria-label="3D CAD Viewport"></main>
+
+  <!-- Hidden Print Container for 1:1 Engineering PDF Output -->
+  <div id="print-sheet-container" class="hidden"></div>
+
+  <!-- Top Navigation & Action Bar -->
+  <nav id="cad-topbar" class="cad-topbar" aria-label="CAD Controls">
+    <div class="cad-brand">
+      <span class="cad-brand-swatch" aria-hidden="true"></span>
+      <div class="cad-brand-text">
+        <div class="cad-brand-row">
+          <h1 class="cad-title">ELDON MAS0504021R1021 &mdash; 10-Unit CAD Pro</h1>
+          <span id="hud-fit-badge" class="cad-badge-fit">DOOR +21.5 mm</span>
+        </div>
+        <p class="cad-subtitle">RAL 1021 &bull; Barbed 3&times;5 Silicone &bull; 20 Pumps &bull; 10 DN25 Wells &bull; 1D Hydraulics</p>
+      </div>
+    </div>
+
+    <div class="cad-toolbar">
+      <button id="btn-clash-pill" type="button" title="Jump to clash or inspect barb corridor" class="tb-btn tb-btn-status is-ok">
+        <span id="clash-dot" class="status-dot"></span>
+        <span id="clash-pill-text">0 CLASHES</span>
+      </button>
+      <button id="btn-open-drawings" type="button" class="tb-btn">Drawings / DXF</button>
+      <button id="btn-toggle-flow" type="button" class="tb-btn">Flow Sim</button>
+      <button id="btn-toggle-bom" type="button" class="tb-btn">
+        <span>BOM</span>
+        <span id="bom-pill-count" class="tb-pill-count">0/26</span>
+      </button>
+      <button id="btn-toggle-3ddims" type="button" class="tb-btn is-active">Hide Dims</button>
+      <button id="btn-toggle-details" type="button" class="tb-btn is-active">Hide UI</button>
+    </div>
+  </nav>
+
+  <!-- Left Live Telemetry Strip -->
+  <header id="details-hud" class="cad-hud">
+    <div class="hud-metrics-grid">
+      <div class="hud-cell">
+        <div class="hud-label">Cabinet</div>
+        <div class="hud-value yellow">500&times;400&times;210</div>
+        <div class="hud-sub">IP66 RAL1021</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Int. Tube</div>
+        <div id="hud-tube-len" class="hud-value emerald">0.0 m</div>
+        <div id="hud-tube-type" class="hud-sub">3&times;5 Sil + Barbs</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Clearance</div>
+        <div id="hud-headroom" class="hud-value cyan">60.0 mm</div>
+        <div id="hud-min-clear" class="hud-sub">Min Tube --</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Avg Fill &Delta;P</div>
+        <div id="hud-dp" class="hud-value cyan">-- kPa</div>
+        <div id="hud-flow-q" class="hud-sub">-- mL/min</div>
+      </div>
+    </div>
+
+    <!-- Pressure/Velocity Heatmap Legend (visible when heatmap active) -->
+    <div id="heatmap-legend" class="heatmap-legend hidden">
+      <div class="heatmap-legend-head">
+        <span id="heatmap-legend-title" class="heatmap-legend-title">Pressure Drop (&Delta;P)</span>
+        <span id="heatmap-legend-range" class="heatmap-legend-range">0.0 &rarr; 12.0 kPa</span>
+      </div>
+      <div class="heatmap-bar"></div>
+    </div>
+  </header>
+
+  <!-- Right Scrollable CAD Inspector Sidebar -->
+  <aside id="details-sidebar" class="cad-sidebar cad-scroll" aria-label="CAD Inspector">
+
+    <!-- 1. BARB PIPING ARCHITECTURE & ROUTING -->
+    <details class="cad-section" open>
+      <summary>
+        <span>Barb Piping &amp; Routing (10-Unit)</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-2">
+          <button data-arch="left_right" type="button" class="cad-btn arch-btn is-active-emerald">
+            <div class="arch-title">Up Left / Down Right</div>
+            <div class="arch-sub">12.6mm Pitch + Corridors</div>
+          </button>
+          <button data-arch="rear_chase" type="button" class="cad-btn arch-btn">
+            <div class="arch-title">Option B+C: Rear Chase</div>
+            <div class="arch-sub">2-Row Stagger Void</div>
+          </button>
+          <button data-arch="thru_deck" type="button" class="cad-btn arch-btn">
+            <div class="arch-title">Option A: Thru-Deck</div>
+            <div class="arch-sub">Shortest (-65% Tube)</div>
+          </button>
+          <button data-arch="side_risers" type="button" class="cad-btn arch-btn">
+            <div class="arch-title">5L / 5R Side Risers</div>
+            <div class="arch-sub">16mm Staggered Brackets</div>
+          </button>
+        </div>
+        <div id="arch-notes" class="info-note">
+          Row-matched pump mapping (Rear&rarr;Rear, Mid&rarr;Mid, Front&rarr;Front). Staggered 3-tier under-deck Z-alleys (Y=188..212 mm) + 12.6 mm wall clip pitch give zero crossings and 14+ mm sensor air gap. All joins use 4 mm stepped barbs.
+        </div>
+        <div class="grid-2">
+          <button data-tubing="silicone" type="button" class="cad-btn tubing-btn is-active">3&times;5 Silicone + Barbs</button>
+          <button data-tubing="pu" type="button" class="cad-btn tubing-btn">4&times;2.5 PU + Barbs</button>
+        </div>
+        <div id="clash-summary-box" class="clash-box">
+          <span id="clash-summary-text">Clash Check: 0 clashes (clear)</span>
+          <label class="clash-marker-toggle">
+            <input id="chk-clash-markers" type="checkbox" checked />
+            <span>Markers</span>
+          </label>
+        </div>
+      </div>
+    </details>
+
+    <!-- 2. CAMERA PRESETS -->
+    <details class="cad-section" open>
+      <summary>
+        <span>Camera Presets</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-2">
+          <button data-cam="front34" type="button" class="cad-btn cam-btn">Cabinet Front 3/4</button>
+          <button data-cam="pvcdetail" type="button" class="cad-btn cam-btn">DN25 Wells &amp; Water</button>
+          <button data-cam="leftup" type="button" class="cad-btn cam-btn">Left UP &amp; Sensors</button>
+          <button data-cam="rightdown" type="button" class="cad-btn cam-btn">Right DOWN Barbs</button>
+          <button data-cam="barbs" type="button" class="cad-btn cam-btn">Under-Deck Alleys</button>
+          <button data-cam="basement" type="button" class="cad-btn cam-btn">Basement Manifold</button>
+          <button data-cam="walltool" type="button" class="cad-btn cam-btn">90&deg; 5.5 mm Tool</button>
+          <button data-cam="rearwire" type="button" class="cad-btn cam-btn">Rear Wire Harness</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- 3. VISUAL FIDELITY, HEATMAP & SECTION CUTS -->
+    <details class="cad-section">
+      <summary>
+        <span>Visual Fidelity &amp; Section Cut</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div>
+          <div class="field-label">Viewport Shading Mode</div>
+          <div class="grid-3">
+            <button data-shade="pbr" type="button" class="cad-btn shade-btn is-active">Photoreal PBR</button>
+            <button data-shade="cad" type="button" class="cad-btn shade-btn">CAD Edges</button>
+            <button data-shade="clay" type="button" class="cad-btn shade-btn">Tech Clay</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Tube Color / Hydraulic Overlay</div>
+          <div class="grid-3">
+            <button data-heat="unit" type="button" class="cad-btn heat-btn is-active">Unit Color</button>
+            <button data-heat="pressure" type="button" class="cad-btn heat-btn">Pressure &Delta;P</button>
+            <button data-heat="velocity" type="button" class="cad-btn heat-btn">Velocity v</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <label class="toggle-row">
+            <span>2K Soft Shadows</span>
+            <input id="chk-shadows" type="checkbox" checked />
+          </label>
+          <label class="toggle-row" title="GPU-intensive ambient occlusion & bloom">
+            <span>GTAO + Bloom</span>
+            <input id="chk-postfx" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span>Interactive Section Cut</span>
+            <button id="btn-reset-clip" type="button" class="link-btn">Reset</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>X Cut</span><span id="val-clip-x">Off</span></div>
+            <input id="sl-clip-x" type="range" min="-210" max="210" step="2" value="210" class="cad-slider cad-slider-rose" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Y Cut</span><span id="val-clip-y">Off</span></div>
+            <input id="sl-clip-y" type="range" min="0" max="510" step="2" value="510" class="cad-slider cad-slider-rose" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Z Cut</span><span id="val-clip-z">Off</span></div>
+            <input id="sl-clip-z" type="range" min="0" max="220" step="2" value="220" class="cad-slider cad-slider-rose" />
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 4. UNIT TRACER & INSPECTION -->
+    <details class="cad-section">
+      <summary>
+        <span>Unit Tracer &amp; Inspection</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div>
+          <div class="field-label">Isolate Single Unit (U1&ndash;U10)</div>
+          <div id="unit-tracer-bar" class="grid-6"></div>
+        </div>
+        <label class="toggle-row"><span>Wall Slotted Silicone Clips</span><input id="chk-hose-guides" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Spring Bend-Guards &amp; Barb Clamps</span><input id="chk-springs" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>3-Sub-Loom Rear Wire Harness</span><input id="chk-wiring" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Physics Flow Pulses</span><input id="chk-pulses" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>X-Ray DN25 PVC Wells (Water + Floats)</span><input id="chk-pvc-xray" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Transparent Pump Heads (Rotors)</span><input id="chk-head-xray" type="checkbox" /></label>
+        <label class="toggle-row"><span>Deck X-Ray (30% See Inside)</span><input id="chk-deck-xray" type="checkbox" /></label>
+        <label class="toggle-row"><span>Test Ratchet Fit Ghost (Rear Row)</span><input id="chk-ratchet-ghost" type="checkbox" /></label>
+        <label class="toggle-row"><span>Wall-Mounted 90&deg; 5.5 mm Ratchet</span><input id="chk-wall-tool" type="checkbox" checked /></label>
+      </div>
+    </details>
+
+    <!-- 5. 3D METRIC DIMENSIONS FILTER -->
+    <details class="cad-section">
+      <summary>
+        <span>3D Metric Dimensions Filter</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-3">
+          <button data-dim="all" type="button" class="cad-btn dim-btn is-active-amber">All Dims</button>
+          <button data-dim="cabinet" type="button" class="cad-btn dim-btn">Cabinet</button>
+          <button data-dim="rails" type="button" class="cad-btn dim-btn">DIN Rails</button>
+          <button data-dim="decks" type="button" class="cad-btn dim-btn">Decks &amp; Door</button>
+          <button data-dim="pvc" type="button" class="cad-btn dim-btn">PVC &amp; M10</button>
+          <button data-dim="pumps" type="button" class="cad-btn dim-btn">Pumps &amp; Barbs</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- 6. RAL 1021 ENCLOSURE & CALIBRATION SLIDERS -->
+    <details class="cad-section">
+      <summary>
+        <span>RAL 1021 Enclosure &amp; Sliders</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-3">
+          <button data-enc="xray" type="button" class="cad-btn enc-btn is-active-amber">X-Ray Yellow</button>
+          <button data-enc="solid" type="button" class="cad-btn enc-btn">Solid Yellow</button>
+          <button data-enc="hidden" type="button" class="cad-btn enc-btn">Hide Shell</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Door Swing</span><span id="val-door">110&deg;</span></div>
+          <input id="sl-door" type="range" min="0" max="135" step="1" value="110" class="cad-slider cad-slider-amber" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Float Height (Knurled Nut)</span><span id="val-float">+12.0 mm</span></div>
+          <input id="sl-float" type="range" min="0" max="32" step="0.5" value="12" class="cad-slider cad-slider-amber" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Rail 1 Y (Pumps)</span><span id="val-r1">122 mm</span></div>
+          <input id="sl-r1" type="range" min="105" max="145" step="1" value="122" class="cad-slider cad-slider-emerald" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Rail 2 Y (PVC Wells)</span><span id="val-r2">294 mm</span></div>
+          <input id="sl-r2" type="range" min="272" max="318" step="1" value="294" class="cad-slider" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Rail 3 Y (Top Clips)</span><span id="val-r3">452 mm</span></div>
+          <input id="sl-r3" type="range" min="425" max="466" step="1" value="452" class="cad-slider cad-slider-orange" />
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <!-- 1D Hydraulic Flow Simulation Drawer -->
+  <section id="flow-drawer" class="cad-drawer hidden" aria-label="1D Hydraulic Flow Simulator">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">1D Hydraulic Flow &amp; Well Simulator</h2>
+        <p class="drawer-sub">Darcy&ndash;Weisbach + Barb K-Losses &bull; Live DN25 Levels &amp; M10 Trip</p>
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-sim-play" type="button" class="tb-btn is-active">Pause</button>
+        <button id="btn-close-flow" type="button" class="tb-btn">Close</button>
+      </div>
+    </div>
+
+    <div class="drawer-controls">
+      <div class="grid-3">
+        <button data-simmode="auto" type="button" class="cad-btn simmode-btn is-active">Auto Cycle</button>
+        <button data-simmode="continuous" type="button" class="cad-btn simmode-btn">Continuous</button>
+        <button data-simmode="manual" type="button" class="cad-btn simmode-btn">Manual Fill</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="slider-row">
+          <div class="slider-head"><span>Pump PWM</span><span id="val-pwm">80%</span></div>
+          <input id="sl-pwm" type="range" min="15" max="100" step="5" value="80" class="cad-slider" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Sim Speed</span><span id="val-simspd">4&times;</span></div>
+          <input id="sl-simspd" type="range" min="1" max="15" step="1" value="4" class="cad-slider cad-slider-amber" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="sel-fluid" class="field-label">Working Fluid</label>
+          <select id="sel-fluid" class="cad-select">
+            <option value="water">Water 20&deg;C (1.0 cP, 998 kg/m&sup3;)</option>
+            <option value="saline">Nutrient / Saline (1.25 cP, 1020)</option>
+            <option value="reagent">Viscous Reagent (5.0 cP, 1080)</option>
+          </select>
+        </div>
+        <div class="grid-2" style="align-items: end;">
+          <button id="btn-sim-reset" type="button" class="cad-btn">Drain All</button>
+          <button id="btn-sim-clear-faults" type="button" class="cad-btn">Clear Faults</button>
+        </div>
+      </div>
+
+      <div class="grid-4 font-mono-tech">
+        <div class="hud-cell"><div class="hud-label">Avg Fill &Delta;P</div><div id="sim-avg-dp" class="hud-value cyan">-- kPa</div></div>
+        <div class="hud-cell"><div class="hud-label">Max &Delta;P</div><div id="sim-max-dp" class="hud-value yellow">-- kPa</div></div>
+        <div class="hud-cell"><div class="hud-label">Reynolds Re</div><div id="sim-re" class="hud-value emerald">--</div></div>
+        <div class="hud-cell"><div class="hud-label">Trip Fill T</div><div id="sim-fill-t" class="hud-value cyan">-- s</div></div>
+      </div>
+    </div>
+
+    <div id="sim-unit-table" class="drawer-list cad-scroll"></div>
+  </section>
+
+  <!-- Interactive BOM Drawer -->
+  <section id="bom-drawer" class="cad-drawer hidden" aria-label="Bill of Materials Tracker">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">10-Unit ELDON BOM Tracker</h2>
+        <p class="drawer-sub">Live barb &amp; tube counts &bull; Click item to focus camera</p>
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-bom-csv" type="button" class="tb-btn">CSV</button>
+        <button id="btn-close-bom" type="button" class="tb-btn">Close</button>
+      </div>
+    </div>
+    <div class="drawer-controls">
+      <div class="slider-head">
+        <span>Progress: <strong id="bom-progress-text">0 / 26</strong></span>
+        <button id="btn-bom-clear" type="button" class="link-btn">Clear</button>
+      </div>
+      <div class="progress-track">
+        <div id="bom-progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <input id="bom-search" type="text" placeholder="Search barbs, silicone, RAL 1021, Kamoer..." class="cad-input" />
+    </div>
+    <div id="bom-list" class="drawer-list cad-scroll"></div>
+  </section>
+
+  <!-- Parametric Engineering Drawings Studio Modal -->
+  <div id="drawings-modal" class="drawings-modal hidden" role="dialog" aria-modal="true" aria-label="Parametric 2D Engineering Drawings Studio">
+    <div class="drawings-bar">
+      <div>
+        <h2 class="drawer-title">Parametric 2D Engineering Drawings Studio</h2>
+        <p class="drawer-sub">Live-synced to Rail Y, Float Cal &amp; Active Barb Routing &bull; True Millimeter Vector Output</p>
+      </div>
+      <div class="drawings-group">
+        <button id="btn-dl-svg" type="button" class="tb-btn">Download SVG</button>
+        <button id="btn-dl-dxf" type="button" class="tb-btn">Export DXF (CAD)</button>
+        <button id="btn-dl-csv" type="button" class="tb-btn">Cut-List CSV</button>
+        <button id="btn-print-pdf" type="button" class="tb-btn">Print / 1:1 PDF</button>
+        <button id="btn-close-drawings" type="button" class="tb-btn is-active">Close</button>
+      </div>
+    </div>
+
+    <div class="drawings-subbar">
+      <div class="drawings-group">
+        <button data-sheet="ga" type="button" class="tb-btn sheet-btn is-active">Sheet 1: General Assembly</button>
+        <button data-sheet="backplate" type="button" class="tb-btn sheet-btn">Sheet 2: 1:1 Backplate Drill</button>
+        <button data-sheet="decks" type="button" class="tb-btn sheet-btn">Sheet 3: 1:1 Decks &amp; Gland</button>
+        <button data-sheet="piping" type="button" class="tb-btn sheet-btn">Sheet 4: Barb Cut-List &amp; Schematic</button>
+      </div>
+
+      <div class="drawings-group">
+        <label class="drawings-check"><input id="drw-dims" type="checkbox" checked /><span>Dims</span></label>
+        <label class="drawings-check"><input id="drw-center" type="checkbox" checked /><span>Centerlines</span></label>
+        <label class="drawings-check"><input id="drw-table" type="checkbox" checked /><span>Hole/Cut Table</span></label>
+        <label class="drawings-check"><input id="drw-balloons" type="checkbox" checked /><span>Balloons</span></label>
+        <div class="drawings-zoom">
+          <button id="btn-drw-zout" type="button" class="tb-btn">-</button>
+          <span id="drw-zoom-lbl">100%</span>
+          <button id="btn-drw-zin" type="button" class="tb-btn">+</button>
+          <button id="btn-drw-zrst" type="button" class="tb-btn">Fit</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="drawing-svg-host" class="drawings-canvas cad-scroll"></div>
+  </div>
+
+  <!-- Bottom Keyboard Hint Bar -->
+  <div id="kb-hint" class="kb-hint">
+    <strong>Drag</strong> Orbit &bull; <strong>Scroll</strong> Zoom &bull; <strong>WASD</strong> Pan &bull; <strong>Q/E</strong> Zoom &bull; <strong>D</strong> Drawings &bull; <strong>F</strong> Flow Sim
+  </div>
+
+  <!-- Error Fallback Modal -->
+  <div id="error-modal" class="error-modal hidden">
+    <div class="error-card">
+      <h2>WebGL Initialization Error</h2>
+      <p id="error-msg"></p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

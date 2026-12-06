@@ -18,18 +18,21 @@ All 3D geometry and 2D engineering drawings use **strict millimeters** (`1 Three
 
 ---
 
-## Module Architecture
+## Module Architecture & Build Pipeline
 
-The codebase uses **native browser ES modules** with zero build step and a strictly acyclic import graph:
+Source code is organized as strictly acyclic native ES modules under `src/` paired with a zero-dependency Vanilla CSS stylesheet (`styles/cad.css`). Running `node scripts/build.mjs` (or `npm run build`) topologically bundles all modules and inlines CSS into **`pump-housing-cad.html`**, so the deliverable works identically on GitHub Pages (`https://sgeowen.github.io/Pump_housing_and_mount/pump-housing-cad.html`) and when double-clicked locally via `file://`.
 
 | Module | Responsibility |
 | :--- | :--- |
+| `src/template.html` | Source HTML shell bundled by `scripts/build.mjs` into `pump-housing-cad.html`. |
+| `scripts/build.mjs` | Zero-dependency Node.js bundler inlining `styles/cad.css` and topologically sorted `src/**/*.js`. |
 | `src/config/constants.js` | Immutable metric dimensions (`M`), `UNIT_COLORS`, `FLUIDS`, `BOM_KEY`, `BEACON_DUR`, `getPlateRearZ()`. |
 | `src/state/appState.js` | Shared mutable `state`, `sim`, `routingData`, `camLerp`, `bomState`, and runtime Three.js container `ctx`. |
 | `src/three/textures.js` | Procedural PBR `CanvasTexture` generators (zinc spangle, powder coat, brushed metal, threads, knurling, labels). |
 | `src/three/materials.js` | Shared PBR material registry (`createMaterials`), section clipping assignment, and PBR/CAD/Clay shading modes. |
 | `src/three/geometry.js` | Group disposal, CAD edge overlays, custom Lathe/Extrude geometries, nuts, and stepped barb fittings. |
-| `src/three/camera.js` | Smooth camera lerping (`flyCamera`), camera presets (`applyCameraPreset`), and BOM focus beacon (`triggerBeacon`). |
+| `src/three/camera.js` | Responsive default framing (`getDefaultCameraPose`), smooth lerping (`flyCamera`), presets & beacon. |
+| `src/three/postfx.js` | Lazy opt-in GPU post-processing (`EffectComposer`, `GTAOPass`, `UnrealBloomPass`) preventing startup stalls. |
 | `src/scene/enclosure.js` | ELDON RAL 1021 cabinet, hinged door, galvanized backplate, TS35 DIN rails, and green clip/L-bracket pairs. |
 | `src/scene/pumpShelf.js` | Nested PVC downpipe deck builder, 4×5 Kamoer pump grid coordinates, row-matched unit mapping, and Rail 1 shelf. |
 | `src/scene/pvcWells.js` | 10× DN25 hollow PVC wells, reducers, dual-barb tees, dynamic water columns, floats, and M6 calibration stacks. |
@@ -42,8 +45,8 @@ The codebase uses **native browser ES modules** with zero build step and a stric
 | `src/simulation/hydraulics.js` | 1D Darcy–Weisbach + barb K-loss solver, pressure/velocity tube heatmap, live well fill/drain physics & drawer UI. |
 | `src/drawings/drawingsStudio.js` | 4 parametric SVG sheets, DXF exporter, Cut-List CSV generator, and 1:1 print sheet renderer. |
 | `src/bom/bomTracker.js` | Live 26-item BOM calculation, `localStorage` checkbox state, search filter, click-to-focus, and CSV export. |
-| `src/ui/controls.js` | DOM event listeners for sidebar controls, drawers, drawings modal, sliders, and keyboard navigation. |
-| `src/main.js` | Scene/renderer/post-processing bootstrap, `requestAnimationFrame` loop, and `window.__CAD_PRO__` inspection API. |
+| `src/ui/controls.js` | DOM event listeners, responsive mobile sidebar collapse, sliders, and keyboard navigation. |
+| `src/main.js` | Scene/renderer bootstrap, `requestAnimationFrame` loop, and `window.__CAD_PRO__` inspection API. |
 
 ---
 
@@ -52,4 +55,5 @@ The codebase uses **native browser ES modules** with zero build step and a stric
 1. Add geometric constants to `M` in `src/config/constants.js` and toggle/parametric defaults to `state` in `src/state/appState.js`.
 2. Create `src/scene/wallMount.js` targeting `ctx.groups.wallMount` (already reserved in `ctx.groups` and added to the scene in `src/main.js`).
 3. Call `buildWallMount()` inside `rebuildAll()` in `src/scene/rebuild.js`.
-4. Add camera presets in `src/three/camera.js`, UI toggles/sliders in `index.html` + `src/ui/controls.js`, BOM rows in `src/bom/bomTracker.js`, and optional Sheet 5 drawings in `src/drawings/drawingsStudio.js`.
+4. Add camera presets in `src/three/camera.js`, UI toggles/sliders in `src/template.html` + `src/ui/controls.js`, BOM rows in `src/bom/bomTracker.js`, and optional Sheet 5 drawings in `src/drawings/drawingsStudio.js`.
+5. Run `node scripts/build.mjs` to regenerate `pump-housing-cad.html`.

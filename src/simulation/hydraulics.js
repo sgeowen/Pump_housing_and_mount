@@ -220,17 +220,17 @@ export function buildFlowDrawerTable() {
   for (let u = 0; u < M.units; u++) {
     const colHex = '#' + UNIT_COLORS[u].toString(16).padStart(6, '0');
     const row = document.createElement('div');
-    row.className = 'p-2 rounded-xl bg-slate-950/75 border border-slate-800 space-y-1.5';
+    row.className = 'sim-card';
     row.innerHTML = `
-      <div class="flex items-center justify-between gap-1.5 text-[10px]">
-        <div class="flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colHex}"></span>
-          <span class="font-bold text-slate-100">U${u + 1}</span>
-          <span id="sim-u-phase-${u}" class="px-1.5 py-0.2 rounded text-[8.5px] bg-sky-500/20 text-sky-300 border border-sky-500/35 uppercase">FILL</span>
-          <span id="sim-u-float-${u}" class="px-1.5 py-0.2 rounded text-[8.5px] bg-slate-800 text-slate-400">M10 OPEN</span>
-          <span id="sim-u-ept-${u}" class="px-1.5 py-0.2 rounded text-[8.5px] bg-emerald-500/15 text-emerald-300">EPT FLOW</span>
+      <div class="sim-card-top">
+        <div class="sim-card-tags">
+          <span class="sim-dot" style="background:${colHex}"></span>
+          <strong>U${u + 1}</strong>
+          <span id="sim-u-phase-${u}" class="sim-tag is-cyan">FILL</span>
+          <span id="sim-u-float-${u}" class="sim-tag">M10 OPEN</span>
+          <span id="sim-u-ept-${u}" class="sim-tag is-emerald">EPT FLOW</span>
         </div>
-        <select data-fault-u="${u}" class="fault-sel bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[9px] text-slate-200 outline-none">
+        <select data-fault-u="${u}" class="fault-sel">
           <option value="none">Normal</option>
           <option value="pinch">Pinched Tube</option>
           <option value="clog">Clogged Barb</option>
@@ -238,11 +238,11 @@ export function buildFlowDrawerTable() {
           <option value="stall">Pump Stall</option>
         </select>
       </div>
-      <div class="flex items-center gap-2">
-        <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
-          <div id="sim-u-bar-${u}" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-150" style="width: 30%;"></div>
+      <div class="sim-bar-row">
+        <div class="sim-bar-track">
+          <div id="sim-u-bar-${u}" class="sim-bar-fill" style="width: 30%;"></div>
         </div>
-        <span id="sim-u-metrics-${u}" class="text-[9px] text-slate-300 shrink-0 w-[165px] text-right">-- mm | -- mL/m | -- kPa</span>
+        <span id="sim-u-metrics-${u}" class="sim-metrics">-- mm | -- mL/m | -- kPa</span>
       </div>
     `;
     host.appendChild(row);
@@ -279,19 +279,17 @@ export function updateFlowDrawerLive() {
 
     ph.textContent = sim.mode === 'continuous' ? 'RECIRC' : (sim.mode === 'manual' ? 'FILL' : su.phase.toUpperCase());
     fl.textContent = su.floatTripped ? 'M10 TRIP' : 'M10 OPEN';
-    fl.className = su.floatTripped
-      ? 'px-1.5 py-0.2 rounded text-[8.5px] bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 font-bold'
-      : 'px-1.5 py-0.2 rounded text-[8.5px] bg-slate-800 text-slate-400';
+    fl.className = su.floatTripped ? 'sim-tag is-emerald' : 'sim-tag';
 
     if (su.fault === 'dry') {
       ep.textContent = 'EPT DRY!';
-      ep.className = 'px-1.5 py-0.2 rounded text-[8.5px] bg-rose-500/25 text-rose-200 border border-rose-400/60 font-bold';
+      ep.className = 'sim-tag is-rose';
     } else if (su.flowDetected) {
       ep.textContent = 'EPT FLOW';
-      ep.className = 'px-1.5 py-0.2 rounded text-[8.5px] bg-emerald-500/15 text-emerald-300';
+      ep.className = 'sim-tag is-emerald';
     } else {
       ep.textContent = 'EPT IDLE';
-      ep.className = 'px-1.5 py-0.2 rounded text-[8.5px] bg-amber-500/15 text-amber-300';
+      ep.className = 'sim-tag is-amber';
     }
   }
 }

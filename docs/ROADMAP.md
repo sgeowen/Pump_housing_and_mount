@@ -1,8 +1,9 @@
 # Project Roadmap
 
-## Phase 1 — Repository Organization & ES Module Architecture (Current PR)
-- [x] Preserve live GitHub Pages zero-build static deployment (`main` `/`).
-- [x] Refactor monolithic 4,514-line `index.html` into native ES modules (`src/`) + `styles/cad.css` with 100% functional parity.
+## Phase 1 — Repository Organization, ES Modules & Self-Contained Build (Done)
+- [x] Refactor monolithic 4,514-line HTML into 21 strictly acyclic ES modules (`src/`) + responsive Vanilla CSS (`styles/cad.css`).
+- [x] Add zero-dependency bundler (`scripts/build.mjs`) producing self-contained `pump-housing-cad.html` (works on GitHub Pages & `file://`).
+- [x] Fix mobile/tablet UI collisions, GPU PostFX startup stalls, and default full-cabinet camera framing.
 - [x] Add `README.md`, `.gitignore`, `docs/ARCHITECTURE.md`, `docs/WALL_MOUNT_SPEC.md`, and `.github/` PR & issue templates.
 - [x] Reserve `ctx.groups.wallMount` extension point for Phase 2.
 
