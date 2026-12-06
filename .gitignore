@@ -1,0 +1,23 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local CAD / export scratch files
+exports/*.dxf
+exports/*.svg
+exports/*.csv
+exports/*.pdf
+*.log
+
+# Node / Python temp artifacts (if local tooling is ever used)
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.local
