@@ -1,59 +1,24 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 import { state, sim, routingData, camLerp, ctx } from './state/appState.js';
 import { createMaterials } from './three/materials.js';
-import { applyCameraPreset } from './three/camera.js';
+import { applyCameraPreset, getDefaultCameraPose } from './three/camera.js';
 import { buildEnclosure } from './scene/enclosure.js';
 import { rebuildAll } from './scene/rebuild.js';
 import { stepFlowSim } from './simulation/hydraulics.js';
 import { buildDrawingSvg, generateDxfForSheet, generateCutListCsv } from './drawings/drawingsStudio.js';
 import { rebuildUnitTracerButtons, bindUI } from './ui/controls.js';
 
-function setupPostProcessing() {
-  try {
-    const gl = ctx.renderer.getContext();
-    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-    const gpuName = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : String(gl.getParameter(gl.RENDERER) || '');
-    const isSoft = /SwiftShader|llvmpipe|Software|Basic Render/i.test(gpuName);
-    if (isSoft) {
-      state.postFxOn = false;
-      const cb = document.getElementById('chk-postfx');
-      if (cb) cb.checked = false;
-    }
-
-    ctx.composer = new EffectComposer(ctx.renderer);
-    ctx.composer.addPass(new RenderPass(ctx.scene, ctx.camera));
-
-    ctx.gtaoPass = new GTAOPass(ctx.scene, ctx.camera, window.innerWidth, window.innerHeight);
-    ctx.gtaoPass.output = GTAOPass.OUTPUT.Default;
-    ctx.gtaoPass.updateGtaoMaterial({ radius: 20.0, distanceExponent: 1.8, thickness: 14.0, scale: 1.0, samples: 8 });
-    ctx.composer.addPass(ctx.gtaoPass);
-
-    ctx.bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.16, 0.40, 0.92);
-    ctx.composer.addPass(ctx.bloomPass);
-    ctx.composer.addPass(new OutputPass());
-    ctx.postFxSupported = true;
-  } catch (err) {
-    console.warn('Post-processing fallback to direct render:', err);
-    ctx.composer = null;
-    ctx.postFxSupported = false;
-  }
-}
-
 function init() {
   const container = document.getElementById('viewport');
   ctx.scene = new THREE.Scene();
-  ctx.scene.background = new THREE.Color(0x070b13);
+  ctx.scene.background = new THREE.Color(0x080c14);
 
+  const defCam = getDefaultCameraPose();
   ctx.camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 2, 4200);
-  ctx.camera.position.set(270, 295, 625);
+  ctx.camera.position.copy(defCam.pos);
 
   ctx.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
   ctx.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -80,7 +45,7 @@ function init() {
   pmrem.dispose();
 
   ctx.controls = new OrbitControls(ctx.camera, ctx.renderer.domElement);
-  ctx.controls.target.set(0, 240, 85);
+  ctx.controls.target.copy(defCam.target);
   ctx.controls.enableDamping = true;
   ctx.controls.dampingFactor = 0.07;
   ctx.controls.minDistance = 40;
@@ -169,7 +134,6 @@ function init() {
   rebuildUnitTracerButtons();
   rebuildAll();
   bindUI();
-  setupPostProcessing();
 
   // Expose clean read-only inspection & verification handle
   window.__CAD_PRO__ = {
@@ -317,5 +281,10 @@ function bootApp() {
     document.getElementById('error-modal').classList.remove('hidden');
   }
 }
-if (document.readyState === 'complete') bootApp();
-else window.addEventListener('load', bootApp);
+
+function scheduleBoot() {
+  requestAnimationFrame(bootApp);
+}
+
+if (document.readyState !== 'loading') scheduleBoot();
+else document.addEventListener('DOMContentLoaded', scheduleBoot);

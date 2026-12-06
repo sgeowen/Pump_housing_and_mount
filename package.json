@@ -1,0 +1,10 @@
+{
+  "name": "pump-housing-and-mount",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ELDON MAS0504021R1021 10-Unit Pump Housing & Wall Mount 3D CAD Pro",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

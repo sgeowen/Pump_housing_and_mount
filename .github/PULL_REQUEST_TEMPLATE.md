@@ -8,8 +8,9 @@
 
 ## Verification Checklist
 
-- [ ] App serves cleanly over HTTP (`python3 -m http.server 8000`) with zero browser console errors or 404s.
-- [ ] All relative ES module imports use exact case-matching paths for GitHub Pages compatibility.
+- [ ] Rebuilt `pump-housing-cad.html` via `node scripts/build.mjs` after editing `src/` or `styles/cad.css`.
+- [ ] Verified `pump-housing-cad.html` opens cleanly both via HTTP and directly from disk (`file://`) with zero browser console errors or warnings.
+- [ ] Checked desktop and mobile viewports for zero UI overlap.
 - [ ] All 4 piping architectures (`left_right`, `rear_chase`, `thru_deck`, `side_risers`) report **0 clashes**.
 - [ ] 1D Hydraulic Flow Simulator advances cleanly without errors.
 - [ ] 2D Drawings Studio renders all sheets and exports valid SVG / DXF / Cut-List CSV.

@@ -3,6 +3,7 @@ import { M, BOM_KEY } from '../config/constants.js';
 import { state, sim, routingData, bomState, ctx } from '../state/appState.js';
 import { applyShadingMode } from '../three/materials.js';
 import { flyCamera, applyCameraPreset } from '../three/camera.js';
+import { ensurePostProcessing } from '../three/postfx.js';
 import { buildPumpShelf } from '../scene/pumpShelf.js';
 import { buildPvcStack } from '../scene/pvcWells.js';
 import { buildFluidLoomingHardware } from '../scene/hardware.js';
@@ -30,9 +31,10 @@ export function rebuildUnitTracerButtons() {
   bar.innerHTML = '';
   const mkBtn = (label, val) => {
     const b = document.createElement('button');
+    b.type = 'button';
     const active = state.isolateUnit === val;
     b.textContent = label;
-    b.className = `py-1 rounded-md text-[9.5px] font-mono-tech transition border ${active ? 'bg-sky-500/25 text-sky-200 border-sky-400/60 font-bold' : 'bg-slate-900/70 text-slate-300 border-slate-700 hover:bg-slate-800'}`;
+    b.className = active ? 'cad-btn font-mono-tech is-active' : 'cad-btn font-mono-tech';
     b.addEventListener('click', () => {
       state.isolateUnit = val;
       rebuildUnitTracerButtons();
@@ -59,24 +61,46 @@ export function bindUI() {
   const bomDrawer = document.getElementById('bom-drawer');
   const flowDrawer = document.getElementById('flow-drawer');
   const drawModal = document.getElementById('drawings-modal');
+  const sidebar = document.getElementById('details-sidebar');
+  const kbHint = document.getElementById('kb-hint');
+  const toggleBtn = document.getElementById('btn-toggle-details');
+  const dimsBtn = document.getElementById('btn-toggle-3ddims');
 
   const syncHudVisibility = () => {
     const leftBusy = !bomDrawer.classList.contains('hidden') || !flowDrawer.classList.contains('hidden');
-    document.getElementById('details-hud').classList.toggle('hidden', !state.detailsVisible || leftBusy);
+    const narrow = window.innerWidth < 960;
+    const hideHud = leftBusy || (!narrow && !state.detailsVisible);
+    document.getElementById('details-hud').classList.toggle('hidden', hideHud);
   };
 
-  document.getElementById('btn-toggle-details').addEventListener('click', () => {
-    state.detailsVisible = !state.detailsVisible;
-    document.getElementById('details-sidebar').classList.toggle('hidden', !state.detailsVisible);
-    document.getElementById('kb-hint').classList.toggle('hidden', !state.detailsVisible);
-    document.getElementById('btn-toggle-details').textContent = state.detailsVisible ? 'Hide UI' : 'Show UI';
+  const applyPanelVisibility = () => {
+    sidebar.classList.toggle('hidden', !state.detailsVisible);
+    kbHint.classList.toggle('hidden', !state.detailsVisible);
+    toggleBtn.textContent = state.detailsVisible ? 'Hide UI' : 'Show UI';
+    toggleBtn.classList.toggle('is-active', state.detailsVisible);
     syncHudVisibility();
+  };
+
+  // Start with inspector collapsed on mobile/tablet so the 3D cabinet is immediately visible
+  if (window.innerWidth < 960) {
+    state.detailsVisible = false;
+  }
+  applyPanelVisibility();
+
+  toggleBtn.addEventListener('click', () => {
+    state.detailsVisible = !state.detailsVisible;
+    if (state.detailsVisible && window.innerWidth < 960) {
+      bomDrawer.classList.add('hidden');
+      flowDrawer.classList.add('hidden');
+    }
+    applyPanelVisibility();
   });
 
-  document.getElementById('btn-toggle-3ddims').addEventListener('click', () => {
+  dimsBtn.addEventListener('click', () => {
     state.show3DDims = !state.show3DDims;
     applyDimFilter();
-    document.getElementById('btn-toggle-3ddims').textContent = state.show3DDims ? 'Hide Dims' : 'Show Dims';
+    dimsBtn.textContent = state.show3DDims ? 'Hide Dims' : 'Show Dims';
+    dimsBtn.classList.toggle('is-active', state.show3DDims);
   });
 
   document.getElementById('btn-clash-pill').addEventListener('click', () => {
@@ -91,7 +115,14 @@ export function bindUI() {
   // BOM Drawer
   document.getElementById('btn-toggle-bom').addEventListener('click', () => {
     const open = bomDrawer.classList.toggle('hidden') === false;
-    if (open) { flowDrawer.classList.add('hidden'); renderBom(); }
+    if (open) {
+      flowDrawer.classList.add('hidden');
+      if (window.innerWidth < 960) {
+        state.detailsVisible = false;
+        applyPanelVisibility();
+      }
+      renderBom();
+    }
     syncHudVisibility();
   });
   document.getElementById('btn-close-bom').addEventListener('click', () => { bomDrawer.classList.add('hidden'); syncHudVisibility(); });
@@ -110,6 +141,10 @@ export function bindUI() {
     const open = flowDrawer.classList.toggle('hidden') === false;
     if (open) {
       bomDrawer.classList.add('hidden');
+      if (window.innerWidth < 960) {
+        state.detailsVisible = false;
+        applyPanelVisibility();
+      }
       buildFlowDrawerTable();
     }
     syncHudVisibility();
@@ -118,14 +153,15 @@ export function bindUI() {
   document.getElementById('btn-close-flow').addEventListener('click', () => { flowDrawer.classList.add('hidden'); syncHudVisibility(); });
   document.getElementById('btn-sim-play').addEventListener('click', () => {
     sim.running = !sim.running;
-    document.getElementById('btn-sim-play').textContent = sim.running ? 'Pause' : 'Play';
+    const playBtn = document.getElementById('btn-sim-play');
+    playBtn.textContent = sim.running ? 'Pause' : 'Play';
+    playBtn.classList.toggle('is-active', sim.running);
   });
   document.querySelectorAll('.simmode-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       sim.mode = btn.dataset.simmode;
       document.querySelectorAll('.simmode-btn').forEach((b) => {
-        const on = b.dataset.simmode === sim.mode;
-        b.className = `simmode-btn py-1 rounded-md text-[9.5px] transition border ${on ? 'font-semibold bg-cyan-500/25 text-cyan-200 border-cyan-400/55' : 'font-medium bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800'}`;
+        b.classList.toggle('is-active', b.dataset.simmode === sim.mode);
       });
       solveHydraulics();
       updateFlowDrawerLive();
@@ -165,8 +201,7 @@ export function bindUI() {
     btn.addEventListener('click', () => {
       state.activeSheet = btn.dataset.sheet;
       document.querySelectorAll('.sheet-btn').forEach((b) => {
-        const on = b.dataset.sheet === state.activeSheet;
-        b.className = `sheet-btn px-2.5 py-1 rounded-lg text-[10.5px] transition border ${on ? 'font-semibold bg-violet-500/25 text-violet-200 border-violet-400/60' : 'font-medium bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}`;
+        b.classList.toggle('is-active', b.dataset.sheet === state.activeSheet);
       });
       renderActiveDrawing();
     });
@@ -211,8 +246,7 @@ export function bindUI() {
       state.routeArch = btn.dataset.arch;
       document.getElementById('arch-notes').textContent = archNotesMap[state.routeArch];
       document.querySelectorAll('.arch-btn').forEach((b) => {
-        const on = b.dataset.arch === state.routeArch;
-        b.className = `arch-btn text-left px-2 py-1.5 rounded-lg border transition ${on ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200' : 'bg-slate-900/70 border-slate-700 text-slate-300 hover:bg-slate-800'}`;
+        b.classList.toggle('is-active-emerald', b.dataset.arch === state.routeArch);
       });
       rebuildAll();
     });
@@ -223,8 +257,7 @@ export function bindUI() {
     btn.addEventListener('click', () => {
       state.tubingType = btn.dataset.tubing;
       document.querySelectorAll('.tubing-btn').forEach((b) => {
-        const on = b.dataset.tubing === state.tubingType;
-        b.className = `tubing-btn py-1 rounded-md text-[10px] border transition ${on ? 'font-semibold bg-cyan-500/25 text-cyan-200 border-cyan-400/50' : 'font-medium bg-slate-900/70 text-slate-300 border-slate-700 hover:bg-slate-800'}`;
+        b.classList.toggle('is-active', b.dataset.tubing === state.tubingType);
       });
       buildPiping(); renderBom();
     });
@@ -235,8 +268,7 @@ export function bindUI() {
     btn.addEventListener('click', () => {
       state.shadeMode = btn.dataset.shade;
       document.querySelectorAll('.shade-btn').forEach((b) => {
-        const on = b.dataset.shade === state.shadeMode;
-        b.className = `shade-btn py-1 rounded-md text-[9.5px] border transition ${on ? 'font-semibold bg-violet-500/25 text-violet-200 border-violet-400/55' : 'font-medium bg-slate-900/70 text-slate-300 border-slate-700 hover:bg-slate-800'}`;
+        b.classList.toggle('is-active', b.dataset.shade === state.shadeMode);
       });
       applyShadingMode();
     });
@@ -246,8 +278,7 @@ export function bindUI() {
     btn.addEventListener('click', () => {
       state.heatMode = btn.dataset.heat;
       document.querySelectorAll('.heat-btn').forEach((b) => {
-        const on = b.dataset.heat === state.heatMode;
-        b.className = `heat-btn py-1 rounded-md text-[9.5px] border transition ${on ? 'font-semibold bg-cyan-500/25 text-cyan-200 border-cyan-400/55' : 'font-medium bg-slate-900/70 text-slate-300 border-slate-700 hover:bg-slate-800'}`;
+        b.classList.toggle('is-active', b.dataset.heat === state.heatMode);
       });
       applyTubeHeatmap();
     });
@@ -259,7 +290,14 @@ export function bindUI() {
     if (ctx.keyLight) ctx.keyLight.castShadow = state.shadowsOn;
     if (ctx.groundPlane) ctx.groundPlane.visible = state.shadowsOn;
   });
-  document.getElementById('chk-postfx').addEventListener('change', (e) => { state.postFxOn = e.target.checked; });
+  document.getElementById('chk-postfx').addEventListener('change', (e) => {
+    if (e.target.checked) {
+      state.postFxOn = ensurePostProcessing();
+      if (!state.postFxOn) e.target.checked = false;
+    } else {
+      state.postFxOn = false;
+    }
+  });
   document.getElementById('chk-clash-markers').addEventListener('change', (e) => {
     state.showClashMarkers = e.target.checked;
     ctx.groups.clash.visible = state.showClashMarkers && routingData.clashes.length > 0;
@@ -282,10 +320,10 @@ export function bindUI() {
     btn.addEventListener('click', () => {
       state.dimFilter = btn.dataset.dim;
       state.show3DDims = true;
-      document.getElementById('btn-toggle-3ddims').textContent = 'Hide Dims';
+      dimsBtn.textContent = 'Hide Dims';
+      dimsBtn.classList.add('is-active');
       document.querySelectorAll('.dim-btn').forEach((b) => {
-        const on = b.dataset.dim === state.dimFilter;
-        b.className = `dim-btn py-1 rounded-md text-[9.5px] border transition ${on ? 'font-semibold bg-amber-500/25 text-amber-200 border-amber-400/50' : 'font-medium bg-slate-900/70 text-slate-300 border-slate-700 hover:bg-slate-800'}`;
+        b.classList.toggle('is-active-amber', b.dataset.dim === state.dimFilter);
       });
       applyDimFilter();
     });
@@ -317,8 +355,7 @@ export function bindUI() {
       ctx.mats.eldonDoor.transparent = isXray; ctx.mats.eldonDoor.opacity = isXray ? 0.25 : 1.0; ctx.mats.eldonDoor.depthWrite = !isXray;
       ctx.mats.eldonShell.needsUpdate = ctx.mats.eldonDoor.needsUpdate = true;
       document.querySelectorAll('.enc-btn').forEach((b) => {
-        const on = b.dataset.enc === state.encMode;
-        b.className = `enc-btn py-1 rounded-md text-[10px] border transition ${on ? 'font-semibold bg-yellow-500/25 text-yellow-200 border-yellow-400/55' : 'font-medium bg-slate-900/70 text-slate-300 border-slate-700 hover:bg-slate-800'}`;
+        b.classList.toggle('is-active-amber', b.dataset.enc === state.encMode);
       });
     });
   });

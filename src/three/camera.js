@@ -11,8 +11,25 @@ export function flyCamera(pos, target) {
   camLerp.t = 0;
 }
 
+export function getDefaultCameraPose() {
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 960;
+  if (narrow) {
+    return {
+      pos: new THREE.Vector3(240, 290, 1180),
+      target: new THREE.Vector3(0, 265, 95)
+    };
+  }
+  return {
+    pos: new THREE.Vector3(350, 300, 810),
+    target: new THREE.Vector3(55, 245, 95)
+  };
+}
+
 export function applyCameraPreset(name) {
-  if (name === 'front34')   flyCamera(new THREE.Vector3(270, 295, 625), new THREE.Vector3(0, 240, 85));
+  if (name === 'front34') {
+    const def = getDefaultCameraPose();
+    flyCamera(def.pos, def.target);
+  }
   if (name === 'pvcdetail') flyCamera(new THREE.Vector3(125, state.rail2Y + 42, 265), new THREE.Vector3(10, state.rail2Y + 18, 120));
   if (name === 'leftup')    flyCamera(new THREE.Vector3(-345, 195, 255), new THREE.Vector3(-178, 155, 105));
   if (name === 'rightdown') flyCamera(new THREE.Vector3(345, 195, 255), new THREE.Vector3(178, 155, 105));

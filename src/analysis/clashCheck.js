@@ -95,16 +95,16 @@ export function runClashAnalysis() {
 
   hudMin.textContent = `Min Tube ${routingData.minClearanceMm.toFixed(1)} mm`;
   if (clashes.length === 0) {
-    pill.className = 'bg-slate-900/92 hover:bg-slate-800 border border-emerald-500/55 text-emerald-300 rounded-full px-2.5 py-1.5 text-[10.5px] font-mono-tech font-bold shadow-xl backdrop-blur-md transition flex items-center gap-1.5';
-    dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+    pill.className = 'tb-btn tb-btn-status is-ok';
+    dot.className = 'status-dot';
     pillTxt.textContent = '0 CLASHES';
-    sumBox.className = 'mt-2 px-2 py-1.5 rounded-lg bg-emerald-950/50 border border-emerald-500/35 text-[9.5px] font-mono-tech text-emerald-200 flex items-center justify-between';
+    sumBox.className = 'clash-box';
     sumTxt.textContent = `Clash Check: 0 clashes (min ${routingData.minClearanceMm.toFixed(1)} mm)`;
   } else {
-    pill.className = 'bg-rose-950/95 hover:bg-rose-900 border border-rose-500/75 text-rose-200 rounded-full px-2.5 py-1.5 text-[10.5px] font-mono-tech font-bold shadow-xl backdrop-blur-md transition flex items-center gap-1.5';
-    dot.className = 'w-2 h-2 rounded-full bg-rose-400 animate-ping';
+    pill.className = 'tb-btn tb-btn-status is-danger';
+    dot.className = 'status-dot';
     pillTxt.textContent = `${clashes.length} CLASH${clashes.length > 1 ? 'ES' : ''}`;
-    sumBox.className = 'mt-2 px-2 py-1.5 rounded-lg bg-rose-950/60 border border-rose-500/50 text-[9.5px] font-mono-tech text-rose-200 flex items-center justify-between';
+    sumBox.className = 'clash-box is-danger';
     sumTxt.textContent = `Warning: ${clashes.length} tube interference(s)`;
   }
 }

@@ -10,7 +10,7 @@ export const state = {
   shadeMode: 'pbr',         // 'pbr' | 'cad' | 'clay'
   heatMode: 'unit',         // 'unit' | 'pressure' | 'velocity'
   shadowsOn: true,
-  postFxOn: true,
+  postFxOn: false,
   clipX: 210, clipY: 510, clipZ: 220,
   doorDeg: 110,
   floatCal: 12.0,

@@ -53,11 +53,11 @@ export function renderBom() {
   filtered.forEach((it) => {
     const checked = !!bomState.checked[it.id];
     const row = document.createElement('div');
-    row.className = `flex items-start gap-2 p-2 rounded-xl border cursor-pointer transition ${checked ? 'bg-slate-950/40 border-slate-800/70 opacity-75' : 'bg-slate-950/75 border-slate-800 hover:border-sky-500/50'}`;
+    row.className = checked ? 'bom-row is-done' : 'bom-row';
 
     const cb = document.createElement('input');
     cb.type = 'checkbox'; cb.checked = checked;
-    cb.className = 'mt-0.5 accent-emerald-400 w-3.5 h-3.5 cursor-pointer shrink-0';
+    cb.className = 'bom-row-cb';
     cb.addEventListener('click', (e) => e.stopPropagation());
     cb.addEventListener('change', () => {
       bomState.checked[it.id] = cb.checked;
@@ -66,13 +66,13 @@ export function renderBom() {
     });
 
     const body = document.createElement('div');
-    body.className = 'flex-1 min-w-0';
+    body.className = 'bom-row-body';
     body.innerHTML = `
-      <div class="flex items-center justify-between gap-1.5">
-        <span class="text-[11px] font-semibold truncate ${checked ? 'line-through text-slate-400' : 'text-slate-100'}">${it.name}</span>
-        <span class="font-mono-tech text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-1.5 py-0.5 rounded shrink-0">${it.qty} ${it.unit}</span>
+      <div class="bom-row-top">
+        <span class="bom-row-name">${it.name}</span>
+        <span class="bom-qty-badge">${it.qty} ${it.unit}</span>
       </div>
-      <div class="text-[9.5px] text-slate-400 font-mono-tech mt-0.5">${it.spec}</div>
+      <div class="bom-row-spec">${it.spec}</div>
     `;
 
     row.appendChild(cb); row.appendChild(body);
