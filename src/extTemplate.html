@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>External Wall-Mount Assembly — 3D CAD</title>
+  <link rel="icon" href="data:," />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="./styles/cad.css" />
+  <style>
+    .ext-hidden { display: none !important; }
+    .ext-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+    }
+    .ext-toolbar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .ext-toolbar::-webkit-scrollbar { display: none; }
+    .ext-toolbar .tb-btn { white-space: nowrap; flex-shrink: 0; }
+    .ext-sidebar {
+      position: fixed;
+      top: 64px;
+      right: 10px;
+      left: 10px;
+      max-width: 340px;
+      margin-left: auto;
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+      z-index: 25;
+      color: #e2e8f0;
+      font-size: 12px;
+    }
+    @media (min-width: 640px) {
+      .ext-sidebar { left: auto; width: 320px; top: 68px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="viewport" aria-label="External Wall-Mount 3D CAD Viewport"></main>
+
+  <nav id="cad-topbar" class="cad-topbar ext-topbar" aria-label="External Mount Controls">
+    <div class="cad-brand">
+      <span class="cad-brand-swatch" aria-hidden="true"></span>
+      <div class="cad-brand-text">
+        <div class="cad-brand-row">
+          <h1 class="cad-title">External Wall-Mount</h1>
+          <span class="cad-badge-fit">41&times;41 SS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ext-toolbar">
+      <button id="btn-toggle-menu" type="button" class="tb-btn">Menu</button>
+      <button id="btn-toggle-hud" type="button" class="tb-btn">HUD</button>
+      <button id="btn-toggle-labels" type="button" class="tb-btn">Labels</button>
+      <button type="button" class="tb-btn" data-preset="full">Full</button>
+      <button type="button" class="tb-btn" data-preset="cabinets">Cabinets</button>
+      <button type="button" class="tb-btn" data-preset="pvc">PVC Col</button>
+      <button type="button" class="tb-btn" data-preset="containers">Containers</button>
+      <button type="button" class="tb-btn" data-preset="tubing">Tubing</button>
+    </div>
+  </nav>
+
+  <!-- Hidden by default for mobile-first viewport -->
+  <header id="details-hud" class="cad-hud ext-hidden">
+    <div class="hud-metrics-grid">
+      <div class="hud-cell">
+        <div class="hud-label">Cabinets</div>
+        <div class="hud-value yellow">2&times; 500&times;400</div>
+        <div class="hud-sub">Elec above Wet</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">41&times;41 SS Strut</div>
+        <div id="hud-strut-len" class="hud-value cyan">3.00 / 3.00 m</div>
+        <div class="hud-sub">2&times;1.5m (4 bricks)</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">PVC DWV Vol</div>
+        <div id="hud-pvc-spec" class="hud-value emerald">0.0 / 0.0 L</div>
+        <div id="hud-pvc-dim" class="hud-sub">&Oslash;110 &times; 1250</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Ext. Tubing</div>
+        <div id="hud-tube-len" class="hud-value emerald">0.0 m</div>
+        <div class="hud-sub">10 IN + 10 OUT</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden by default for mobile-first viewport -->
+  <aside id="ext-sidebar" class="ext-sidebar ext-hidden">
+    <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin:0 0 10px;">3.00 m Strut &amp; Volume</h2>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="margin-bottom:4px;">10&times; Chemical Container Volume</div>
+      <select id="sel-cont-preset" style="width:100%;padding:6px;border-radius:6px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;">
+        <option value="30L" selected>10&times; 30 L Barrels (300 L total)</option>
+        <option value="10L">10&times; 10 L Narrow (100 L total)</option>
+        <option value="5L">10&times; 5 L Narrow (50 L total)</option>
+        <option value="3L">10&times; 3 L Narrow (30 L total)</option>
+        <option value="2L">10&times; 2 L Narrow (20 L total)</option>
+        <option value="mixed">Mixed 2–10 L (52 L total)</option>
+      </select>
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="margin-bottom:4px;">PVC DWV Column Diameter</div>
+      <select id="sel-pvc-od" style="width:100%;padding:6px;border-radius:6px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;">
+        <option value="110">110 mm DWV Standard</option>
+        <option value="150" selected>150 mm DWV Standard</option>
+        <option value="225">225 mm DWV Standard</option>
+      </select>
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>PVC Column Height</span>
+        <span id="val-pvc-h" style="color:#34d399;font-family:'JetBrains Mono',monospace;">1250 mm</span>
+      </div>
+      <input id="inp-pvc-h" type="range" min="900" max="1500" step="50" value="1250" style="width:100%;" />
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>PVC Internal Volume</span>
+        <span id="val-pvc-fill" style="color:#38bdf8;font-family:'JetBrains Mono',monospace;">5.3 / 10.5 L (50%)</span>
+      </div>
+      <input id="inp-pvc-fill" type="range" min="0" max="100" step="5" value="50" style="width:100%;" />
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>Container Fill Level</span>
+        <span id="val-fill" style="color:#facc15;font-family:'JetBrains Mono',monospace;">55%</span>
+      </div>
+      <input id="inp-fill" type="range" min="0" max="100" step="5" value="55" style="width:100%;" />
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="margin-bottom:4px;">Brick Wall Backdrop</div>
+      <select id="sel-brick" style="width:100%;padding:6px;border-radius:6px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;">
+        <option value="solid" selected>Solid Brick Wall</option>
+        <option value="wireframe">Wireframe Wall</option>
+        <option value="hidden">Hidden</option>
+      </select>
+    </label>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px;">
+      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input id="chk-dims" type="checkbox" /> 3D Labels
+      </label>
+      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input id="chk-tubes" type="checkbox" checked /> 10 IN/OUT Tubes
+      </label>
+      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input id="chk-umbilical" type="checkbox" checked /> Umbilical
+      </label>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;">
+      <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin:0;">External Mount BOM</h2>
+      <button id="btn-export-bom" type="button" class="tb-btn" style="padding:3px 8px;font-size:11px;">CSV</button>
+    </div>
+    <div id="ext-bom-list" style="background:rgba(2,6,23,0.45);border-radius:8px;border:1px solid rgba(148,163,184,0.14);max-height:240px;overflow-y:auto;"></div>
+  </aside>
+
+  <script type="module" src="./src/extMain.js"></script>
+</body>
+</html>

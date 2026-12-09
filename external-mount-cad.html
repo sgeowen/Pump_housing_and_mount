@@ -1,0 +1,3426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>External Wall-Mount Assembly — 3D CAD</title>
+  <link rel="icon" href="data:," />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+:root {
+  --bg: #080c14;
+  --surface: rgba(13, 19, 31, 0.92);
+  --surface-solid: #0d131f;
+  --surface-elev: #141d2e;
+  --surface-hover: #1b273d;
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.32);
+  --text: #e8eef7;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --accent-yellow: #facc15;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #34d399;
+  --accent-amber: #f59e0b;
+  --accent-orange: #fb923c;
+  --accent-rose: #fb7185;
+  --topbar-h: 52px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-panel: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg);
+  font-family: var(--font-sans);
+  color: var(--text);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scrollbars */
+.cad-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.cad-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cad-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+.cad-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+/* =========================================================================
+   Top Navigation Bar (Zero Overlap Across Desktop, Tablet & Mobile)
+   ========================================================================= */
+
+.cad-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  background: rgba(9, 14, 24, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.cad-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cad-brand-swatch {
+  width: 10px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--accent-yellow);
+  flex-shrink: 0;
+}
+
+.cad-brand-text {
+  min-width: 0;
+}
+
+.cad-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cad-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cad-subtitle {
+  margin: 1px 0 0;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cad-badge-fit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cad-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 1;
+}
+.cad-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tb-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elev);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.tb-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.tb-btn.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #bae6fd;
+}
+
+.tb-btn-status {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.tb-btn-status.is-ok {
+  color: var(--accent-emerald);
+  border-color: rgba(52, 211, 153, 0.36);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.tb-btn-status.is-danger {
+  color: #fecdd3;
+  border-color: rgba(251, 113, 133, 0.55);
+  background: rgba(225, 29, 72, 0.25);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  flex-shrink: 0;
+}
+.tb-btn-status.is-danger .status-dot {
+  background: var(--accent-rose);
+}
+
+.tb-pill-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--accent-emerald);
+}
+
+/* =========================================================================
+   Left Telemetry Strip (Below Top Bar)
+   ========================================================================= */
+
+.cad-hud {
+  position: fixed;
+  top: calc(var(--topbar-h) + 10px);
+  left: 12px;
+  z-index: 20;
+  width: min(440px, calc(100vw - 380px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-panel);
+  font-family: var(--font-mono);
+}
+
+.hud-cell {
+  background: rgba(8, 12, 20, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  min-width: 0;
+}
+
+.hud-label {
+  font-size: 8.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hud-value {
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-value.yellow { color: var(--accent-yellow); }
+.hud-value.emerald { color: var(--accent-emerald); }
+.hud-value.cyan { color: var(--accent-cyan); }
+
+.hud-sub {
+  font-size: 8.5px;
+  color: var(--text-dim);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heatmap-legend {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  box-shadow: var(--shadow-panel);
+  font-family: var(--font-mono);
+}
+
+.heatmap-legend-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.heatmap-legend-title {
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.heatmap-legend-range {
+  color: var(--text-muted);
+}
+
+.heatmap-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #10b981 35%, #f59e0b 70%, #ef4444 100%);
+}
+
+/* =========================================================================
+   Right Scrollable CAD Inspector Sidebar
+   ========================================================================= */
+
+.cad-sidebar {
+  position: fixed;
+  top: calc(var(--topbar-h) + 10px);
+  right: 12px;
+  z-index: 30;
+  width: 344px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - var(--topbar-h) - 22px);
+  overflow-y: auto;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+details.cad-section {
+  background: rgba(8, 12, 20, 0.62);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 10px;
+}
+
+details.cad-section > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+details.cad-section > summary::-webkit-details-marker {
+  display: none;
+}
+details.cad-section > summary .chev {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+details.cad-section[open] > summary .chev {
+  transform: rotate(180deg);
+}
+
+.section-body {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.field-label {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+/* Segmented / Option Buttons */
+.cad-btn {
+  appearance: none;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elev);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.cad-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.cad-btn.is-active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.cad-btn.is-active-emerald {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.52);
+  color: #d1fae5;
+  font-weight: 600;
+}
+
+.cad-btn.is-active-amber {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.52);
+  color: #fef3c7;
+  font-weight: 600;
+}
+
+.arch-btn {
+  text-align: left;
+  padding: 7px 8px;
+}
+
+.arch-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.arch-sub {
+  font-size: 8.5px;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+.arch-btn.is-active-emerald .arch-sub {
+  color: rgba(167, 243, 208, 0.85);
+}
+
+.info-note {
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.clash-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  background: rgba(6, 78, 59, 0.28);
+  color: #a7f3d0;
+}
+
+.clash-box.is-danger {
+  border-color: rgba(251, 113, 133, 0.55);
+  background: rgba(136, 19, 55, 0.36);
+  color: #fecdd3;
+}
+
+.clash-marker-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Checkboxes & Toggle Rows */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(20, 29, 46, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 10.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+.toggle-row:hover {
+  background: var(--surface-hover);
+}
+.toggle-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+/* Section Cut Box & Sliders */
+.sub-card {
+  padding: 8px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sub-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-rose);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-btn:hover {
+  color: var(--text);
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.slider-head strong,
+.slider-head span:last-child {
+  color: var(--text);
+}
+
+input[type="range"].cad-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  outline: none;
+}
+input[type="range"].cad-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  border: 2px solid #0f172a;
+  cursor: pointer;
+}
+input[type="range"].cad-slider-emerald::-webkit-slider-thumb { background: var(--accent-emerald); }
+input[type="range"].cad-slider-amber::-webkit-slider-thumb   { background: var(--accent-amber); }
+input[type="range"].cad-slider-orange::-webkit-slider-thumb  { background: var(--accent-orange); }
+input[type="range"].cad-slider-rose::-webkit-slider-thumb    { background: var(--accent-rose); }
+
+/* =========================================================================
+   Left Slide Drawers (1D Flow Sim & Interactive BOM)
+   ========================================================================= */
+
+.cad-drawer {
+  position: fixed;
+  top: calc(var(--topbar-h) + 10px);
+  left: 12px;
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100vh - var(--topbar-h) - 22px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 19, 31, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+  z-index: 35;
+}
+
+.drawer-header {
+  padding: 11px 14px;
+  background: rgba(8, 12, 20, 0.85);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.drawer-sub {
+  margin: 2px 0 0;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drawer-controls {
+  padding: 10px 14px;
+  background: rgba(8, 12, 20, 0.45);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cad-select,
+.cad-input {
+  width: 100%;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text);
+  outline: none;
+}
+.cad-input:focus,
+.cad-select:focus {
+  border-color: var(--accent-cyan);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #38bdf8);
+  transition: width 0.25s ease;
+}
+
+/* BOM Rows */
+.bom-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(8, 12, 20, 0.72);
+  cursor: pointer;
+  transition: border-color 0.14s ease, opacity 0.14s ease;
+}
+.bom-row:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+}
+.bom-row.is-done {
+  opacity: 0.65;
+  background: rgba(8, 12, 20, 0.4);
+}
+.bom-row-cb {
+  margin-top: 2px;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent-emerald);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.bom-row-body {
+  flex: 1;
+  min-width: 0;
+}
+.bom-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bom-row-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bom-row.is-done .bom-row-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.bom-qty-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  padding: 1px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.bom-row-spec {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Flow Simulator Unit Cards */
+.sim-card {
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 12, 20, 0.72);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+}
+.sim-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+}
+.sim-card-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.sim-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sim-tag {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 8.5px;
+  font-weight: 600;
+  background: #1e293b;
+  color: var(--text-muted);
+}
+.sim-tag.is-cyan    { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.sim-tag.is-emerald { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+.sim-tag.is-amber   { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+.sim-tag.is-rose    { background: rgba(251, 113, 133, 0.22); color: #fecdd3; }
+
+.fault-sel {
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text);
+  outline: none;
+}
+
+.sim-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sim-bar-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+.sim-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 0.15s ease;
+}
+.sim-metrics {
+  font-size: 9px;
+  color: var(--text-muted);
+  min-width: 152px;
+  text-align: right;
+}
+
+/* =========================================================================
+   2D Parametric Drawings Studio Modal
+   ========================================================================= */
+
+.drawings-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 10, 18, 0.96);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawings-bar {
+  padding: 10px 16px;
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drawings-subbar {
+  padding: 8px 16px;
+  background: rgba(13, 19, 31, 0.85);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drawings-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.drawings-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.drawings-check input {
+  accent-color: var(--accent-cyan);
+}
+
+.drawings-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.drawings-canvas {
+  flex: 1;
+  overflow: auto;
+  background: #060a12;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#drawing-svg-host svg {
+  background: #ffffff;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  border-radius: 4px;
+  transform-origin: center center;
+  transition: transform 0.12s ease-out;
+}
+
+/* Keyboard Hint & Error Modal */
+.kb-hint {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.kb-hint strong {
+  color: var(--accent-cyan);
+}
+
+.error-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 10, 18, 0.92);
+  padding: 16px;
+}
+.error-card {
+  background: var(--surface-solid);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: var(--shadow-panel);
+}
+.error-card h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--accent-rose);
+}
+.error-card p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* =========================================================================
+   Responsive Breakpoints (Mobile & Tablet — Zero Collisions!)
+   ========================================================================= */
+
+@media (max-width: 960px) {
+  .cad-subtitle {
+    display: none;
+  }
+  .cad-hud {
+    width: calc(100vw - 24px);
+    max-width: 460px;
+  }
+  .kb-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --topbar-h: 50px;
+  }
+  .cad-topbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .cad-brand-text {
+    display: none;
+  }
+  .cad-toolbar {
+    flex: 1;
+  }
+  #btn-toggle-details {
+    order: -1;
+  }
+  .tb-btn {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+  .hud-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px;
+    gap: 5px;
+  }
+  .cad-sidebar {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: calc(100vh - var(--topbar-h) - 20px);
+  }
+  .cad-drawer {
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .sim-metrics {
+    min-width: 128px;
+  }
+}
+
+@media print {
+  body > *:not(#print-sheet-container) {
+    display: none !important;
+  }
+  #print-sheet-container {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+  @page {
+    margin: 6mm;
+    size: landscape;
+  }
+}
+  </style>
+  <style>
+    .ext-hidden { display: none !important; }
+    .ext-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+    }
+    .ext-toolbar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .ext-toolbar::-webkit-scrollbar { display: none; }
+    .ext-toolbar .tb-btn { white-space: nowrap; flex-shrink: 0; }
+    .ext-sidebar {
+      position: fixed;
+      top: 64px;
+      right: 10px;
+      left: 10px;
+      max-width: 340px;
+      margin-left: auto;
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+      z-index: 25;
+      color: #e2e8f0;
+      font-size: 12px;
+    }
+    @media (min-width: 640px) {
+      .ext-sidebar { left: auto; width: 320px; top: 68px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="viewport" aria-label="External Wall-Mount 3D CAD Viewport"></main>
+
+  <nav id="cad-topbar" class="cad-topbar ext-topbar" aria-label="External Mount Controls">
+    <div class="cad-brand">
+      <span class="cad-brand-swatch" aria-hidden="true"></span>
+      <div class="cad-brand-text">
+        <div class="cad-brand-row">
+          <h1 class="cad-title">External Wall-Mount</h1>
+          <span class="cad-badge-fit">41&times;41 SS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ext-toolbar">
+      <button id="btn-toggle-menu" type="button" class="tb-btn">Menu</button>
+      <button id="btn-toggle-hud" type="button" class="tb-btn">HUD</button>
+      <button id="btn-toggle-labels" type="button" class="tb-btn">Labels</button>
+      <button type="button" class="tb-btn" data-preset="full">Full</button>
+      <button type="button" class="tb-btn" data-preset="cabinets">Cabinets</button>
+      <button type="button" class="tb-btn" data-preset="pvc">PVC Col</button>
+      <button type="button" class="tb-btn" data-preset="containers">Containers</button>
+      <button type="button" class="tb-btn" data-preset="tubing">Tubing</button>
+    </div>
+  </nav>
+
+  <!-- Hidden by default for mobile-first viewport -->
+  <header id="details-hud" class="cad-hud ext-hidden">
+    <div class="hud-metrics-grid">
+      <div class="hud-cell">
+        <div class="hud-label">Cabinets</div>
+        <div class="hud-value yellow">2&times; 500&times;400</div>
+        <div class="hud-sub">Elec above Wet</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">41&times;41 SS Strut</div>
+        <div id="hud-strut-len" class="hud-value cyan">3.00 / 3.00 m</div>
+        <div class="hud-sub">2&times;1.5m (4 bricks)</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">PVC DWV Vol</div>
+        <div id="hud-pvc-spec" class="hud-value emerald">0.0 / 0.0 L</div>
+        <div id="hud-pvc-dim" class="hud-sub">&Oslash;110 &times; 1250</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Ext. Tubing</div>
+        <div id="hud-tube-len" class="hud-value emerald">0.0 m</div>
+        <div class="hud-sub">10 IN + 10 OUT</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden by default for mobile-first viewport -->
+  <aside id="ext-sidebar" class="ext-sidebar ext-hidden">
+    <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin:0 0 10px;">3.00 m Strut &amp; Volume</h2>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="margin-bottom:4px;">10&times; Chemical Container Volume</div>
+      <select id="sel-cont-preset" style="width:100%;padding:6px;border-radius:6px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;">
+        <option value="30L" selected>10&times; 30 L Barrels (300 L total)</option>
+        <option value="10L">10&times; 10 L Narrow (100 L total)</option>
+        <option value="5L">10&times; 5 L Narrow (50 L total)</option>
+        <option value="3L">10&times; 3 L Narrow (30 L total)</option>
+        <option value="2L">10&times; 2 L Narrow (20 L total)</option>
+        <option value="mixed">Mixed 2–10 L (52 L total)</option>
+      </select>
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="margin-bottom:4px;">PVC DWV Column Diameter</div>
+      <select id="sel-pvc-od" style="width:100%;padding:6px;border-radius:6px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;">
+        <option value="110">110 mm DWV Standard</option>
+        <option value="150" selected>150 mm DWV Standard</option>
+        <option value="225">225 mm DWV Standard</option>
+      </select>
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>PVC Column Height</span>
+        <span id="val-pvc-h" style="color:#34d399;font-family:'JetBrains Mono',monospace;">1250 mm</span>
+      </div>
+      <input id="inp-pvc-h" type="range" min="900" max="1500" step="50" value="1250" style="width:100%;" />
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>PVC Internal Volume</span>
+        <span id="val-pvc-fill" style="color:#38bdf8;font-family:'JetBrains Mono',monospace;">5.3 / 10.5 L (50%)</span>
+      </div>
+      <input id="inp-pvc-fill" type="range" min="0" max="100" step="5" value="50" style="width:100%;" />
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>Container Fill Level</span>
+        <span id="val-fill" style="color:#facc15;font-family:'JetBrains Mono',monospace;">55%</span>
+      </div>
+      <input id="inp-fill" type="range" min="0" max="100" step="5" value="55" style="width:100%;" />
+    </label>
+
+    <label style="display:block;margin-bottom:10px;">
+      <div style="margin-bottom:4px;">Brick Wall Backdrop</div>
+      <select id="sel-brick" style="width:100%;padding:6px;border-radius:6px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;">
+        <option value="solid" selected>Solid Brick Wall</option>
+        <option value="wireframe">Wireframe Wall</option>
+        <option value="hidden">Hidden</option>
+      </select>
+    </label>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px;">
+      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input id="chk-dims" type="checkbox" /> 3D Labels
+      </label>
+      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input id="chk-tubes" type="checkbox" checked /> 10 IN/OUT Tubes
+      </label>
+      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input id="chk-umbilical" type="checkbox" checked /> Umbilical
+      </label>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;">
+      <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin:0;">External Mount BOM</h2>
+      <button id="btn-export-bom" type="button" class="tb-btn" style="padding:3px 8px;font-size:11px;">CSV</button>
+    </div>
+    <div id="ext-bom-list" style="background:rgba(2,6,23,0.45);border-radius:8px;border:1px solid rgba(148,163,184,0.14);max-height:240px;overflow-y:auto;"></div>
+  </aside>
+
+  <script type="module">
+import * as THREE from 'three';
+
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+
+
+// --- Module: src/ext/extConstants.js ---
+/**
+ * External Wall-Mount + Floor Chemical Cabinet 3D CAD Metric Constants (mm)
+ * Strict 3.00 m (3,000 mm) Stainless 41x41 mm Slotted Channel Budget:
+ *   - 2x Verticals (1,500 mm each = 3,000 mm) spaced 4 bricks apart (900 mm clear, 941 mm centers)
+ *   - 4x Horizontal Timber Rails (1100 x 70 x 45 mm) bolted to the 2 verticals
+ *   - Both Yellow Enclosures + Tall PVC Pipe mount directly to the 4 horizontal timbers
+ *   - 10x Chemical Containers sit inside the Floor Storage Cabinet (Y = 0..850 mm)
+ */
+
+const EXT_M = {
+  // Floor Chemical Storage Cabinet (holds 10x 30L barrels, on LEFT, clear of PVC pipe on RIGHT)
+  chemCabW: 1680.0,
+  chemCabH: 740.0,
+  chemCabD: 720.0,
+  chemCabX: -620.0, // Right edge at X = +220 mm (clear space below PVC pipe at X >= +275 mm)
+  chemCabZ0: 80.0,  // Offset forward +80 mm from Z = 0 wall mount datum
+
+  // ELDON MAS0504021R1021 Cabinet Shell (Wet & Electricals on wall above floor cabinet)
+  encW: 400.0,
+  encH: 500.0,
+  encD: 210.0,
+  wallT: 1.5,
+  lugX: 182.0,
+  lugYOffsets: [24.0, 476.0],
+  lugSize: 20.0,
+  lugT: 4.0,
+
+  // Wall-mounted Enclosures Elevation (above 740 mm floor cabinet + 260 mm tubing clearance)
+  wetBottomY: 1000.0,
+  cabGapY: 150.0,
+
+  // 41x41 mm Slotted Channel (SS 316) — 2 x 1,500 mm = 3,000 mm exact, 4 bricks apart
+  strutW: 41.0,
+  strutD: 41.0,
+  strutT: 2.5,
+  slotW: 22.0,
+  lipD: 7.0,
+  wallFaceZ: -45.5,
+  wallThick: 110.0,
+  vertPitchX: 941.0, // 4 bricks clear (900 mm) + 41 mm strut
+  vertLen: 1500.0,   // 2 x 1.5 m = 3.00 m total
+  vertBotY: 920.0,
+
+  // 4x Horizontal Timber Rails mounted on front of the 2 verticals (Z = -4.5 .. +40.5)
+  vertFrontZ: -4.5,
+  timberW: 1120.0,
+  timberH: 70.0,
+  timberD: 45.0,
+  cabRearZ: 44.5, // -4.5 + 45.0 (timber) + 4.0 (lug)
+
+  // Tall PVC DWV Column mounted to the horizontal timbers alongside enclosures
+  pvcColBottomY: 1000.0,
+  pvcColZ: 105.0
+};
+
+function getElecBottomY() {
+  return EXT_M.wetBottomY + EXT_M.encH + EXT_M.cabGapY; // 1650 mm
+}
+
+function getContainersForPreset(preset) {
+  const specs = {
+    '2L': { vol: 2, dia: 84, h: 460 },
+    '3L': { vol: 3, dia: 92, h: 550 },
+    '5L': { vol: 5, dia: 112, h: 610 },
+    '10L': { vol: 10, dia: 142, h: 660 },
+    '30L': { vol: 30, dia: 300, h: 500 }
+  };
+  if (preset === 'mixed') {
+    const vols = ['10L', '10L', '5L', '5L', '5L', '3L', '3L', '3L', '2L', '2L'];
+    return vols.map((k, id) => ({ id, label: `C${id + 1} • ${specs[k].vol} L`, ...specs[k] }));
+  }
+  const s = specs[preset] || specs['30L'];
+  return Array.from({ length: 10 }, (_, id) => ({ id, label: `C${id + 1} • ${s.vol} L`, ...s }));
+}
+
+// --- Module: src/ext/extState.js ---
+const extState = {
+  verticalPitchX: 364,  // Matches cabinet rear lugs (±182 mm) directly
+  verticalLenMm: 1050,  // 2 x 1050 = 2100 mm
+  hangRailLenMm: 900,   // + 900 mm = 3000 mm (3.00 m total)
+  containerPreset: '30L', // '30L' | '10L' | '5L' | '3L' | '2L' | 'mixed'
+  pvcColOD: 150,        // 110, 150, or 225 mm DWV (steps down 150->100->50->25 mm)
+  pvcColH: 1250,        // ~1.25 m tall
+  brickMode: 'solid',   // 'solid' | 'wireframe' | 'hidden'
+  showDims: false,      // Default hidden for mobile-first clean viewport
+  showUmbilical: true,
+  showTubes: true,
+  containerFill: 0.65,
+  pvcFill: 0.50,
+  bomItems: []
+};
+
+const extCamLerp = {
+  active: false,
+  pos: null,
+  target: null
+};
+
+const extCtx = {
+  scene: null,
+  camera: null,
+  renderer: null,
+  controls: null,
+  mats: null,
+  groups: {}
+};
+
+// --- Module: src/config/constants.js ---
+/**
+ * Locked 10-Unit ELDON MAS0504021R1021 Metric Constants (mm)
+ * Strict Metric: 1 unit = 1 mm
+ * X = Width (-200..+200) | Y = Height (0..500) | Z = Depth (0..210)
+ */
+
+const BEACON_DUR = 2.0;
+
+const M = {
+  units: 10,
+  pumpCols: 5, pumpRows: 4, pumpPitchX: 58.0, pumpPitchZ: 34.0,
+  pumpDeckW: 298.0,
+  pvcCols: 4, pvcRows: 3, pvcPitchX: 64.0, pvcPitchZ: 48.0,
+  encW: 400.0, encH: 500.0, encD: 210.0, wallT: 1.5,
+  galvW: 350.0, galvH: 470.0, galvT: 2.0, galvFrontZ: 17.0,
+  railLen: 380.0, railDepth: 7.5,
+  greenClipH: 43.0, greenClipW: 10.0, greenClipStandoff: 20.0,
+  bracketLegY: 80.0, bracketArmZ: 80.0, bracketW: 19.0, bracketT: 3.0,
+  downpipeRearZ: 100.0, downpipeFrontCutZ: 68.0, downpipeOverlap: 18.0, downpipeH: 50.0,
+  motorDia: 29.0, motorH: 44.0,
+  pvcOD: 33.5, pvcID: 27.0, pvcH: 105.0,
+  hoseGuideX: 180.0,
+  hoseGuideZStart: 48.0,
+  hoseGuidePitchZ: 12.6,      // Expanded from 5.6 -> 12.6 mm (25.2 mm staggered pitch -> 14+ mm sensor gap!)
+  hoseGuideWorldY: 200.0,
+  glandW: 294.0, glandD: 86.0, glandCenterZ: 106.0,
+  toolWallX: 189.0, toolWallY: 305.0, toolWallZ: 176.0
+};
+M.downpipeTotalZ = M.downpipeRearZ + M.downpipeFrontCutZ - M.downpipeOverlap; // 150.0 mm
+
+const UNIT_COLORS = [
+  0x06b6d4, 0x10b981, 0xf59e0b, 0xec4899, 0x3b82f6,
+  0x84cc16, 0xf97316, 0xa855f7, 0x14b8a6, 0xf43f5e
+];
+
+const FLUIDS = {
+  water:   { name: 'Water 20°C',      rho: 998,  mu: 0.001002 },
+  saline:  { name: 'Nutrient/Saline', rho: 1020, mu: 0.00125  },
+  reagent: { name: 'Viscous Reagent', rho: 1080, mu: 0.00500  }
+};
+
+const BOM_KEY = 'eldon_10u_pro_bom_v1';
+
+function getPlateRearZ() {
+  return M.galvFrontZ + M.greenClipStandoff; // 37.0 mm
+}
+
+// --- Module: src/state/appState.js ---
+// Interactive Application State
+const state = {
+  routeArch: 'left_right',  // 'left_right' | 'rear_chase' | 'thru_deck' | 'side_risers'
+  tubingType: 'silicone',   // Default: 3x5mm soft silicone + 4mm stepped barbs ('silicone' | 'pu')
+  isolateUnit: -1,          // -1 = All, 0..9 = single unit
+  encMode: 'xray',          // 'xray' | 'solid' | 'hidden'
+  shadeMode: 'pbr',         // 'pbr' | 'cad' | 'clay'
+  heatMode: 'unit',         // 'unit' | 'pressure' | 'velocity'
+  shadowsOn: true,
+  postFxOn: false,
+  clipX: 210, clipY: 510, clipZ: 220,
+  doorDeg: 110,
+  floatCal: 12.0,
+  rail1Y: 122.0,
+  rail2Y: 294.0,
+  rail3Y: 452.0,
+  hoseGuides: true,
+  showSprings: true,
+  showWiring: true,
+  showPulses: true,
+  showClashMarkers: true,
+  pvcXray: true,            // Default ON so dynamic water levels & floats are immediately visible!
+  headXray: false,
+  deckXray: false,
+  ratchetGhost: false,
+  wallTool: true,
+  show3DDims: true,
+  dimFilter: 'all',
+  detailsVisible: true,
+  // Drawings state
+  activeSheet: 'ga',
+  drwDims: true, drwCenter: true, drwTable: true, drwBalloons: true,
+  drwZoom: 1.0
+};
+
+// 1D Hydraulic Simulator State
+const sim = {
+  running: true,
+  mode: 'auto',     // 'auto' | 'continuous' | 'manual'
+  pwm: 80,          // %
+  speed: 4,         // time multiplier
+  fluidKey: 'water',
+  units: Array.from({ length: M.units }, (_, i) => ({
+    unitIdx: i,
+    phase: 'fill',        // 'fill' | 'hold' | 'drain'
+    holdTimer: 0,
+    levelMm: (i * 7.5) % 62, // Stagger initial levels visually
+    tripHeightMm: 60.0,
+    floatTripped: false,
+    flowDetected: true,
+    fault: 'none',        // 'none' | 'pinch' | 'clog' | 'dry' | 'stall'
+    qInMlMin: 0,
+    qOutMlMin: 0,
+    dpInKpa: 0,
+    dpOutKpa: 0,
+    velInMs: 0,
+    velOutMs: 0,
+    reIn: 0
+  }))
+};
+
+// Unified parametric routing & clash output (single source of truth for 3D, Hydraulics, Drawings, BOM)
+const routingData = {
+  units: [],
+  totalInternalMm: 0,
+  totalExternalMm: 0,
+  fittings: { elbows90: 0, joinersStraight: 0, barbTees: 10, bulkheadBarbs: 20, springGuards: 0 },
+  clashes: [],
+  minClearanceMm: 99,
+  allCurvesForClash: []
+};
+
+function resetRoutingData() {
+  routingData.units = [];
+  routingData.totalInternalMm = 0;
+  routingData.totalExternalMm = 0;
+  routingData.fittings = { elbows90: 0, joinersStraight: 0, barbTees: 10, bulkheadBarbs: 20, springGuards: 0 };
+  routingData.clashes = [];
+  routingData.minClearanceMm = 99;
+  routingData.allCurvesForClash = [];
+}
+
+const camLerp = {
+  active: false,
+  startPos: new THREE.Vector3(),
+  endPos: new THREE.Vector3(),
+  startTarget: new THREE.Vector3(),
+  endTarget: new THREE.Vector3(),
+  t: 0
+};
+
+// BOM tracker UI persistence state
+let initialChecked = {};
+try { initialChecked = JSON.parse(localStorage.getItem(BOM_KEY) || '{}') || {}; } catch (_) {}
+
+const bomState = {
+  checked: initialChecked,
+  search: ''
+};
+
+// Shared Three.js runtime context populated during scene init()
+const ctx = {
+  scene: null,
+  camera: null,
+  renderer: null,
+  controls: null,
+  mats: null,
+  composer: null,
+  gtaoPass: null,
+  bloomPass: null,
+  postFxSupported: true,
+  keyLight: null,
+  groundPlane: null,
+  clipPlanes: [],
+  groups: {
+    enclosure: null,
+    doorPivot: null,
+    backplate: null,
+    dinRails: null,
+    pumpShelf: null,
+    pvcStack: null,
+    rail3Clips: null,
+    glandBulkhead: null,
+    fluidLoom: null,
+    piping: null,
+    pulses: null,
+    wiring: null,
+    wallTool: null,
+    ratchetGhost: null,
+    dims: null,
+    dimCabinet: null,
+    dimRails: null,
+    dimDecks: null,
+    dimPvc: null,
+    dimPumps: null,
+    clash: null,
+    beacon: null,
+    // Reserved scene group for PR #2 (brick wall, 41x41mm Unistrut slotted channel & hanging barrels)
+    wallMount: null
+  },
+  pumpRotors: [],       // { mesh, unitIdx, role }
+  flowTracks: [],       // { curve, beads, unitIdx, role, lenMm, mesh }
+  calGroups: [],        // Moving calibration assemblies per well
+  knurledNuts: [],      // Brass knurled nuts
+  wellWaterMeshes: [],  // Dynamic liquid column + meniscus per well
+  floatBodies: [],      // Buoyant float mesh per well (moves vertically with water)
+  flowSensorLeds: [],   // Live LED mesh per flow sensor
+  keysPressed: new Set(),
+  beaconTimer: 0
+};
+
+// --- Module: src/three/geometry.js ---
+function disposeGroup(grp) {
+  if (!grp) return;
+  while (grp.children.length > 0) {
+    const ch = grp.children[0];
+    if (ch.children && ch.children.length > 0) disposeGroup(ch);
+    if (ch.geometry) ch.geometry.dispose();
+    if (ch.material) {
+      const list = Array.isArray(ch.material) ? ch.material : [ch.material];
+      list.forEach((m) => {
+        if (m.map && m.userData && m.userData.disposeMap) m.map.dispose();
+        if (!m.userData || !m.userData.shared) m.dispose();
+      });
+    }
+    grp.remove(ch);
+  }
+}
+
+function addEdges(mesh, color = 0x475569, opacity = 0.42) {
+  const e = new THREE.LineSegments(
+    new THREE.EdgesGeometry(mesh.geometry, 28),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity })
+  );
+  e.userData.isCadEdge = true;
+  mesh.add(e);
+}
+
+function setShadowFlags(obj, cast = true, receive = true) {
+  obj.traverse((n) => {
+    if (n.isMesh) {
+      n.castShadow = cast;
+      n.receiveShadow = receive;
+    }
+  });
+}
+
+function createHexGeometry(af, h, holeR = 0) {
+  const rV = (af / 2) / Math.cos(Math.PI / 6);
+  const s = new THREE.Shape();
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI / 6 + i * Math.PI / 3;
+    const x = Math.cos(a) * rV, y = Math.sin(a) * rV;
+    if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+  }
+  s.closePath();
+  if (holeR > 0) {
+    const hole = new THREE.Path();
+    hole.absarc(0, 0, holeR, 0, Math.PI * 2, true);
+    s.holes.push(hole);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 1 });
+  g.rotateX(-Math.PI / 2);
+  return g;
+}
+
+function createHollowDn25PipeGeo(height) {
+  const rOut = M.pvcOD / 2;
+  const rIn = M.pvcID / 2;
+  const pts = [
+    new THREE.Vector2(rIn, 0),
+    new THREE.Vector2(rOut, 0),
+    new THREE.Vector2(rOut, height - 1.2),
+    new THREE.Vector2(rOut - 0.8, height),
+    new THREE.Vector2(rIn + 0.6, height),
+    new THREE.Vector2(rIn, height - 0.8),
+    new THREE.Vector2(rIn, 0)
+  ];
+  return new THREE.LatheGeometry(pts, 32);
+}
+
+function createReducer25to15Geo() {
+  const pts = [
+    new THREE.Vector2(10.5, 0),
+    new THREE.Vector2(20.2, 0),
+    new THREE.Vector2(20.2, -13.0),
+    new THREE.Vector2(19.2, -14.2),
+    new THREE.Vector2(13.6, -21.0),
+    new THREE.Vector2(13.6, -29.0),
+    new THREE.Vector2(10.5, -29.0),
+    new THREE.Vector2(10.5, 0)
+  ];
+  return new THREE.LatheGeometry(pts, 28);
+}
+
+function createUShapedPvcPlateGeometry() {
+  const s = new THREE.Shape();
+  const xMin = -12.5, xMax = 32.5, hw = 12.5, cr = 2.5, slotHalf = 3.2, m10R = 5.25;
+  s.moveTo(xMin, slotHalf);
+  s.lineTo(xMin, hw - cr); s.quadraticCurveTo(xMin, hw, xMin + cr, hw);
+  s.lineTo(xMax - cr, hw); s.quadraticCurveTo(xMax, hw, xMax, hw - cr);
+  s.lineTo(xMax, -hw + cr); s.quadraticCurveTo(xMax, -hw, xMax - cr, -hw);
+  s.lineTo(xMin + cr, -hw); s.quadraticCurveTo(xMin, -hw, xMin, -hw + cr);
+  s.lineTo(xMin, -slotHalf);
+  const a0 = Math.asin(slotHalf / m10R);
+  s.lineTo(-Math.cos(a0) * m10R, -slotHalf);
+  s.absarc(0, 0, m10R, -Math.PI + a0, Math.PI - a0, false);
+  s.lineTo(xMin, slotHalf);
+  s.closePath();
+
+  const m6Hole = new THREE.Path();
+  m6Hole.absarc(21.0, 0, 3.25, 0, Math.PI * 2, true);
+  s.holes.push(m6Hole);
+
+  const g = new THREE.ExtrudeGeometry(s, { depth: 4.5, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 2 });
+  g.rotateX(-Math.PI / 2);
+  return g;
+}
+
+function makeBrassKnurledNut() {
+  const grp = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(8.0, 8.0, 6.0, 24), ctx.mats.brass);
+  body.position.y = 3.0;
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.6, 3.0, 18), ctx.mats.brass);
+  collar.position.y = 7.5;
+  grp.add(body, collar);
+  return grp;
+}
+
+function makeStainlessWingNut() {
+  const grp = new THREE.Group();
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.8, 6.0, 16), ctx.mats.stainless);
+  hub.position.y = 3.0;
+  grp.add(hub);
+  [-1, 1].forEach((side) => {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(7.8, 7.6, 2.2), ctx.mats.stainless);
+    wing.position.set(side * 6.8, 5.4, 0);
+    wing.rotation.z = side * 0.28;
+    grp.add(wing);
+  });
+  return grp;
+}
+
+// Shared barb geometries for fast, high-detail stepped barb elbows & joiners
+let sharedBarbGeo = null;
+function getSharedBarbGeos() {
+  if (sharedBarbGeo) return sharedBarbGeo;
+  // Stepped 3-ridge barb profile (LatheGeometry along +Y from y=0..10.5 mm)
+  const pts = [
+    new THREE.Vector2(1.4, 0),
+    new THREE.Vector2(2.6, 0),
+    new THREE.Vector2(2.6, 1.5),
+    new THREE.Vector2(1.9, 1.8),
+    new THREE.Vector2(2.35, 3.8),
+    new THREE.Vector2(1.85, 4.1),
+    new THREE.Vector2(2.30, 6.4),
+    new THREE.Vector2(1.80, 6.7),
+    new THREE.Vector2(2.22, 9.0),
+    new THREE.Vector2(1.65, 10.4),
+    new THREE.Vector2(1.3, 10.4)
+  ];
+  sharedBarbGeo = {
+    stem: new THREE.LatheGeometry(pts, 14),
+    elbowBody: new THREE.SphereGeometry(3.4, 12, 10),
+    collar: new THREE.CylinderGeometry(3.4, 3.4, 2.4, 14),
+    cuff: new THREE.CylinderGeometry(3.1, 3.2, 7.5, 12),
+    clamp: new THREE.TorusGeometry(3.35, 0.45, 6, 14),
+    bulkheadHex: createHexGeometry(11.0, 4.0, 2.5),
+    oRing: new THREE.TorusGeometry(4.5, 0.9, 8, 16)
+  };
+  sharedBarbGeo.oRing.rotateX(Math.PI / 2);
+  return sharedBarbGeo;
+}
+
+// High-fidelity 90° Stepped Barbed Elbow + Stretched Silicone Cuffs + Spring Clamps
+function addBarbedElbow90(parent, pos, dirA, dirB, tubeMat, dimmed = false) {
+  const g = getSharedBarbGeos();
+  const bodyMat = dimmed ? ctx.mats.dimmedTube : ctx.mats.barbAcetal;
+  const grp = new THREE.Group();
+  grp.position.copy(pos);
+
+  const knee = new THREE.Mesh(g.elbowBody, bodyMat);
+  grp.add(knee);
+
+  const upY = new THREE.Vector3(0, 1, 0);
+  const zAxis = new THREE.Vector3(0, 0, 1);
+
+  [dirA, dirB].forEach((d) => {
+    const n = d.clone().normalize();
+    const stem = new THREE.Mesh(g.stem, bodyMat);
+    stem.quaternion.setFromUnitVectors(upY, n);
+    stem.position.copy(n).multiplyScalar(1.4);
+    grp.add(stem);
+
+    // Stretched tube cuff overlapping the stepped barb
+    const cuffMat = dimmed ? ctx.mats.dimmedTube : (state.tubingType === 'silicone' ? ctx.mats.siliconeClear : tubeMat);
+    const cuff = new THREE.Mesh(g.cuff, cuffMat);
+    cuff.quaternion.setFromUnitVectors(upY, n);
+    cuff.position.copy(n).multiplyScalar(7.0);
+    grp.add(cuff);
+
+    // Stainless pinch/spring band clamp over barb
+    if (state.showSprings && !dimmed) {
+      const cl = new THREE.Mesh(g.clamp, ctx.mats.springSteel);
+      cl.quaternion.setFromUnitVectors(zAxis, n);
+      cl.position.copy(n).multiplyScalar(6.5);
+      grp.add(cl);
+    }
+  });
+
+  parent.add(grp);
+}
+
+// High-fidelity Straight Inline Double-Barb Joiner + Stop Flange + Clamps
+function addBarbedJoinerStraight(parent, pos, axisDir, tubeMat, dimmed = false) {
+  const g = getSharedBarbGeos();
+  const bodyMat = dimmed ? ctx.mats.dimmedTube : ctx.mats.barbAcetal;
+  const n = axisDir.clone().normalize();
+  const upY = new THREE.Vector3(0, 1, 0);
+  const zAxis = new THREE.Vector3(0, 0, 1);
+
+  const grp = new THREE.Group();
+  grp.position.copy(pos);
+
+  const flange = new THREE.Mesh(g.collar, bodyMat);
+  flange.quaternion.setFromUnitVectors(upY, n);
+  grp.add(flange);
+
+  [1, -1].forEach((sgn) => {
+    const dir = n.clone().multiplyScalar(sgn);
+    const stem = new THREE.Mesh(g.stem, bodyMat);
+    stem.quaternion.setFromUnitVectors(upY, dir);
+    stem.position.copy(dir).multiplyScalar(0.8);
+    grp.add(stem);
+
+    const cuff = new THREE.Mesh(g.cuff, dimmed ? ctx.mats.dimmedTube : (state.tubingType === 'silicone' ? ctx.mats.siliconeClear : tubeMat));
+    cuff.quaternion.setFromUnitVectors(upY, dir);
+    cuff.position.copy(dir).multiplyScalar(6.6);
+    grp.add(cuff);
+
+    if (state.showSprings && !dimmed) {
+      const cl = new THREE.Mesh(g.clamp, ctx.mats.springSteel);
+      cl.quaternion.setFromUnitVectors(zAxis, dir);
+      cl.position.copy(dir).multiplyScalar(6.2);
+      grp.add(cl);
+    }
+  });
+
+  parent.add(grp);
+}
+
+function buildFilletedPath(pts, cornerR = 8.0) {
+  const clean = [];
+  for (let i = 0; i < pts.length; i++) {
+    if (clean.length === 0 || clean[clean.length - 1].distanceTo(pts[i]) > 0.6) {
+      clean.push(pts[i].clone());
+    }
+  }
+  const path = new THREE.CurvePath();
+  if (clean.length < 2) return path;
+  if (clean.length === 2) {
+    path.add(new THREE.LineCurve3(clean[0], clean[1]));
+    return path;
+  }
+  let prevEnd = clean[0].clone();
+  for (let i = 1; i < clean.length - 1; i++) {
+    const pPrev = clean[i - 1], pCurr = clean[i], pNext = clean[i + 1];
+    const v1 = new THREE.Vector3().subVectors(pCurr, pPrev);
+    const v2 = new THREE.Vector3().subVectors(pNext, pCurr);
+    const l1 = v1.length(), l2 = v2.length();
+    if (l1 < 0.6 || l2 < 0.6) continue;
+    const n1 = v1.clone().divideScalar(l1);
+    const n2 = v2.clone().divideScalar(l2);
+    if (n1.dot(n2) > 0.996 || n1.dot(n2) < -0.996) continue;
+    const r = Math.min(cornerR, l1 * 0.42, l2 * 0.42);
+    const pIn = pCurr.clone().addScaledVector(n1, -r);
+    const pOut = pCurr.clone().addScaledVector(n2, r);
+    if (prevEnd.distanceTo(pIn) > 0.3) path.add(new THREE.LineCurve3(prevEnd, pIn));
+    path.add(new THREE.QuadraticBezierCurve3(pIn, pCurr, pOut));
+    prevEnd = pOut;
+  }
+  const last = clean[clean.length - 1];
+  if (prevEnd.distanceTo(last) > 0.3) path.add(new THREE.LineCurve3(prevEnd, last));
+  return path;
+}
+
+// --- Module: src/ext/extStrut.js ---
+let _brickTex = null;
+function getBrickTexture() {
+  if (_brickTex) return _brickTex;
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const g = c.getContext('2d');
+
+  // Mortar base
+  g.fillStyle = '#9ca3af';
+  g.fillRect(0, 0, 512, 512);
+
+  const rows = 16;
+  const cols = 4;
+  const rowH = 512 / rows;
+  const colW = 512 / cols;
+  const mortar = 4;
+
+  for (let r = 0; r < rows; r++) {
+    const offset = (r % 2) * (colW * 0.5);
+    for (let col = -1; col <= cols; col++) {
+      const bx = col * colW + offset + mortar / 2;
+      const by = r * rowH + mortar / 2;
+      const bw = colW - mortar;
+      const bh = rowH - mortar;
+      // Subtle brick color variation
+      const shade = 138 + ((r * 37 + col * 53) % 34) - 17;
+      const red = Math.min(205, shade + 24);
+      const grn = Math.max(55, shade - 55);
+      const blu = Math.max(45, shade - 72);
+      g.fillStyle = `rgb(${red},${grn},${blu})`;
+      g.fillRect(bx, by, bw, bh);
+
+      // Subtle speckle
+      g.fillStyle = 'rgba(0,0,0,0.08)';
+      g.fillRect(bx + 4, by + 4, bw * 0.3, 3);
+    }
+  }
+
+  _brickTex = new THREE.CanvasTexture(c);
+  _brickTex.wrapS = THREE.RepeatWrapping;
+  _brickTex.wrapT = THREE.RepeatWrapping;
+  _brickTex.repeat.set(3.5, 4.5);
+  _brickTex.colorSpace = THREE.SRGBColorSpace;
+  return _brickTex;
+}
+
+/**
+ * Creates a true-profile 41x41 mm P1000T slotted channel Shape centered at (0,0) in X/Y,
+ * with open slot facing +Y in 2D shape space (which maps to +Z when rotated/extruded).
+ */
+function createP1000TShape() {
+  const W = EXT_M.strutW / 2;   // 20.5
+  const D = EXT_M.strutD / 2;   // 20.5
+  const t = EXT_M.strutT;       // 2.5
+  const slotHalf = EXT_M.slotW / 2; // 11.0
+  const lip = EXT_M.lipD;       // 7.0
+
+  const s = new THREE.Shape();
+  // Outer perimeter clockwise starting at top-left lip
+  s.moveTo(-slotHalf, D);
+  s.lineTo(-W, D);
+  s.lineTo(-W, -D);
+  s.lineTo(W, -D);
+  s.lineTo(W, D);
+  s.lineTo(slotHalf, D);
+  // Right inward-returned lip
+  s.lineTo(slotHalf, D - lip);
+  s.lineTo(slotHalf + t, D - lip);
+  s.lineTo(slotHalf + t, D - t);
+  s.lineTo(W - t, D - t);
+  s.lineTo(W - t, -D + t);
+  s.lineTo(-W + t, -D + t);
+  s.lineTo(-W + t, D - t);
+  s.lineTo(-slotHalf - t, D - t);
+  s.lineTo(-slotHalf - t, D - lip);
+  s.lineTo(-slotHalf, D - lip);
+  s.closePath();
+  return s;
+}
+
+let _p1000Shape = null;
+
+/**
+ * Builds a 41x41 mm stainless steel slotted channel along an axis ('x' | 'y' | 'z')
+ * centered at (cx, cy, cz) with given length.
+ * slotDir: '+z' (default, open slot faces +Z) or '+y' (open slot faces +Y).
+ */
+function createSlottedChannel(length, axis, mats, { caps = true, slotDir = '+z' } = {}) {
+  if (!_p1000Shape) _p1000Shape = createP1000TShape();
+  const grp = new THREE.Group();
+
+  const geo = new THREE.ExtrudeGeometry(_p1000Shape, {
+    depth: length,
+    bevelEnabled: false,
+    curveSegments: 1
+  });
+  geo.translate(0, 0, -length / 2);
+
+  if (axis === 'x') {
+    geo.rotateX(Math.PI / 2);
+    geo.rotateZ(Math.PI / 2);
+    if (slotDir === '+y') geo.rotateX(-Math.PI / 2);
+  } else if (axis === 'y') {
+    geo.rotateX(-Math.PI / 2);
+    // After rotateX(-PI/2), shape +Y becomes +Z (open slot faces +Z outwards)
+  } else if (axis === 'z') {
+    // Extrude along Z; shape +Y faces +Y
+  }
+
+  const mesh = new THREE.Mesh(geo, mats.stainless);
+  addEdges(mesh, 0x334155, 0.45);
+  grp.add(mesh);
+
+  // Rear oblong mounting slots visual detail (dark recesses)
+  const slotCount = Math.max(2, Math.floor(length / 100));
+  const slotGeo = new THREE.BoxGeometry(10, 22, 1.2);
+  for (let i = 0; i < slotCount; i++) {
+    const offset = -length / 2 + 50 + i * ((length - 100) / Math.max(1, slotCount - 1));
+    const sm = new THREE.Mesh(slotGeo, mats.darkSteel);
+    if (axis === 'y') {
+      sm.position.set(0, offset, -EXT_M.strutD / 2 + 2.2);
+    } else if (axis === 'x') {
+      sm.rotation.z = Math.PI / 2;
+      sm.position.set(offset, 0, -EXT_M.strutD / 2 + 2.2);
+    } else {
+      sm.rotation.x = Math.PI / 2;
+      sm.position.set(0, -EXT_M.strutD / 2 + 2.2, offset);
+    }
+    grp.add(sm);
+  }
+
+  if (caps) {
+    const capGeo = new THREE.BoxGeometry(EXT_M.strutW + 1, EXT_M.strutD + 1, 5);
+    [-length / 2 - 2.5, length / 2 + 2.5].forEach((pos) => {
+      const cap = new THREE.Mesh(capGeo, mats.ldpeBlack);
+      if (axis === 'x') {
+        cap.rotation.y = Math.PI / 2;
+        cap.position.x = pos;
+      } else if (axis === 'y') {
+        cap.rotation.x = Math.PI / 2;
+        cap.position.y = pos;
+      } else {
+        cap.position.z = pos;
+      }
+      grp.add(cap);
+    });
+  }
+
+  setShadowFlags(grp, true, true);
+  return grp;
+}
+
+/**
+ * 90-degree 4-hole gusseted strut bracket (stainless steel)
+ */
+function createGussetBracket90(mats) {
+  const grp = new THREE.Group();
+  const s = new THREE.Shape();
+  s.moveTo(0, 0);
+  s.lineTo(90, 0);
+  s.lineTo(90, 6);
+  s.lineTo(6, 6);
+  s.lineTo(6, 90);
+  s.lineTo(0, 90);
+  s.closePath();
+
+  const armGeo = new THREE.ExtrudeGeometry(s, { depth: 38, bevelEnabled: false });
+  armGeo.translate(0, 0, -19);
+  const arm = new THREE.Mesh(armGeo, mats.stainless);
+  addEdges(arm, 0x334155, 0.45);
+  grp.add(arm);
+
+  // Side gusset web
+  const webShape = new THREE.Shape();
+  webShape.moveTo(6, 6);
+  webShape.lineTo(84, 6);
+  webShape.lineTo(6, 84);
+  webShape.closePath();
+  const webGeo = new THREE.ExtrudeGeometry(webShape, { depth: 4, bevelEnabled: false });
+  [-19, 15].forEach((zOff) => {
+    const w = new THREE.Mesh(webGeo, mats.stainless);
+    w.position.z = zOff;
+    addEdges(w, 0x334155, 0.35);
+    grp.add(w);
+  });
+
+  // M10 bolt heads
+  const boltGeo = new THREE.CylinderGeometry(8, 8, 6, 6);
+  [[32, 9, 0], [68, 9, 0], [9, 32, Math.PI / 2], [9, 68, Math.PI / 2]].forEach(([bx, by, rot]) => {
+    const b = new THREE.Mesh(boltGeo, mats.chrome);
+    b.position.set(bx, by, 0);
+    b.rotation.z = rot;
+    grp.add(b);
+  });
+
+  setShadowFlags(grp, true, true);
+  return grp;
+}
+
+/**
+ * M10 Masonry sleeve anchor bolt + washer head protruding from strut rear slot
+ */
+function createMasonryAnchor(mats) {
+  const grp = new THREE.Group();
+  const washer = new THREE.Mesh(new THREE.BoxGeometry(24, 24, 4), mats.stainless);
+  washer.position.z = -EXT_M.strutD / 2 + 4.5;
+  const nut = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 8.5, 8, 6), mats.chrome);
+  nut.rotation.x = Math.PI / 2;
+  nut.position.z = -EXT_M.strutD / 2 + 10;
+  grp.add(washer, nut);
+  return grp;
+}
+
+function buildBrickWallAndVerticals(grp, mats) {
+  const wallW = 3400;
+  const wallH = 2600;
+
+  // 1. Brick Wall Backdrop (Z = -45.5 extending rearward)
+  if (extState.brickMode !== 'hidden') {
+    const tex = getBrickTexture();
+    tex.repeat.set(wallW / 900, wallH / 1200);
+    const wallGeo = new THREE.BoxGeometry(wallW, wallH, EXT_M.wallThick);
+    const brickMat = extState.brickMode === 'wireframe'
+      ? new THREE.MeshBasicMaterial({ color: 0x94a3b8, wireframe: true, transparent: true, opacity: 0.35 })
+      : new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: 0.88,
+          metalness: 0.02
+        });
+
+    const wall = new THREE.Mesh(wallGeo, brickMat);
+    wall.position.set(-400, wallH / 2, EXT_M.wallFaceZ - EXT_M.wallThick / 2);
+    wall.receiveShadow = true;
+    grp.add(wall);
+  }
+
+  const strutCenterZ = EXT_M.wallFaceZ + EXT_M.strutD / 2; // -25.0 mm (open slot faces +Z outwards)
+  let anchorCount = 0;
+
+  // 2. Two Vertical 1,500 mm SS Channels spaced 4 bricks apart (941 mm centers, X = ±470.5 mm)
+  const halfPitch = EXT_M.vertPitchX / 2; // 470.5 mm (900 mm clear = 4 bricks)
+  const vH = EXT_M.vertLen;               // 1,500 mm (2 x 1.5 m = 3.00 m exact)
+  const vCenterY = EXT_M.vertBotY + vH / 2;
+  const vAnchorYs = [980, 1240, 1500, 1780, 2060, 2340];
+
+  [-halfPitch, halfPitch].forEach((vx) => {
+    const ch = createSlottedChannel(vH, 'y', mats);
+    ch.position.set(vx, vCenterY, strutCenterZ);
+    grp.add(ch);
+
+    vAnchorYs.forEach((ay) => {
+      const anc = createMasonryAnchor(mats);
+      anc.position.set(vx, ay, strutCenterZ);
+      grp.add(anc);
+      anchorCount++;
+    });
+  });
+
+  return {
+    totalChannelMm: 2 * EXT_M.vertLen, // 3,000 mm exact
+    anchorCount
+  };
+}
+
+/**
+ * Angled 41x41 mm stainless steel diagonal brace between two 3D points
+ */
+function createDiagonalBrace(pA, pB, mats) {
+  const dir = new THREE.Vector3().subVectors(pB, pA);
+  const len = dir.length();
+  const mid = new THREE.Vector3().addVectors(pA, pB).multiplyScalar(0.5);
+
+  const brace = createSlottedChannel(len, 'y', mats, { caps: true });
+  brace.position.copy(mid);
+  brace.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  return { brace, lenMm: Math.round(len) };
+}
+
+// --- Module: src/three/textures.js ---
+function createZincSpangleTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#9aa6b4';
+  ctx.fillRect(0, 0, 512, 512);
+  let s = 42;
+  const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let i = 0; i < 720; i++) {
+    const x = rnd() * 512, y = rnd() * 512, r = 7 + rnd() * 21;
+    const b = Math.floor(134 + rnd() * 78);
+    ctx.fillStyle = `rgb(${b}, ${b + 5}, ${b + 12})`;
+    ctx.beginPath();
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + rnd() * 0.4;
+      const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2.5);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createPowderCoatBumpTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(256, 256);
+  let s = 1337;
+  const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = Math.floor(110 + rnd() * 42);
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(14, 14);
+  return tex;
+}
+
+function createBrushedMetalTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, 256, 256);
+  let s = 9001;
+  const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let y = 0; y < 256; y++) {
+    const v = Math.floor(105 + rnd() * 55);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(0, y, 256, 1);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 4);
+  return tex;
+}
+
+function createThreadBumpTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 128;
+  const ctx = c.getContext('2d');
+  for (let y = 0; y < 128; y++) {
+    const v = Math.floor(128 + 115 * Math.sin((y / 128) * Math.PI * 2 * 18));
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(0, y, 64, 1);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1, 5);
+  return tex;
+}
+
+function createKnurlBumpTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#303030';
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.strokeStyle = '#e5e5e5';
+  ctx.lineWidth = 3;
+  for (let i = -128; i < 256; i += 10) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 128, 128); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(i + 128, 0); ctx.lineTo(i, 128); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1);
+  return tex;
+}
+
+function createKamoerLabelTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 256, 128);
+  ctx.fillStyle = '#2563eb'; ctx.fillRect(10, 14, 8, 42);
+  ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillStyle = '#1e3a8a'; ctx.fillText('Kamoer', 26, 40);
+  ctx.font = 'bold 16px "JetBrains Mono", monospace'; ctx.fillStyle = '#0f172a'; ctx.fillText('NKP-DA-S10B', 26, 66);
+  ctx.font = '600 13px "JetBrains Mono", monospace'; ctx.fillStyle = '#334155'; ctx.fillText('DC 24V  85mL/min', 26, 92);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createBadgeTexture(line1, line2, border = '#38bdf8', textCol = '#e0f2fe') {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 112;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 512, 112);
+  ctx.strokeStyle = border; ctx.lineWidth = 6; ctx.strokeRect(4, 4, 504, 104);
+  ctx.font = 'bold 30px "JetBrains Mono", monospace';
+  ctx.fillStyle = textCol; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (line2) {
+    ctx.fillText(line1, 256, 38);
+    ctx.font = '600 22px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(line2, 256, 78);
+  } else {
+    ctx.fillText(line1, 256, 56);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// --- Module: src/ext/extCabinets.js ---
+function createYellowCabinetShell(labelTitle, labelSub, bottomY, mats) {
+  const grp = new THREE.Group();
+  const { encW, encH, encD, lugX, lugYOffsets, lugSize, lugT, cabRearZ } = EXT_M;
+
+  const yellowBodyMat = new THREE.MeshPhysicalMaterial({
+    color: 0xfacc15,
+    metalness: 0.16,
+    roughness: 0.34,
+    clearcoat: 0.42,
+    clearcoatRoughness: 0.22
+  });
+  const yellowDoorMat = new THREE.MeshPhysicalMaterial({
+    color: 0xfde047,
+    metalness: 0.16,
+    roughness: 0.30,
+    clearcoat: 0.48,
+    clearcoatRoughness: 0.20
+  });
+
+  // Main enclosure box shifted to cabRearZ
+  const bodyGeo = new THREE.BoxGeometry(encW, encH, encD - 15);
+  const body = new THREE.Mesh(bodyGeo, yellowBodyMat);
+  body.position.set(0, bottomY + encH / 2, cabRearZ + (encD - 15) / 2);
+  addEdges(body, 0x854d0e, 0.55);
+  grp.add(body);
+
+  // Front hinged door
+  const doorGeo = new THREE.BoxGeometry(encW - 6, encH - 6, 15);
+  const door = new THREE.Mesh(doorGeo, yellowDoorMat);
+  door.position.set(0, bottomY + encH / 2, cabRearZ + encD - 7.5);
+  addEdges(door, 0x713f12, 0.65);
+  grp.add(door);
+
+  // Left hinges (2x)
+  const hingeGeo = new THREE.CylinderGeometry(5, 5, 28, 12);
+  [100, encH - 100].forEach((hy) => {
+    const h = new THREE.Mesh(hingeGeo, mats.ldpeBlack);
+    h.position.set(-encW / 2 - 2, bottomY + hy, cabRearZ + encD - 6);
+    grp.add(h);
+  });
+
+  // Right quarter-turn lock
+  const lockBase = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 6, 16), mats.ldpeBlack);
+  lockBase.rotation.x = Math.PI / 2;
+  lockBase.position.set(encW / 2 - 26, bottomY + encH / 2, cabRearZ + encD + 2);
+  const lockKey = new THREE.Mesh(new THREE.BoxGeometry(16, 4, 4), mats.chrome);
+  lockKey.position.set(encW / 2 - 26, bottomY + encH / 2, cabRearZ + encD + 5);
+  grp.add(lockBase, lockKey);
+
+  // Front identification badge
+  const badgeTex = createBadgeTexture(labelTitle, labelSub, '#facc15', '#fef08a');
+  const badge = new THREE.Mesh(
+    new THREE.PlaneGeometry(240, 56),
+    new THREE.MeshBasicMaterial({ map: badgeTex })
+  );
+  badge.position.set(0, bottomY + encH - 95, cabRearZ + encD + 0.8);
+  grp.add(badge);
+
+  // 4x Rear mounting lugs resting flush on front of horizontal cross-rails (Z = 36.5 .. 40.5)
+  const lugGeo = new THREE.BoxGeometry(lugSize, lugSize, lugT);
+  const boltGeo = new THREE.CylinderGeometry(7.5, 7.5, 7, 6);
+  [-lugX, lugX].forEach((lx) => {
+    lugYOffsets.forEach((ly) => {
+      const lug = new THREE.Mesh(lugGeo, mats.galvPlate);
+      lug.position.set(lx, bottomY + ly, cabRearZ - lugT / 2);
+      addEdges(lug, 0x334155, 0.4);
+      grp.add(lug);
+
+      const bolt = new THREE.Mesh(boltGeo, mats.chrome);
+      bolt.rotation.x = Math.PI / 2;
+      bolt.position.set(lx, bottomY + ly, cabRearZ + 1.5);
+      grp.add(bolt);
+    });
+  });
+
+  setShadowFlags(grp, true, true);
+  return grp;
+}
+
+function buildCabinetsAndUmbilical(grp, mats) {
+  const wetY = EXT_M.wetBottomY;
+  const elecY = getElecBottomY();
+  const halfPitch = EXT_M.vertPitchX / 2; // ±470.5 mm
+  const timberZ = EXT_M.vertFrontZ + EXT_M.timberD / 2; // -4.5 + 22.5 = +18.0 mm
+
+  const timberMat = new THREE.MeshStandardMaterial({
+    color: 0xc2955d,
+    roughness: 0.78,
+    metalness: 0.04
+  });
+
+  // 4x Horizontal Timber Rails (1120 x 70 x 45 mm) bolted across the 2 vertical 1.5m SS channels
+  const timberYs = [
+    wetY + EXT_M.lugYOffsets[0],  // 1024 mm
+    wetY + EXT_M.lugYOffsets[1],  // 1476 mm
+    elecY + EXT_M.lugYOffsets[0], // 1674 mm
+    elecY + EXT_M.lugYOffsets[1]  // 2126 mm
+  ];
+
+  const timberGeo = new THREE.BoxGeometry(EXT_M.timberW, EXT_M.timberH, EXT_M.timberD);
+  const boltGeo = new THREE.CylinderGeometry(7.5, 7.5, 10, 6);
+  timberYs.forEach((ty) => {
+    const timber = new THREE.Mesh(timberGeo, timberMat);
+    timber.position.set(0, ty, timberZ);
+    addEdges(timber, 0x78350f, 0.45);
+    grp.add(timber);
+
+    // Coach bolts + washers securing each timber to the 2 vertical SS channels
+    [-halfPitch, halfPitch].forEach((vx) => {
+      const b = new THREE.Mesh(boltGeo, mats.chrome);
+      b.rotation.x = Math.PI / 2;
+      b.position.set(vx, ty, timberZ + EXT_M.timberD / 2 + 2);
+      grp.add(b);
+    });
+  });
+
+  // Lower Cabinet: WET (bolted onto front of lower 2 timbers)
+  const wetCab = createYellowCabinetShell(
+    'WET ENCLOSURE',
+    'ELDON 500×400×210 • PUMPS & WELLS',
+    wetY,
+    mats
+  );
+  grp.add(wetCab);
+
+  // Bottom gland bulkhead plate under Wet cabinet
+  const glandPlate = new THREE.Mesh(
+    new THREE.BoxGeometry(294, 6, 86),
+    mats.darkSteel
+  );
+  glandPlate.position.set(0, wetY - 3, EXT_M.cabRearZ + 106);
+  addEdges(glandPlate, 0x1e293b, 0.5);
+  grp.add(glandPlate);
+
+  // Upper Cabinet: ELECTRICALS (60 mm gap above Wet, lugs bolt directly to ±182 mm verticals)
+  const elecCab = createYellowCabinetShell(
+    'ELECTRICALS',
+    'ELDON 500×400×210 • CONTROLS & PSU',
+    elecY,
+    mats
+  );
+  grp.add(elecCab);
+
+  // Braided Umbilical Cord (Electricals bottom -> Wet top across 60 mm gap)
+  let umbilicalLenMm = 0;
+  if (extState.showUmbilical) {
+    const uX = 75;
+    const uZ = EXT_M.cabRearZ + 82;
+    const topExitY = elecY;
+    const botEntryY = wetY + EXT_M.encH;
+
+    const glandGeo = new THREE.CylinderGeometry(14, 14, 14, 16);
+    const gTop = new THREE.Mesh(glandGeo, mats.ldpeBlack);
+    gTop.position.set(uX, topExitY - 7, uZ);
+    const gBot = new THREE.Mesh(glandGeo, mats.ldpeBlack);
+    gBot.position.set(uX, botEntryY + 7, uZ);
+    grp.add(gTop, gBot);
+
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(uX, topExitY - 8, uZ),
+      new THREE.Vector3(uX + 8, (topExitY + botEntryY) / 2, uZ + 12),
+      new THREE.Vector3(uX, botEntryY + 8, uZ)
+    ]);
+    umbilicalLenMm = Math.round(curve.getLength());
+    const umbGeo = new THREE.TubeGeometry(curve, 24, 11, 14, false);
+    const umbMesh = new THREE.Mesh(umbGeo, mats.braidedSleeve);
+    addEdges(umbMesh, 0x0f172a, 0.3);
+    grp.add(umbMesh);
+  }
+
+  setShadowFlags(grp, true, true);
+  return {
+    crossRailCount: 0,
+    crossRailLenMm: 0,
+    umbilicalLenMm
+  };
+}
+
+// --- Module: src/ext/extPvcColumn.js ---
+function getPvcColumnCenterX() {
+  // On the RIGHT between the cabinets (+200 mm) and right vertical channel (+470.5 mm)
+  return 275 + extState.pvcColOD / 2;
+}
+
+function buildPvcColumn(grp, mats) {
+  const colX = getPvcColumnCenterX();
+  const colZ = EXT_M.pvcColZ; // +105 mm
+  const colBotY = EXT_M.pvcColBottomY; // 1000 mm
+  const colH = extState.pvcColH;        // ~1250 mm
+  const colTopY = colBotY + colH;
+  const od = extState.pvcColOD;
+  const rOut = od / 2;
+  const rIn = rOut - Math.max(3.2, od * 0.032);
+
+  const timberFrontZ = EXT_M.vertFrontZ + EXT_M.timberD; // +40.5 mm
+
+  // Two clamp elevations bolted directly into Timber 1 (1024 mm) and Timber 4 (2126 mm)
+  const clampHeights = [
+    EXT_M.wetBottomY + EXT_M.lugYOffsets[0],     // 1024 mm
+    getElecBottomY() + EXT_M.lugYOffsets[1]      // 2126 mm
+  ];
+  const boltGeo = new THREE.CylinderGeometry(7.5, 7.5, 8, 6);
+
+  clampHeights.forEach((cy) => {
+    // 1. Stainless flanged wall bracket screwed into horizontal timber front face (+40.5 mm)
+    const flange = new THREE.Mesh(new THREE.BoxGeometry(42, 48, 6), mats.stainless);
+    flange.position.set(colX, cy, timberFrontZ + 3);
+    addEdges(flange, 0x334155, 0.4);
+    grp.add(flange);
+
+    const b = new THREE.Mesh(boltGeo, mats.chrome);
+    b.rotation.x = Math.PI / 2;
+    b.position.set(colX, cy, timberFrontZ + 7);
+    grp.add(b);
+
+    // 2. Stainless standoff arm from timber flange out to pipe saddle (colX, colZ)
+    const strapLen = Math.max(16, (colZ - rOut) - (timberFrontZ + 6));
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(28, 12, strapLen + 10), mats.stainless);
+    strap.position.set(colX, cy, timberFrontZ + 6 + strapLen / 2);
+    addEdges(strap, 0x334155, 0.4);
+    grp.add(strap);
+
+    // 3. Stainless pipe saddle / U-bolt collar clamping the PVC column
+    const collarGeo = new THREE.CylinderGeometry(rOut + 4, rOut + 4, 28, 32, 1, true);
+    const collar = new THREE.Mesh(collarGeo, mats.stainless);
+    collar.position.set(colX, cy, colZ);
+    addEdges(collar, 0x334155, 0.45);
+    grp.add(collar);
+  });
+
+  // 4. Tall PVC DWV Pipe Body (semi-translucent so internal volume is visible)
+  const pts = [
+    new THREE.Vector2(rIn, 0),
+    new THREE.Vector2(rOut, 0),
+    new THREE.Vector2(rOut, colH),
+    new THREE.Vector2(rIn, colH),
+    new THREE.Vector2(rIn, 0)
+  ];
+  const pipeGeo = new THREE.LatheGeometry(pts, 40);
+  const pvcWallMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe8edf3,
+    roughness: 0.28,
+    metalness: 0.02,
+    clearcoat: 0.35,
+    transparent: true,
+    opacity: 0.54,
+    depthWrite: false,
+    side: THREE.DoubleSide
+  });
+  const pipeMesh = new THREE.Mesh(pipeGeo, pvcWallMat);
+  pipeMesh.position.set(colX, colBotY, colZ);
+  addEdges(pipeMesh, 0x64748b, 0.35);
+  grp.add(pipeMesh);
+
+  // Internal Liquid Column (configurable volume)
+  const maxVolL = (Math.PI * rIn * rIn * colH) / 1e6;
+  const currentVolL = maxVolL * extState.pvcFill;
+  if (extState.pvcFill > 0.01) {
+    const liqH = colH * Math.min(0.98, extState.pvcFill);
+    const liqMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0ea5e9,
+      emissive: 0x0369a1,
+      emissiveIntensity: 0.20,
+      roughness: 0.12,
+      transparent: true,
+      opacity: 0.72
+    });
+    const liqMesh = new THREE.Mesh(new THREE.CylinderGeometry(rIn - 1, rIn - 1, liqH, 32), liqMat);
+    liqMesh.position.set(colX, colBotY + liqH / 2, colZ);
+    grp.add(liqMesh);
+
+    const meniscus = new THREE.Mesh(
+      new THREE.CylinderGeometry(rIn - 1, rIn - 1, 3, 32),
+      new THREE.MeshBasicMaterial({ color: 0x7dd3fc })
+    );
+    meniscus.position.set(colX, colBotY + liqH, colZ);
+    grp.add(meniscus);
+  }
+
+  // Top DWV Socket Cap (10-tube manifold entry)
+  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(rOut + 5, rOut + 5, 42, 36), mats.pvcPressure);
+  topCap.position.set(colX, colTopY + 14, colZ);
+  addEdges(topCap, 0x334155, 0.45);
+  grp.add(topCap);
+
+  // Stepped PVC Socket Reducer Fittings: (225->)150 -> 100 -> 50 -> 25 mm
+  const steps = od >= 200
+    ? [[od, 150, 70], [150, 100, 62], [100, 50, 54], [50, 25, 46]]
+    : od >= 130
+      ? [[od, 100, 62], [100, 50, 54], [50, 25, 46]]
+      : [[od, 50, 54], [50, 25, 46]];
+
+  let curY = colBotY;
+  steps.forEach(([dTop, dBot, hFit]) => {
+    const rT = dTop / 2;
+    const rB = dBot / 2;
+    const ptsFit = [
+      new THREE.Vector2(rT + 4, 0),
+      new THREE.Vector2(rT + 4, -18),
+      new THREE.Vector2(rB + 3.5, -hFit),
+      new THREE.Vector2(rB + 3.5, -hFit - 16),
+      new THREE.Vector2(rB, -hFit - 16),
+      new THREE.Vector2(rB, 0)
+    ];
+    const fitMesh = new THREE.Mesh(new THREE.LatheGeometry(ptsFit, 32), mats.pvcPressure);
+    fitMesh.position.set(colX, curY, colZ);
+    addEdges(fitMesh, 0x334155, 0.45);
+    grp.add(fitMesh);
+
+    // Short PVC pipe stub between fittings
+    const stubH = 26;
+    const stub = new THREE.Mesh(new THREE.CylinderGeometry(rB, rB, stubH, 24), mats.pvcPipeWhite);
+    stub.position.set(colX, curY - hFit - 16 - stubH / 2, colZ);
+    addEdges(stub, 0x64748b, 0.35);
+    grp.add(stub);
+
+    curY -= (hFit + 16 + stubH);
+  });
+
+  // 25 mm Motorised Ball Valve directly below the 25 mm stub
+  const valveH = 92;
+  const valveY = curY - valveH / 2;
+
+  // True-union UPVC valve body + union nuts
+  const valveBody = new THREE.Mesh(new THREE.CylinderGeometry(20, 20, 48, 20), mats.pvcPressure);
+  valveBody.position.set(colX, valveY, colZ);
+  addEdges(valveBody, 0x1e293b, 0.45);
+  grp.add(valveBody);
+
+  const unionMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.35 });
+  [valveY + 32, valveY - 32].forEach((uy) => {
+    const nut = new THREE.Mesh(new THREE.CylinderGeometry(24, 24, 20, 8), unionMat);
+    nut.position.set(colX, uy, colZ);
+    addEdges(nut, 0x1e3a8a, 0.45);
+    grp.add(nut);
+  });
+
+  // Electric Motorised Actuator mounted to valve stem (+Z front)
+  const actMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.25 });
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 26, 16), mats.stainless);
+  stem.rotation.x = Math.PI / 2;
+  stem.position.set(colX, valveY, colZ + 24);
+  grp.add(stem);
+
+  const actBox = new THREE.Mesh(new THREE.BoxGeometry(78, 66, 74), actMat);
+  actBox.position.set(colX, valveY, colZ + 68);
+  addEdges(actBox, 0x0f172a, 0.55);
+  grp.add(actBox);
+
+  // Valve position indicator dome + cable gland on actuator
+  const dome = new THREE.Mesh(
+    new THREE.CylinderGeometry(14, 16, 12, 16),
+    new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.25 })
+  );
+  dome.position.set(colX, valveY + 39, colZ + 68);
+  grp.add(dome);
+
+  const actGland = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 16, 12), mats.ldpeBlack);
+  actGland.rotation.z = Math.PI / 2;
+  actGland.position.set(colX - 46, valveY - 14, colZ + 68);
+  grp.add(actGland);
+
+  // 25 mm PVC outlet tailpiece below motorised ball valve
+  const tailH = 95;
+  const tailPipe = new THREE.Mesh(new THREE.CylinderGeometry(12.5, 12.5, tailH, 20), mats.pvcPipeWhite);
+  tailPipe.position.set(colX, curY - valveH - tailH / 2, colZ);
+  addEdges(tailPipe, 0x64748b, 0.35);
+  grp.add(tailPipe);
+
+  setShadowFlags(grp, true, true);
+  return {
+    colX,
+    colZ,
+    colTopY,
+    colBotY,
+    valveY,
+    offsetArmLenMm: 0,
+    railLenMm: 0,
+    maxVolL,
+    currentVolL
+  };
+}
+
+// --- Module: src/ext/extContainers.js ---
+const _volTexCache = new Map();
+function getVolumeMarkerTexture(spec, unitColorHex) {
+  const key = `${spec.id}_${spec.vol}_${spec.h}`;
+  if (_volTexCache.has(key)) return _volTexCache.get(key);
+
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 512;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 256, 512);
+
+  const hexStr = '#' + unitColorHex.toString(16).padStart(6, '0');
+  g.fillStyle = 'rgba(15, 23, 42, 0.88)';
+  g.strokeStyle = hexStr;
+  g.lineWidth = 5;
+  g.beginPath();
+  g.roundRect(18, 22, 220, 92, 16);
+  g.fill();
+  g.stroke();
+
+  g.fillStyle = '#f8fafc';
+  g.font = 'bold 42px "JetBrains Mono", monospace';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(`${spec.vol} L`, 128, 56);
+
+  g.fillStyle = '#cbd5e1';
+  g.font = 'bold 22px "Inter", sans-serif';
+  g.fillText(`CONTAINER #${spec.id + 1}`, 128, 94);
+
+  // Graduation tick scale down the front of the tall narrow drum
+  g.strokeStyle = 'rgba(15, 23, 42, 0.92)';
+  g.fillStyle = 'rgba(15, 23, 42, 0.95)';
+  g.lineWidth = 4;
+  g.font = 'bold 22px "JetBrains Mono", monospace';
+  g.textAlign = 'left';
+
+  const steps = 4;
+  for (let i = 0; i <= steps; i++) {
+    const frac = i / steps;
+    const y = 472 - frac * 315;
+    const tickVol = Math.round(spec.vol * frac);
+    const tickW = i % 2 === 0 ? 44 : 26;
+    g.beginPath();
+    g.moveTo(64, y);
+    g.lineTo(64 + tickW, y);
+    g.stroke();
+
+    if (i > 0 && i % 2 === 0) {
+      g.fillText(`${tickVol}L`, 116, y + 2);
+    }
+  }
+
+  g.beginPath();
+  g.moveTo(64, 157);
+  g.lineTo(64, 472);
+  g.stroke();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  _volTexCache.set(key, tex);
+  return tex;
+}
+
+function createHdpeDrum(spec, fillRatio, mats) {
+  const grp = new THREE.Group();
+  const r = spec.dia / 2;
+  const h = spec.h;
+  const unitColor = UNIT_COLORS[spec.id % UNIT_COLORS.length];
+
+  // Semi-translucent HDPE tall narrow drum body
+  const hdpeMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe2e8f0,
+    roughness: 0.36,
+    metalness: 0.02,
+    clearcoat: 0.2,
+    transparent: true,
+    opacity: 0.72,
+    depthWrite: false
+  });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h - 22, 28), hdpeMat);
+  body.position.y = (h - 22) / 2;
+  addEdges(body, 0x94a3b8, 0.35);
+  grp.add(body);
+
+  // Tapered shoulder
+  const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.42, r, 22, 28), hdpeMat);
+  shoulder.position.y = h - 11;
+  grp.add(shoulder);
+
+  // Internal liquid fill computed from true nominal liter volume (1 L = 1,000,000 mm^3)
+  const rIn = r - 6;
+  const nominalFullH = Math.min(h - 46, (spec.vol * 1e6) / (Math.PI * rIn * rIn));
+  if (fillRatio > 0.02) {
+    const liqH = nominalFullH * Math.min(1.0, fillRatio);
+    const liqMat = new THREE.MeshPhysicalMaterial({
+      color: unitColor,
+      emissive: unitColor,
+      emissiveIntensity: 0.14,
+      roughness: 0.16,
+      transparent: true,
+      opacity: 0.56
+    });
+    const liq = new THREE.Mesh(new THREE.CylinderGeometry(rIn, rIn, liqH, 24), liqMat);
+    liq.position.y = liqH / 2 + 5;
+    grp.add(liq);
+
+    const meniscus = new THREE.Mesh(
+      new THREE.CylinderGeometry(rIn, rIn, 2, 24),
+      new THREE.MeshBasicMaterial({ color: unitColor, transparent: true, opacity: 0.85 })
+    );
+    meniscus.position.y = liqH + 5;
+    grp.add(meniscus);
+  }
+
+  // Front curved Volume Marker & Graduation Scale
+  const volTex = getVolumeMarkerTexture(spec, unitColor);
+  const labelGeo = new THREE.CylinderGeometry(
+    r + 1.5,
+    r + 1.5,
+    h * 0.78,
+    20,
+    1,
+    true,
+    -Math.PI * 0.28,
+    Math.PI * 0.56
+  );
+  const labelMat = new THREE.MeshBasicMaterial({
+    map: volTex,
+    transparent: true,
+    depthWrite: false
+  });
+  const volLabel = new THREE.Mesh(labelGeo, labelMat);
+  volLabel.position.y = (h - 22) * 0.5;
+  grp.add(volLabel);
+
+  // Color-coded screw cap + barb port
+  const capMat = new THREE.MeshStandardMaterial({ color: unitColor, roughness: 0.35 });
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(24, 24, 20, 20), capMat);
+  cap.position.y = h + 10;
+  grp.add(cap);
+
+  const barb = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 16, 12), mats.whiteBarb);
+  barb.position.y = h + 26;
+  grp.add(barb);
+
+  setShadowFlags(grp, true, true);
+  return grp;
+}
+
+function buildContainersAndShelf(grp, mats) {
+  const containers = getContainersForPreset(extState.containerPreset);
+  const { chemCabW: W, chemCabH: H, chemCabD: D, chemCabX: cabX, chemCabZ0: cabZ0 } = EXT_M;
+  const wallT = 18;
+
+  // 1. Floor Chemical Storage Cabinet Shell (offset +X / +Z from wall mount, clear of PVC pipe)
+  const cabMat = new THREE.MeshPhysicalMaterial({
+    color: 0x334155,
+    roughness: 0.45,
+    metalness: 0.45,
+    clearcoat: 0.2
+  });
+  const doorGlassMat = new THREE.MeshPhysicalMaterial({
+    color: 0x94a3b8,
+    roughness: 0.15,
+    metalness: 0.1,
+    transparent: true,
+    opacity: 0.24,
+    depthWrite: false
+  });
+
+  // Top worktop, bottom plinth, back, left & right sides
+  const topPanel = new THREE.Mesh(new THREE.BoxGeometry(W, wallT, D), cabMat);
+  topPanel.position.set(cabX, H - wallT / 2, cabZ0 + D / 2);
+  const botPanel = new THREE.Mesh(new THREE.BoxGeometry(W, 40, D), cabMat);
+  botPanel.position.set(cabX, 20, cabZ0 + D / 2);
+  const backPanel = new THREE.Mesh(new THREE.BoxGeometry(W, H, wallT), cabMat);
+  backPanel.position.set(cabX, H / 2, cabZ0 + wallT / 2);
+  const leftPanel = new THREE.Mesh(new THREE.BoxGeometry(wallT, H, D), cabMat);
+  leftPanel.position.set(cabX - W / 2 + wallT / 2, H / 2, cabZ0 + D / 2);
+  const rightPanel = new THREE.Mesh(new THREE.BoxGeometry(wallT, H, D), cabMat);
+  rightPanel.position.set(cabX + W / 2 - wallT / 2, H / 2, cabZ0 + D / 2);
+
+  [topPanel, botPanel, backPanel, leftPanel, rightPanel].forEach((p) => {
+    addEdges(p, 0x0f172a, 0.55);
+    grp.add(p);
+  });
+
+  // Twin semi-translucent front doors + handles
+  [-W / 4, W / 4].forEach((dx) => {
+    const door = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - wallT - 4, H - 64, 12), doorGlassMat);
+    door.position.set(cabX + dx, H / 2 + 10, cabZ0 + D - 6);
+    addEdges(door, 0x64748b, 0.5);
+    grp.add(door);
+  });
+  [-24, 24].forEach((hx) => {
+    const handle = new THREE.Mesh(new THREE.BoxGeometry(10, 90, 14), mats.chrome);
+    handle.position.set(cabX + hx, H / 2 + 40, cabZ0 + D + 7);
+    grp.add(handle);
+  });
+
+  // Top bulkhead grommet strip aligned under Wet enclosure (X = 0)
+  const grommet = new THREE.Mesh(new THREE.BoxGeometry(280, 12, 60), mats.ldpeBlack);
+  grommet.position.set(0, H + 4, cabZ0 + 115);
+  grp.add(grommet);
+
+  // 2. Place all 10x 30L barrels inside the offset floor cabinet in 2 rows of 5
+  const floorY = 40;
+  const colPitch = 322;
+  const rowZs = [cabZ0 + 190, cabZ0 + 530]; // Rear row & front row
+
+  const ports = [];
+  containers.forEach((spec, idx) => {
+    const row = Math.floor(idx / 5);
+    const col = idx % 5;
+    const cx = cabX + (col - 2) * colPitch;
+    const cz = rowZs[row];
+
+    const drum = createHdpeDrum(spec, extState.containerFill, mats);
+    drum.position.set(cx, floorY, cz);
+    grp.add(drum);
+
+    ports.push({
+      id: spec.id,
+      label: spec.label,
+      vol: spec.vol,
+      mount: 'cabinet',
+      topPort: new THREE.Vector3(cx, floorY + spec.h + 32, cz)
+    });
+  });
+
+  setShadowFlags(grp, true, true);
+  return {
+    ports,
+    railLenMm: 0,
+    bracketArmLenMm: 0,
+    braceTotalLenMm: 0
+  };
+}
+
+// --- Module: src/ext/extTubing.js ---
+function buildExternalTubing(grp, containerPorts, pvcInfo, mats) {
+  if (!extState.showTubes) {
+    return { inputLenMm: 0, outputLenMm: 0 };
+  }
+
+  let inputLenMm = 0;
+  let outputLenMm = 0;
+
+  const wetBotY = EXT_M.wetBottomY; // 500 mm
+  const elecTopY = EXT_M.wetBottomY + EXT_M.encH * 2 + EXT_M.cabGapY; // 1650 mm
+  const cabZ = EXT_M.cabRearZ; // 40.5 mm
+
+  // --- 1. 10x INPUT TUBES (10 containers inside floor cabinet -> roof grommet -> Wet bottom gland) ---
+  const grommetY = EXT_M.chemCabH + 4; // 854 mm
+  containerPorts.forEach((port, idx) => {
+    const color = UNIT_COLORS[idx % UNIT_COLORS.length];
+    const mat = new THREE.MeshPhysicalMaterial({
+      color,
+      roughness: 0.24,
+      metalness: 0.04,
+      clearcoat: 0.45
+    });
+
+    const p0 = port.topPort.clone();
+    const gromX = -90 + idx * 20;
+    const gromZ = EXT_M.chemCabZ0 + 105 + Math.floor(idx / 5) * 20;
+    const glandX = -90 + idx * 20;
+    const glandZ = cabZ + 122;
+
+    const pts = [
+      p0,
+      new THREE.Vector3(p0.x, Math.min(EXT_M.chemCabH - 30, p0.y + 50), p0.z),
+      new THREE.Vector3(gromX, grommetY - 25, gromZ),
+      new THREE.Vector3(gromX, grommetY + 25, gromZ),
+      new THREE.Vector3(glandX, wetBotY - 40, glandZ),
+      new THREE.Vector3(glandX, wetBotY - 4, glandZ)
+    ];
+
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.25);
+    inputLenMm += curve.getLength();
+    const tubeMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 44, 3.2, 8, false), mat);
+    grp.add(tubeMesh);
+  });
+
+  // --- 2. 10x GROUPED OUTPUT TUBES (Wet cabinet bottom gland -> Top of 1.25 m PVC Column on RIGHT) ---
+  const { colX, colZ, colTopY } = pvcInfo;
+  const bundleRiseX = 238;
+  const bundleRiseZ = cabZ + 92;
+
+  for (let idx = 0; idx < 10; idx++) {
+    const color = UNIT_COLORS[idx % UNIT_COLORS.length];
+    const mat = new THREE.MeshPhysicalMaterial({
+      color,
+      roughness: 0.24,
+      metalness: 0.04,
+      clearcoat: 0.45
+    });
+
+    const ringAngle = (idx / 10) * Math.PI * 2;
+    const ringR = 11;
+    const bx = Math.cos(ringAngle) * ringR;
+    const bz = Math.sin(ringAngle) * ringR;
+
+    const glandX = -90 + idx * 20;
+    const glandZ = cabZ + 88;
+
+    const capR = Math.min(extState.pvcColOD * 0.34, 42);
+    const capX = colX + Math.cos(ringAngle) * capR;
+    const capZ = colZ + Math.sin(ringAngle) * capR;
+
+    const pts = [
+      new THREE.Vector3(glandX, wetBotY - 4, glandZ),
+      new THREE.Vector3(glandX, wetBotY - 58, glandZ),
+      new THREE.Vector3(bundleRiseX + bx, wetBotY - 48, bundleRiseZ + bz),
+      new THREE.Vector3(bundleRiseX + bx, (wetBotY + colTopY) * 0.5, bundleRiseZ + bz),
+      new THREE.Vector3(bundleRiseX + bx, colTopY + 55, bundleRiseZ + bz),
+      new THREE.Vector3(colX - extState.pvcColOD * 0.5 + bx * 0.6, colTopY + 90, colZ + bz * 0.6),
+      new THREE.Vector3(capX, colTopY + 85, capZ),
+      new THREE.Vector3(capX, colTopY + 34, capZ)
+    ];
+
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.25);
+    outputLenMm += curve.getLength();
+    const tubeMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 3.2, 8, false), mat);
+    grp.add(tubeMesh);
+  }
+
+  // Cable tie collars along the vertical grouped output bundle
+  const tieGeo = new THREE.CylinderGeometry(16, 16, 14, 16);
+  for (let ty = wetBotY + 100; ty <= colTopY; ty += 340) {
+    const tie = new THREE.Mesh(tieGeo, mats.ldpeBlack);
+    tie.position.set(bundleRiseX, ty, bundleRiseZ);
+    grp.add(tie);
+  }
+
+  // Cable tie collars on the right-side grouped input bundle
+  for (let ty = wetBotY + 120; ty <= elecTopY + 20; ty += 340) {
+    const tie = new THREE.Mesh(new THREE.CylinderGeometry(20, 20, 14, 16), mats.ldpeBlack);
+    tie.position.set(244, ty, cabZ + 71);
+    grp.add(tie);
+  }
+
+  setShadowFlags(grp, true, false);
+  return {
+    inputLenMm: Math.round(inputLenMm),
+    outputLenMm: Math.round(outputLenMm)
+  };
+}
+
+// --- Module: src/extMain.js ---
+function createExtMaterials() {
+  const brushedTex = createBrushedMetalTexture();
+  const zincMap = createZincSpangleTexture();
+  return {
+    stainless: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, bumpMap: brushedTex, bumpScale: 0.06, metalness: 0.92, roughness: 0.20 }),
+    galvPlate: new THREE.MeshStandardMaterial({ map: zincMap, roughnessMap: zincMap, color: 0xe2e8f0, metalness: 0.82, roughness: 0.32 }),
+    darkSteel: new THREE.MeshStandardMaterial({ color: 0x334155, bumpMap: brushedTex, bumpScale: 0.08, metalness: 0.78, roughness: 0.36 }),
+    chrome: new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.96, roughness: 0.10 }),
+    ldpeBlack: new THREE.MeshStandardMaterial({ color: 0x14171d, roughness: 0.56, metalness: 0.06 }),
+    braidedSleeve: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.82, metalness: 0.10 }),
+    pvcPipeWhite: new THREE.MeshPhysicalMaterial({ color: 0xe8edf3, roughness: 0.30, metalness: 0.02, clearcoat: 0.28, side: THREE.DoubleSide }),
+    pvcPressure: new THREE.MeshPhysicalMaterial({ color: 0x64748b, roughness: 0.36, metalness: 0.06, clearcoat: 0.18, side: THREE.DoubleSide }),
+    whiteBarb: new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.28, metalness: 0.04, clearcoat: 0.30 })
+  };
+}
+
+function makeDimSprite(text, color = '#38bdf8') {
+  const c = document.createElement('canvas');
+  c.width = 420;
+  c.height = 84;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(15, 23, 42, 0.86)';
+  g.strokeStyle = color;
+  g.lineWidth = 3;
+  g.beginPath();
+  g.roundRect(6, 6, 408, 72, 14);
+  g.fill();
+  g.stroke();
+
+  g.fillStyle = '#f8fafc';
+  g.font = 'bold 28px "JetBrains Mono", monospace';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(text, 210, 44);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  mat.userData = { disposeMap: true };
+  const sp = new THREE.Sprite(mat);
+  sp.scale.set(270, 54, 1);
+  return sp;
+}
+
+function addDimLine(grp, pA, pB, label, colorHex = 0x38bdf8, textColor = '#38bdf8') {
+  const geo = new THREE.BufferGeometry().setFromPoints([pA, pB]);
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.85 }));
+  grp.add(line);
+
+  const mid = pA.clone().add(pB).multiplyScalar(0.5);
+  const sp = makeDimSprite(label, textColor);
+  sp.position.copy(mid);
+  grp.add(sp);
+}
+
+function buildDimensions(grp, pvcInfo) {
+  if (!extState.showDims) return;
+
+  // 4-Brick vertical slotted channel pitch
+  const halfPitch = EXT_M.vertPitchX / 2;
+  addDimLine(
+    grp,
+    new THREE.Vector3(-halfPitch, 2410, 20),
+    new THREE.Vector3(halfPitch, 2410, 20),
+    `SS STRUT PITCH ${EXT_M.vertPitchX} mm (4 bricks)`,
+    0x38bdf8, '#38bdf8'
+  );
+
+  // Floor Chemical Cabinet height (at offset X = chemCabX)
+  addDimLine(
+    grp,
+    new THREE.Vector3(EXT_M.chemCabX + EXT_M.chemCabW / 2 + 65, 0, EXT_M.chemCabZ0 + EXT_M.chemCabD / 2),
+    new THREE.Vector3(EXT_M.chemCabX + EXT_M.chemCabW / 2 + 65, EXT_M.chemCabH, EXT_M.chemCabZ0 + EXT_M.chemCabD / 2),
+    `CHEM CAB ${EXT_M.chemCabW}×${EXT_M.chemCabH}×${EXT_M.chemCabD}`,
+    0x38bdf8, '#38bdf8'
+  );
+
+  // Clear space below PVC pipe down to floor
+  addDimLine(
+    grp,
+    new THREE.Vector3(pvcInfo.colX, 0, pvcInfo.colZ),
+    new THREE.Vector3(pvcInfo.colX, pvcInfo.colBotY, pvcInfo.colZ),
+    `CLEAR BELOW PVC ${pvcInfo.colBotY} mm`,
+    0x34d399, '#34d399'
+  );
+
+  // Electricals + Wet gap
+  addDimLine(
+    grp,
+    new THREE.Vector3(245, EXT_M.wetBottomY + EXT_M.encH, EXT_M.cabRearZ + 110),
+    new THREE.Vector3(245, getElecBottomY(), EXT_M.cabRearZ + 110),
+    `GAP ${EXT_M.cabGapY} mm`,
+    0xfacc15, '#facc15'
+  );
+
+  // Tall PVC Column height, internal volume & 25 mm step-down
+  addDimLine(
+    grp,
+    new THREE.Vector3(pvcInfo.colX + extState.pvcColOD / 2 + 95, pvcInfo.colBotY, pvcInfo.colZ),
+    new THREE.Vector3(pvcInfo.colX + extState.pvcColOD / 2 + 95, pvcInfo.colTopY, pvcInfo.colZ),
+    `PVC Ø${extState.pvcColOD}→25mm (${pvcInfo.currentVolL.toFixed(1)}/${pvcInfo.maxVolL.toFixed(1)} L)`,
+    0x34d399, '#34d399'
+  );
+}
+
+function rebuildExternalScene() {
+  Object.values(extCtx.groups).forEach((g) => disposeGroup(g));
+
+  const strutInfo = buildBrickWallAndVerticals(extCtx.groups.wall, extCtx.mats);
+  const cabInfo = buildCabinetsAndUmbilical(extCtx.groups.cabinets, extCtx.mats);
+  const pvcInfo = buildPvcColumn(extCtx.groups.pvc, extCtx.mats);
+  const contInfo = buildContainersAndShelf(extCtx.groups.containers, extCtx.mats);
+  const tubeInfo = buildExternalTubing(extCtx.groups.tubing, contInfo.ports, pvcInfo, extCtx.mats);
+  buildDimensions(extCtx.groups.dims, pvcInfo);
+
+  // Compute total 41x41 mm SS strut length (exact 3,000 mm = 3.00 m)
+  const totalStrutMm = strutInfo.totalChannelMm;
+  const totalTubeM = ((tubeInfo.inputLenMm + tubeInfo.outputLenMm) / 1000).toFixed(1);
+
+  // Update HUD & PVC volume readout
+  const hudStrut = document.getElementById('hud-strut-len');
+  if (hudStrut) hudStrut.textContent = `${(totalStrutMm / 1000).toFixed(2)} / 3.00 m`;
+  const hudTube = document.getElementById('hud-tube-len');
+  if (hudTube) hudTube.textContent = `${totalTubeM} m`;
+  const hudPvc = document.getElementById('hud-pvc-spec');
+  if (hudPvc) hudPvc.textContent = `${pvcInfo.currentVolL.toFixed(1)} / ${pvcInfo.maxVolL.toFixed(1)} L`;
+  const hudPvcDim = document.getElementById('hud-pvc-dim');
+  if (hudPvcDim) hudPvcDim.textContent = `Ø${extState.pvcColOD}→25 × ${extState.pvcColH}`;
+  const valPvcFill = document.getElementById('val-pvc-fill');
+  if (valPvcFill) {
+    valPvcFill.textContent = `${pvcInfo.currentVolL.toFixed(1)} / ${pvcInfo.maxVolL.toFixed(1)} L (${Math.round(extState.pvcFill * 100)}%)`;
+  }
+
+  // Update BOM
+  extState.bomItems = [
+    { item: '41×41 mm SS 316 Slotted Channel (P1000T)', qty: `${(totalStrutMm / 1000).toFixed(2)} m`, note: '2× 1,500 mm verticals, 4 bricks apart (900 mm clear)' },
+    { item: 'Horizontal Timber Rails (1120×70×45 mm)', qty: '4 pcs', note: 'Bolted across verticals; carries enclosures + PVC pipe' },
+    { item: 'M10 Mechanical Masonry Anchor Screws (SS)', qty: `${strutInfo.anchorCount} pcs`, note: '6× per vertical into solid brick (no chem bolts)' },
+    { item: 'M10 Channel Nuts, Coach Bolts & Wood Screws', qty: '24 sets', note: '8× timber-to-strut, 8× cabinet lugs, 2× PVC saddles' },
+    { item: 'ELDON MAS0504021R1021 Yellow Enclosures', qty: '2 pcs', note: 'Electricals (upper) + Wet (lower) mounted to timbers' },
+    { item: 'Braided Umbilical Cord + Cable Glands', qty: `${(cabInfo.umbilicalLenMm / 1000).toFixed(2)} m`, note: 'Electricals bottom → Wet top' },
+    { item: `PVC DWV Column (Ø${extState.pvcColOD} mm, ${pvcInfo.maxVolL.toFixed(1)} L)`, qty: `${(extState.pvcColH / 1000).toFixed(2)} m`, note: `Right side, stepped reducers 150→100→50→25 mm` },
+    { item: 'Stepped PVC Reducers (150→100, 100→50, 50→25)', qty: '3 pcs', note: 'Socket reducer fittings + short PVC stubs' },
+    { item: '25 mm Motorised Ball Valve (UPVC + Actuator)', qty: '1 pc', note: 'True-union 25 mm valve below stepped reducers' },
+    { item: `Floor Chemical Cabinet (${EXT_M.chemCabW}×${EXT_M.chemCabH}×${EXT_M.chemCabD})`, qty: '1 pc', note: 'Left side (-620 mm X / +80 mm Z); holds 10× 30L barrels' },
+    { item: `HDPE Chemical Barrels (${extState.containerPreset})`, qty: '10 pcs', note: 'Inside floor cabinet (2 rows × 5) with volume markers' },
+    { item: 'Input Tubes (10× Cabinet → Wet Gland)', qty: `${(tubeInfo.inputLenMm / 1000).toFixed(1)} m`, note: '1 tube per barrel through roof grommet' },
+    { item: 'Grouped Output Tubes (Wet → PVC Top)', qty: `${(tubeInfo.outputLenMm / 1000).toFixed(1)} m`, note: '10-tube bundled harness on right side' }
+  ];
+  renderBomList();
+}
+
+function renderBomList() {
+  const el = document.getElementById('ext-bom-list');
+  if (!el) return;
+  el.innerHTML = extState.bomItems
+    .map((b) => `
+      <div class="bom-row" style="padding:8px 10px;border-bottom:1px solid rgba(148,163,184,0.14);">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;color:#f1f5f9;font-size:12px;">
+          <span>${b.item}</span>
+          <span style="color:#38bdf8;font-family:'JetBrains Mono',monospace;white-space:nowrap;">${b.qty}</span>
+        </div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">${b.note}</div>
+      </div>
+    `)
+    .join('');
+}
+
+function flyToPreset(name) {
+  const pvcX = getPvcColumnCenterX();
+  const presets = {
+    full: { pos: new THREE.Vector3(-900, 1650, 3450), target: new THREE.Vector3(-280, 1100, 260) },
+    cabinets: { pos: new THREE.Vector3(520, 1600, 1350), target: new THREE.Vector3(40, 1550, 80) },
+    pvc: { pos: new THREE.Vector3(pvcX + 480, 1680, 1250), target: new THREE.Vector3(pvcX, 1525, 105) },
+    containers: { pos: new THREE.Vector3(EXT_M.chemCabX - 420, 680, 2250), target: new THREE.Vector3(EXT_M.chemCabX, 380, EXT_M.chemCabZ0 + 360) },
+    tubing: { pos: new THREE.Vector3(420, 1350, 1650), target: new THREE.Vector3(60, 1250, 120) }
+  };
+  const p = presets[name] || presets.full;
+  extCamLerp.pos = p.pos;
+  extCamLerp.target = p.target;
+  extCamLerp.active = true;
+}
+
+function exportBomCsv() {
+  const header = 'Item,Quantity,Notes\n';
+  const rows = extState.bomItems
+    .map((b) => `"${b.item.replace(/"/g, '""')}","${b.qty}","${b.note.replace(/"/g, '""')}"`)
+    .join('\n');
+  const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'external-wall-mount-bom.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function init() {
+  const container = document.getElementById('viewport');
+  extCtx.scene = new THREE.Scene();
+  extCtx.scene.background = new THREE.Color(0x080c14);
+
+  extCtx.camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 5, 12000);
+  extCtx.camera.position.set(950, 1850, 3400);
+
+  extCtx.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  extCtx.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  extCtx.renderer.setSize(window.innerWidth, window.innerHeight);
+  extCtx.renderer.shadowMap.enabled = true;
+  extCtx.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  extCtx.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  extCtx.renderer.toneMappingExposure = 1.08;
+  extCtx.renderer.outputColorSpace = THREE.SRGBColorSpace;
+  container.appendChild(extCtx.renderer.domElement);
+
+  const pmrem = new THREE.PMREMGenerator(extCtx.renderer);
+  extCtx.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+
+  extCtx.controls = new OrbitControls(extCtx.camera, extCtx.renderer.domElement);
+  extCtx.controls.target.set(0, 1550, 80);
+  extCtx.controls.enableDamping = true;
+  extCtx.controls.dampingFactor = 0.07;
+  extCtx.controls.minDistance = 200;
+  extCtx.controls.maxDistance = 6500;
+  extCtx.controls.addEventListener('start', () => { extCamLerp.active = false; });
+
+  // Studio Lighting
+  extCtx.scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.72));
+  const key = new THREE.DirectionalLight(0xfffbeb, 1.45);
+  key.position.set(1400, 3400, 2200);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.near = 200;
+  key.shadow.camera.far = 7000;
+  key.shadow.camera.left = -2000;
+  key.shadow.camera.right = 2000;
+  key.shadow.camera.top = 2400;
+  key.shadow.camera.bottom = -1800;
+  key.shadow.bias = -0.0004;
+  extCtx.scene.add(key);
+
+  const fill = new THREE.DirectionalLight(0x93c5fd, 0.55);
+  fill.position.set(-1600, 1800, 1400);
+  extCtx.scene.add(fill);
+
+  // Solid Ground Plane at Y = 0 + Floor Grid
+  const groundMat = new THREE.MeshStandardMaterial({
+    color: 0x1e293b,
+    roughness: 0.92,
+    metalness: 0.04
+  });
+  const groundPlane = new THREE.Mesh(new THREE.PlaneGeometry(4800, 3200), groundMat);
+  groundPlane.rotation.x = -Math.PI / 2;
+  groundPlane.position.set(0, 0, 1200);
+  groundPlane.receiveShadow = true;
+  extCtx.scene.add(groundPlane);
+
+  const grid = new THREE.GridHelper(4800, 48, 0x475569, 0x0f172a);
+  grid.position.set(0, 1.5, 1200);
+  extCtx.scene.add(grid);
+
+  extCtx.mats = createExtMaterials();
+  ['wall', 'cabinets', 'pvc', 'containers', 'tubing', 'dims'].forEach((k) => {
+    const g = new THREE.Group();
+    extCtx.groups[k] = g;
+    extCtx.scene.add(g);
+  });
+
+  rebuildExternalScene();
+
+  // Bind UI Controls
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => flyToPreset(btn.dataset.preset));
+  });
+
+  const contPresetSel = document.getElementById('sel-cont-preset');
+  contPresetSel?.addEventListener('change', () => {
+    extState.containerPreset = contPresetSel.value;
+    rebuildExternalScene();
+  });
+
+  const pvcOdSel = document.getElementById('sel-pvc-od');
+  pvcOdSel?.addEventListener('change', () => {
+    extState.pvcColOD = Number(pvcOdSel.value);
+    rebuildExternalScene();
+  });
+
+  const pvcHSlider = document.getElementById('inp-pvc-h');
+  const pvcHVal = document.getElementById('val-pvc-h');
+  pvcHSlider?.addEventListener('input', () => {
+    extState.pvcColH = Number(pvcHSlider.value);
+    if (pvcHVal) pvcHVal.textContent = `${extState.pvcColH} mm`;
+    rebuildExternalScene();
+  });
+
+  const brickSel = document.getElementById('sel-brick');
+  brickSel?.addEventListener('change', () => {
+    extState.brickMode = brickSel.value;
+    rebuildExternalScene();
+  });
+
+  const btnMenu = document.getElementById('btn-toggle-menu');
+  const sidebar = document.getElementById('ext-sidebar');
+  btnMenu?.addEventListener('click', () => {
+    const hidden = sidebar?.classList.toggle('ext-hidden');
+    btnMenu.classList.toggle('is-active', !hidden);
+  });
+
+  const btnHud = document.getElementById('btn-toggle-hud');
+  const hud = document.getElementById('details-hud');
+  btnHud?.addEventListener('click', () => {
+    const hidden = hud?.classList.toggle('ext-hidden');
+    btnHud.classList.toggle('is-active', !hidden);
+  });
+
+  const btnLabels = document.getElementById('btn-toggle-labels');
+  const chkDims = document.getElementById('chk-dims');
+  btnLabels?.addEventListener('click', () => {
+    extState.showDims = !extState.showDims;
+    if (chkDims) chkDims.checked = extState.showDims;
+    btnLabels.classList.toggle('is-active', extState.showDims);
+    rebuildExternalScene();
+  });
+
+  const pvcFillSlider = document.getElementById('inp-pvc-fill');
+  pvcFillSlider?.addEventListener('input', () => {
+    extState.pvcFill = Number(pvcFillSlider.value) / 100;
+    rebuildExternalScene();
+  });
+
+  const fillSlider = document.getElementById('inp-fill');
+  const fillVal = document.getElementById('val-fill');
+  fillSlider?.addEventListener('input', () => {
+    extState.containerFill = Number(fillSlider.value) / 100;
+    if (fillVal) fillVal.textContent = `${fillSlider.value}%`;
+    rebuildExternalScene();
+  });
+
+  chkDims?.addEventListener('change', () => {
+    extState.showDims = chkDims.checked;
+    btnLabels?.classList.toggle('is-active', extState.showDims);
+    rebuildExternalScene();
+  });
+
+  const chkTubes = document.getElementById('chk-tubes');
+  chkTubes?.addEventListener('change', () => {
+    extState.showTubes = chkTubes.checked;
+    rebuildExternalScene();
+  });
+
+  const chkUmb = document.getElementById('chk-umbilical');
+  chkUmb?.addEventListener('change', () => {
+    extState.showUmbilical = chkUmb.checked;
+    rebuildExternalScene();
+  });
+
+  document.getElementById('btn-export-bom')?.addEventListener('click', exportBomCsv);
+
+  window.addEventListener('resize', () => {
+    extCtx.camera.aspect = window.innerWidth / window.innerHeight;
+    extCtx.camera.updateProjectionMatrix();
+    extCtx.renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (extCamLerp.active && extCamLerp.pos && extCamLerp.target) {
+      extCtx.camera.position.lerp(extCamLerp.pos, 0.08);
+      extCtx.controls.target.lerp(extCamLerp.target, 0.08);
+      if (extCtx.camera.position.distanceTo(extCamLerp.pos) < 5) {
+        extCamLerp.active = false;
+      }
+    }
+    extCtx.controls.update();
+    extCtx.renderer.render(extCtx.scene, extCtx.camera);
+  }
+  animate();
+}
+
+init();
+  </script>
+</body>
+</html>

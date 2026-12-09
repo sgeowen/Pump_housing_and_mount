@@ -20,53 +20,53 @@ const OUTPUT_PATH = path.join(ROOT, 'pump-housing-cad.html');
 
 const IMPORT_RE = /^import\s+([\s\S]*?)\s+from\s+['"]([^'"]+)['"];?\s*$/gm;
 
-const visited = new Set();
-const visiting = new Set();
-const orderedModules = [];
-const externalImports = new Map(); // specifier -> Set of full import clauses
+function bundleApp({ templatePath, entryPath, outputPath, scriptTag }) {
+  const visited = new Set();
+  const visiting = new Set();
+  const orderedModules = [];
+  const externalImports = new Map();
 
-function walkModule(filePath) {
-  const abs = path.resolve(filePath);
-  if (visited.has(abs)) return;
-  if (visiting.has(abs)) {
-    throw new Error(`Circular dependency detected involving: ${path.relative(ROOT, abs)}`);
-  }
-  visiting.add(abs);
-
-  const raw = fs.readFileSync(abs, 'utf8');
-  const localDeps = [];
-
-  const stripped = raw.replace(IMPORT_RE, (full, clause, spec) => {
-    if (spec.startsWith('.')) {
-      const depPath = path.resolve(path.dirname(abs), spec);
-      localDeps.push(depPath);
-      return '';
+  function walkModule(filePath) {
+    const abs = path.resolve(filePath);
+    if (visited.has(abs)) return;
+    if (visiting.has(abs)) {
+      throw new Error(`Circular dependency detected involving: ${path.relative(ROOT, abs)}`);
     }
-    const normalized = `import ${clause.trim()} from '${spec}';`;
-    if (!externalImports.has(spec)) externalImports.set(spec, new Set());
-    externalImports.get(spec).add(normalized);
-    return '';
-  });
+    visiting.add(abs);
 
-  for (const dep of localDeps) {
-    walkModule(dep);
+    const raw = fs.readFileSync(abs, 'utf8');
+    const localDeps = [];
+
+    const stripped = raw.replace(IMPORT_RE, (full, clause, spec) => {
+      if (spec.startsWith('.')) {
+        const depPath = path.resolve(path.dirname(abs), spec);
+        localDeps.push(depPath);
+        return '';
+      }
+      const normalized = `import ${clause.trim()} from '${spec}';`;
+      if (!externalImports.has(spec)) externalImports.set(spec, new Set());
+      externalImports.get(spec).add(normalized);
+      return '';
+    });
+
+    for (const dep of localDeps) {
+      walkModule(dep);
+    }
+
+    visiting.delete(abs);
+    visited.add(abs);
+
+    const cleaned = stripped
+      .replace(/^export\s+(?=(?:async\s+)?(?:function|const|let|var|class)\b)/gm, '')
+      .trim();
+
+    orderedModules.push({
+      rel: path.relative(ROOT, abs).replace(/\\/g, '/'),
+      code: cleaned
+    });
   }
 
-  visiting.delete(abs);
-  visited.add(abs);
-
-  const cleaned = stripped
-    .replace(/^export\s+(?=(?:async\s+)?(?:function|const|let|var|class)\b)/gm, '')
-    .trim();
-
-  orderedModules.push({
-    rel: path.relative(ROOT, abs).replace(/\\/g, '/'),
-    code: cleaned
-  });
-}
-
-function build() {
-  walkModule(ENTRY_PATH);
+  walkModule(entryPath);
 
   const extLines = [];
   for (const set of externalImports.values()) {
@@ -82,26 +82,41 @@ function build() {
     .replace(/<\/script>/gi, '<\\/script>');
 
   const css = fs.readFileSync(CSS_PATH, 'utf8').trim();
-  const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
+  const template = fs.readFileSync(templatePath, 'utf8');
 
   const cssTag = '<link rel="stylesheet" href="./styles/cad.css" />';
-  const scriptTag = '<script type="module" src="./src/main.js"></script>';
 
   if (!template.includes(cssTag)) {
-    throw new Error(`Expected stylesheet tag not found in src/template.html: ${cssTag}`);
+    throw new Error(`Expected stylesheet tag not found in ${path.relative(ROOT, templatePath)}: ${cssTag}`);
   }
   if (!template.includes(scriptTag)) {
-    throw new Error(`Expected module script tag not found in src/template.html: ${scriptTag}`);
+    throw new Error(`Expected module script tag not found in ${path.relative(ROOT, templatePath)}: ${scriptTag}`);
   }
 
   const html = template
     .replace(cssTag, `<style>\n${css}\n  </style>`)
     .replace(scriptTag, `<script type="module">\n${bundleBody}\n  </script>`);
 
-  fs.writeFileSync(OUTPUT_PATH, html, 'utf8');
+  fs.writeFileSync(outputPath, html, 'utf8');
 
   const kb = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
-  console.log(`Built pump-housing-cad.html (${kb} KB) from ${orderedModules.length} modules + styles/cad.css`);
+  console.log(`Built ${path.basename(outputPath)} (${kb} KB) from ${orderedModules.length} modules + styles/cad.css`);
 }
 
-build();
+function buildAll() {
+  bundleApp({
+    templatePath: TEMPLATE_PATH,
+    entryPath: ENTRY_PATH,
+    outputPath: OUTPUT_PATH,
+    scriptTag: '<script type="module" src="./src/main.js"></script>'
+  });
+
+  bundleApp({
+    templatePath: path.join(ROOT, 'src', 'extTemplate.html'),
+    entryPath: path.join(ROOT, 'src', 'extMain.js'),
+    outputPath: path.join(ROOT, 'external-mount-cad.html'),
+    scriptTag: '<script type="module" src="./src/extMain.js"></script>'
+  });
+}
+
+buildAll();

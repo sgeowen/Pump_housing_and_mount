@@ -2420,8 +2420,8 @@ function buildDinRails() {
   s.lineTo(7.5 - t, 13.0); s.lineTo(7.5 - t, 17.5); s.closePath();
 
   const railGeo = new THREE.ExtrudeGeometry(s, { depth: M.railLen, bevelEnabled: false });
-  railGeo.rotateY(Math.PI / 2);
-  railGeo.translate(-M.railLen / 2, 0, 0);
+  railGeo.rotateY(-Math.PI / 2);
+  railGeo.translate(M.railLen / 2, 0, 0);
 
   const slotGeo = new THREE.BoxGeometry(14.0, 5.2, 1.4);
   const screwGeo = new THREE.CylinderGeometry(4.0, 4.0, 2.2, 12);
