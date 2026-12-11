@@ -1,0 +1,4322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ELDON MAS0504021R1021 — Dry Cabinet 3D CAD Pro</title>
+  <meta name="description" content="Interactive 3D CAD viewer, PC847 galvanic isolation diagram, Surface Dock 15V 6A power budget simulator, and live BOM tracker for the ELDON MAS0504021R1021 Dry Cabinet." />
+  <link rel="icon" href="data:," />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+:root {
+  --bg: #080c14;
+  --surface: rgba(13, 19, 31, 0.92);
+  --surface-solid: #0d131f;
+  --surface-elev: #141d2e;
+  --surface-hover: #1b273d;
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.32);
+  --text: #e8eef7;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --accent-yellow: #facc15;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #34d399;
+  --accent-amber: #f59e0b;
+  --accent-orange: #fb923c;
+  --accent-rose: #fb7185;
+  --topbar-h: 52px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-panel: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg);
+  font-family: var(--font-sans);
+  color: var(--text);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scrollbars */
+.cad-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.cad-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cad-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+.cad-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+/* =========================================================================
+   Top Navigation Bar (Zero Overlap Across Desktop, Tablet & Mobile)
+   ========================================================================= */
+
+.cad-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  background: rgba(9, 14, 24, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.cad-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cad-brand-swatch {
+  width: 10px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--accent-yellow);
+  flex-shrink: 0;
+}
+
+.cad-brand-text {
+  min-width: 0;
+}
+
+.cad-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cad-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cad-subtitle {
+  margin: 1px 0 0;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cad-badge-fit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cad-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 1;
+}
+.cad-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tb-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elev);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.tb-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.tb-btn.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #bae6fd;
+}
+
+.tb-btn-status {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.tb-btn-status.is-ok {
+  color: var(--accent-emerald);
+  border-color: rgba(52, 211, 153, 0.36);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.tb-btn-status.is-danger {
+  color: #fecdd3;
+  border-color: rgba(251, 113, 133, 0.55);
+  background: rgba(225, 29, 72, 0.25);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  flex-shrink: 0;
+}
+.tb-btn-status.is-danger .status-dot {
+  background: var(--accent-rose);
+}
+
+.tb-pill-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--accent-emerald);
+}
+
+/* =========================================================================
+   Left Telemetry Strip (Below Top Bar)
+   ========================================================================= */
+
+.cad-hud {
+  position: fixed;
+  top: calc(var(--topbar-h) + 10px);
+  left: 12px;
+  z-index: 20;
+  width: min(440px, calc(100vw - 380px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-panel);
+  font-family: var(--font-mono);
+}
+
+.hud-cell {
+  background: rgba(8, 12, 20, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  min-width: 0;
+}
+
+.hud-label {
+  font-size: 8.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hud-value {
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-value.yellow { color: var(--accent-yellow); }
+.hud-value.emerald { color: var(--accent-emerald); }
+.hud-value.cyan { color: var(--accent-cyan); }
+
+.hud-sub {
+  font-size: 8.5px;
+  color: var(--text-dim);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heatmap-legend {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  box-shadow: var(--shadow-panel);
+  font-family: var(--font-mono);
+}
+
+.heatmap-legend-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.heatmap-legend-title {
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.heatmap-legend-range {
+  color: var(--text-muted);
+}
+
+.heatmap-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #10b981 35%, #f59e0b 70%, #ef4444 100%);
+}
+
+/* =========================================================================
+   Right Scrollable CAD Inspector Sidebar
+   ========================================================================= */
+
+.cad-sidebar {
+  position: fixed;
+  top: calc(var(--topbar-h) + 10px);
+  right: 12px;
+  z-index: 30;
+  width: 344px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - var(--topbar-h) - 22px);
+  overflow-y: auto;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+details.cad-section {
+  background: rgba(8, 12, 20, 0.62);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 10px;
+}
+
+details.cad-section > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+details.cad-section > summary::-webkit-details-marker {
+  display: none;
+}
+details.cad-section > summary .chev {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+details.cad-section[open] > summary .chev {
+  transform: rotate(180deg);
+}
+
+.section-body {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.field-label {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+/* Segmented / Option Buttons */
+.cad-btn {
+  appearance: none;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elev);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.cad-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.cad-btn.is-active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.cad-btn.is-active-emerald {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.52);
+  color: #d1fae5;
+  font-weight: 600;
+}
+
+.cad-btn.is-active-amber {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.52);
+  color: #fef3c7;
+  font-weight: 600;
+}
+
+.arch-btn {
+  text-align: left;
+  padding: 7px 8px;
+}
+
+.arch-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.arch-sub {
+  font-size: 8.5px;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+.arch-btn.is-active-emerald .arch-sub {
+  color: rgba(167, 243, 208, 0.85);
+}
+
+.info-note {
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.clash-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  background: rgba(6, 78, 59, 0.28);
+  color: #a7f3d0;
+}
+
+.clash-box.is-danger {
+  border-color: rgba(251, 113, 133, 0.55);
+  background: rgba(136, 19, 55, 0.36);
+  color: #fecdd3;
+}
+
+.clash-marker-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Checkboxes & Toggle Rows */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(20, 29, 46, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 10.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+.toggle-row:hover {
+  background: var(--surface-hover);
+}
+.toggle-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+/* Section Cut Box & Sliders */
+.sub-card {
+  padding: 8px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sub-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-rose);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-btn:hover {
+  color: var(--text);
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.slider-head strong,
+.slider-head span:last-child {
+  color: var(--text);
+}
+
+input[type="range"].cad-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  outline: none;
+}
+input[type="range"].cad-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  border: 2px solid #0f172a;
+  cursor: pointer;
+}
+input[type="range"].cad-slider-emerald::-webkit-slider-thumb { background: var(--accent-emerald); }
+input[type="range"].cad-slider-amber::-webkit-slider-thumb   { background: var(--accent-amber); }
+input[type="range"].cad-slider-orange::-webkit-slider-thumb  { background: var(--accent-orange); }
+input[type="range"].cad-slider-rose::-webkit-slider-thumb    { background: var(--accent-rose); }
+
+/* =========================================================================
+   Left Slide Drawers (1D Flow Sim & Interactive BOM)
+   ========================================================================= */
+
+.cad-drawer {
+  position: fixed;
+  top: calc(var(--topbar-h) + 10px);
+  left: 12px;
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100vh - var(--topbar-h) - 22px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 19, 31, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+  z-index: 35;
+}
+
+.drawer-header {
+  padding: 11px 14px;
+  background: rgba(8, 12, 20, 0.85);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.drawer-sub {
+  margin: 2px 0 0;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drawer-controls {
+  padding: 10px 14px;
+  background: rgba(8, 12, 20, 0.45);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cad-select,
+.cad-input {
+  width: 100%;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text);
+  outline: none;
+}
+.cad-input:focus,
+.cad-select:focus {
+  border-color: var(--accent-cyan);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #38bdf8);
+  transition: width 0.25s ease;
+}
+
+/* BOM Rows */
+.bom-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(8, 12, 20, 0.72);
+  cursor: pointer;
+  transition: border-color 0.14s ease, opacity 0.14s ease;
+}
+.bom-row:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+}
+.bom-row.is-done {
+  opacity: 0.65;
+  background: rgba(8, 12, 20, 0.4);
+}
+.bom-row-cb {
+  margin-top: 2px;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent-emerald);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.bom-row-body {
+  flex: 1;
+  min-width: 0;
+}
+.bom-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bom-row-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bom-row.is-done .bom-row-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.bom-qty-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  padding: 1px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.bom-row-spec {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Flow Simulator Unit Cards */
+.sim-card {
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 12, 20, 0.72);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+}
+.sim-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+}
+.sim-card-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.sim-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sim-tag {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 8.5px;
+  font-weight: 600;
+  background: #1e293b;
+  color: var(--text-muted);
+}
+.sim-tag.is-cyan    { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.sim-tag.is-emerald { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+.sim-tag.is-amber   { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+.sim-tag.is-rose    { background: rgba(251, 113, 133, 0.22); color: #fecdd3; }
+
+.fault-sel {
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text);
+  outline: none;
+}
+
+.sim-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sim-bar-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+.sim-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 0.15s ease;
+}
+.sim-metrics {
+  font-size: 9px;
+  color: var(--text-muted);
+  min-width: 152px;
+  text-align: right;
+}
+
+/* =========================================================================
+   2D Parametric Drawings Studio Modal
+   ========================================================================= */
+
+.drawings-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 10, 18, 0.96);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawings-bar {
+  padding: 10px 16px;
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drawings-subbar {
+  padding: 8px 16px;
+  background: rgba(13, 19, 31, 0.85);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drawings-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.drawings-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.drawings-check input {
+  accent-color: var(--accent-cyan);
+}
+
+.drawings-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.drawings-canvas {
+  flex: 1;
+  overflow: auto;
+  background: #060a12;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#drawing-svg-host svg {
+  background: #ffffff;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  border-radius: 4px;
+  transform-origin: center center;
+  transition: transform 0.12s ease-out;
+}
+
+/* Keyboard Hint & Error Modal */
+.kb-hint {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.kb-hint strong {
+  color: var(--accent-cyan);
+}
+
+.error-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 10, 18, 0.92);
+  padding: 16px;
+}
+.error-card {
+  background: var(--surface-solid);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: var(--shadow-panel);
+}
+.error-card h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--accent-rose);
+}
+.error-card p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* =========================================================================
+   Responsive Breakpoints (Mobile & Tablet — Zero Collisions!)
+   ========================================================================= */
+
+@media (max-width: 960px) {
+  .cad-subtitle {
+    display: none;
+  }
+  .cad-hud {
+    width: calc(100vw - 24px);
+    max-width: 460px;
+  }
+  .kb-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --topbar-h: 50px;
+  }
+  .cad-topbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .cad-brand-text {
+    display: none;
+  }
+  .cad-toolbar {
+    flex: 1;
+  }
+  #btn-toggle-details {
+    order: -1;
+  }
+  .tb-btn {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+  .hud-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px;
+    gap: 5px;
+  }
+  .cad-sidebar {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: calc(100vh - var(--topbar-h) - 20px);
+  }
+  .cad-drawer {
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .sim-metrics {
+    min-width: 128px;
+  }
+}
+
+@media print {
+  body > *:not(#print-sheet-container) {
+    display: none !important;
+  }
+  #print-sheet-container {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+  @page {
+    margin: 6mm;
+    size: landscape;
+  }
+}
+  </style>
+</head>
+<body>
+  <main id="viewport" aria-label="Dry Cabinet 3D CAD Viewport"></main>
+
+  <!-- Top Navigation & Action Bar -->
+  <nav id="cad-topbar" class="cad-topbar" aria-label="Dry Cabinet CAD Controls">
+    <div class="cad-brand">
+      <span class="cad-brand-swatch" aria-hidden="true"></span>
+      <div class="cad-brand-text">
+        <div class="cad-brand-row">
+          <h1 class="cad-title">ELDON MAS0504021R1021 &mdash; Dry Cabinet CAD</h1>
+          <span class="cad-badge-fit">PC847 ISOLATED</span>
+        </div>
+        <p class="cad-subtitle">15V 6A PSU &bull; 7&times; PC847 Opto &bull; 4&times; MCP23017 &bull; External ESP32 PVC Pod &bull; Air Pump</p>
+      </div>
+    </div>
+
+    <div class="cad-toolbar">
+      <button id="btn-pwr-pill" type="button" title="Inspect Surface Dock 15V 6A Power Budget" class="tb-btn tb-btn-status is-ok">
+        <span class="status-dot"></span>
+        <span id="pwr-pill-text">31.7 / 90 W</span>
+      </button>
+      <button id="btn-toggle-sim" type="button" class="tb-btn">Sim &amp; Power</button>
+      <button id="btn-toggle-bom" type="button" class="tb-btn">
+        <span>BOM</span>
+        <span id="bom-pill-count" class="tb-pill-count">0/22</span>
+      </button>
+      <button id="btn-toggle-3ddims" type="button" class="tb-btn is-active">Hide Dims</button>
+      <button id="btn-toggle-details" type="button" class="tb-btn is-active">Hide UI</button>
+    </div>
+  </nav>
+
+  <!-- Left Telemetry Strip -->
+  <header id="details-hud" class="cad-hud">
+    <div class="hud-metrics-grid">
+      <div class="hud-cell">
+        <div class="hud-label">Cabinet</div>
+        <div class="hud-value yellow">500&times;400&times;210</div>
+        <div class="hud-sub">ELDON + PVC Pod</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Surface PSU</div>
+        <div id="hud-pwr-w" class="hud-value emerald">31.7 / 90 W</div>
+        <div id="hud-pwr-a" class="hud-sub">2.11 / 6.0 A @ 15V</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Isolation</div>
+        <div class="hud-value cyan">7&times; PC847 + 5V</div>
+        <div class="hud-sub">4&times; MCP23017 I2C</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Consolidated</div>
+        <div class="hud-value emerald">45 Umbilical</div>
+        <div class="hud-sub">22 Pump + 23 Sens</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Scrollable CAD Inspector Sidebar -->
+  <aside id="details-sidebar" class="cad-sidebar cad-scroll" aria-label="Dry Cabinet Inspector">
+
+    <!-- 1. CAMERA PRESETS -->
+    <details class="cad-section" open>
+      <summary>
+        <span>Camera Presets</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-2">
+          <button data-cam="front34" type="button" class="cad-btn cam-btn">Full Front 3/4</button>
+          <button data-cam="esppod" type="button" class="cad-btn cam-btn">ESP32 PVC Pod</button>
+          <button data-cam="pcb3" type="button" class="cad-btn cam-btn">PCB 3: Sensor Hub</button>
+          <button data-cam="pcb1" type="button" class="cad-btn cam-btn">PCB 1: Power &amp; Iso</button>
+          <button data-cam="drivers" type="button" class="cad-btn cam-btn">PCB 2A/2B: PC847</button>
+          <button data-cam="airpump" type="button" class="cad-btn cam-btn">Air Pump &amp; Loop</button>
+          <button data-cam="glands" type="button" class="cad-btn cam-btn">Bottom Glands</button>
+          <button data-cam="isolation" type="button" class="cad-btn cam-btn">Isolation Zones</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- 2. SURFACE DOCK PSU PLACEMENT -->
+    <details class="cad-section" open>
+      <summary>
+        <span>15V 6A Surface Dock PSU</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-2">
+          <button data-brick="external" type="button" class="cad-btn brick-btn is-active-emerald">
+            <div class="arch-title">External Brick</div>
+            <div class="arch-sub">DIN Terminals (Safe DC)</div>
+          </button>
+          <button data-brick="internal" type="button" class="cad-btn brick-btn">
+            <div class="arch-title">Internal Brick</div>
+            <div class="arch-sub">130&times;70&times;30 Cradle</div>
+          </button>
+        </div>
+        <div id="brick-note" class="info-note">
+          Surface Dock 15V/6A brick stays outside; only safe 15V DC enters via bottom-left gland to TS35 DIN terminal blocks.
+        </div>
+      </div>
+    </details>
+
+    <!-- 3. INSPECTION & ISOLATION OVERLAYS -->
+    <details class="cad-section" open>
+      <summary>
+        <span>Inspection &amp; Isolation Zones</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <label class="toggle-row"><span>GND_ISO (Cyan) / GND_PWR (Amber)</span><input id="chk-iso-overlay" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Internal Duct &amp; PCB Wiring</span><input id="chk-wiring" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>External Umbilicals &amp; Cables</span><input id="chk-ext-cables" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>X-Ray ESP32 PVC Pod</span><input id="chk-pod-xray" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Anti-Siphon Air Loop (&gt; PVC Top)</span><input id="chk-air-loop" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Animated I2C &amp; Power Pulses</span><input id="chk-pulses" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>3D Labels &amp; Dimensions</span><input id="chk-3ddims" type="checkbox" checked /></label>
+      </div>
+    </details>
+
+    <!-- 4. VISUAL FIDELITY & SECTION CUT -->
+    <details class="cad-section">
+      <summary>
+        <span>Visual Fidelity &amp; Section Cut</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-3">
+          <button data-shade="pbr" type="button" class="cad-btn shade-btn is-active">Photoreal PBR</button>
+          <button data-shade="cad" type="button" class="cad-btn shade-btn">CAD Edges</button>
+          <button data-shade="clay" type="button" class="cad-btn shade-btn">Tech Clay</button>
+        </div>
+        <label class="toggle-row"><span>2K Soft Shadows</span><input id="chk-shadows" type="checkbox" checked /></label>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span>Interactive Section Cut</span>
+            <button id="btn-reset-clip" type="button" class="link-btn">Reset</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>X Cut</span><span id="val-clip-x">Off</span></div>
+            <input id="sl-clip-x" type="range" min="-290" max="220" step="2" value="220" class="cad-slider cad-slider-rose" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Y Cut</span><span id="val-clip-y">Off</span></div>
+            <input id="sl-clip-y" type="range" min="-160" max="580" step="2" value="580" class="cad-slider cad-slider-rose" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Z Cut</span><span id="val-clip-z">Off</span></div>
+            <input id="sl-clip-z" type="range" min="0" max="220" step="2" value="220" class="cad-slider cad-slider-rose" />
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 5. RAL 1021 ENCLOSURE & DOOR -->
+    <details class="cad-section">
+      <summary>
+        <span>RAL 1021 Enclosure &amp; Door</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-3">
+          <button data-enc="xray" type="button" class="cad-btn enc-btn is-active-amber">X-Ray Yellow</button>
+          <button data-enc="solid" type="button" class="cad-btn enc-btn">Solid Yellow</button>
+          <button data-enc="hidden" type="button" class="cad-btn enc-btn">Hide Shell</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Door Swing</span><span id="val-door">110&deg;</span></div>
+          <input id="sl-door" type="range" min="0" max="135" step="1" value="110" class="cad-slider cad-slider-amber" />
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <!-- Live Circuit & 90W Power Budget Simulator Drawer -->
+  <section id="sim-drawer" class="cad-drawer hidden" aria-label="Circuit and Power Simulator">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">Circuit &amp; 90W PSU Budget Simulator</h2>
+        <p class="drawer-sub">Microsoft Surface Dock 15V 6A &bull; Staggered Concurrency Check</p>
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-close-sim" type="button" class="tb-btn">Close</button>
+      </div>
+    </div>
+
+    <div class="drawer-controls">
+      <div class="grid-4 font-mono-tech">
+        <div class="hud-cell"><div class="hud-label">Total Load</div><div id="sim-total-w" class="hud-value emerald">31.7 W</div></div>
+        <div class="hud-cell"><div class="hud-label">15V Draw</div><div id="sim-total-a" class="hud-value cyan">2.11 A</div></div>
+        <div class="hud-cell"><div class="hud-label">24V Pumps</div><div id="sim-pumps-w" class="hud-value yellow">22.2 W</div></div>
+        <div class="hud-cell"><div class="hud-label">Air+Vlv+MCU</div><div id="sim-aux-w" class="hud-value emerald">9.5 W</div></div>
+      </div>
+
+      <div class="progress-track">
+        <div id="sim-pwr-bar" class="progress-fill" style="width: 40%;"></div>
+      </div>
+
+      <div id="sim-pwr-note" class="clash-box">SAFE BUDGET (31.7W / 90W): 53.7W headroom on 15V 6A PSU.</div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>Active IN Pumps (PCB 2A)</span><span id="val-in-pumps">4 / 10</span></div>
+        <input id="sl-in-pumps" type="range" min="0" max="10" step="1" value="4" class="cad-slider cad-slider-emerald" />
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>Active OUT Pumps (PCB 2B)</span><span id="val-out-pumps">0 / 10</span></div>
+        <input id="sl-out-pumps" type="range" min="0" max="10" step="1" value="0" class="cad-slider cad-slider-amber" />
+      </div>
+
+      <div class="grid-2">
+        <label class="toggle-row"><span>PVC Col Ball Valve</span><input id="chk-vlv-pvc" type="checkbox" /></label>
+        <label class="toggle-row"><span>10,000L Tank Valve</span><input id="chk-vlv-tank" type="checkbox" /></label>
+        <label class="toggle-row"><span>Internal Air Pump</span><input id="chk-air-pump" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>PVC Sensor Trip</span><input id="chk-pvc-sens" type="checkbox" /></label>
+      </div>
+
+      <div class="grid-3">
+        <button id="btn-scen-normal" type="button" class="cad-btn">Normal (4+Air)</button>
+        <button id="btn-scen-maxsafe" type="button" class="cad-btn">Max Safe (10)</button>
+        <button id="btn-scen-overload" type="button" class="cad-btn">Overload (20!)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive BOM Drawer -->
+  <section id="bom-drawer" class="cad-drawer hidden" aria-label="Dry Cabinet Bill of Materials">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">Dry Cabinet BOM Tracker</h2>
+        <p class="drawer-sub">22 Consolidated Assemblies &bull; Click item to focus camera</p>
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-bom-csv" type="button" class="tb-btn">CSV</button>
+        <button id="btn-close-bom" type="button" class="tb-btn">Close</button>
+      </div>
+    </div>
+    <div class="drawer-controls">
+      <div class="slider-head">
+        <span>Progress: <strong id="bom-progress-text">0 / 22</strong></span>
+        <button id="btn-bom-clear" type="button" class="link-btn">Clear</button>
+      </div>
+      <div class="progress-track">
+        <div id="bom-progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <input id="bom-search" type="text" placeholder="Search PC847, MCP23017, Surface PSU, ESP32, Air Pump..." class="cad-input" />
+    </div>
+    <div id="bom-list" class="drawer-list cad-scroll"></div>
+  </section>
+
+  <!-- Keyboard Hint Bar -->
+  <div id="kb-hint" class="kb-hint">
+    <strong>Drag</strong> Orbit &bull; <strong>Scroll</strong> Zoom &bull; <strong>WASD</strong> Pan &bull; <strong>Q/E</strong> Zoom &bull; <strong>F</strong> Power Sim
+  </div>
+
+  <!-- Error Modal -->
+  <div id="error-modal" class="error-modal hidden">
+    <div class="error-card">
+      <h2>WebGL Initialization Error</h2>
+      <p id="error-msg"></p>
+    </div>
+  </div>
+
+  <script type="module">
+import * as THREE from 'three';
+
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+
+
+// --- Module: src/dry/dryConstants.js ---
+/**
+ * Dry Cabinet ("ELECTRICALS") — ELDON MAS0504021R1021 Metric Constants (mm)
+ * Strict Metric: 1 unit = 1 mm
+ * Cabinet Origin: X = Width (-200..+200) | Y = Height (0..500) | Z = Depth (0..210)
+ * Galvanized Backplate: 350 x 470 x 2 mm, front face at Z = 17.0 mm
+ */
+
+const DRY_BEACON_DUR = 2.0;
+
+const DRY_BOM_KEY = 'eldon_dry_cab_bom_v1';
+
+const DRY_M = {
+  // ELDON MAS0504021R1021 Enclosure Shell
+  encW: 400.0,
+  encH: 500.0,
+  encD: 210.0,
+  wallT: 1.5,
+
+  // Galvanized Backplate
+  galvW: 350.0,
+  galvH: 470.0,
+  galvT: 2.0,
+  galvFrontZ: 17.0,
+
+  // PCB Mounting Standoffs (M3 brass hex)
+  standoffZ: 12.0,
+  pcbRearZ: 29.0, // galvFrontZ (17.0) + standoffZ (12.0)
+  pcbT: 1.6,
+
+  // Backplate Component Zones (verified zero-overlap)
+  pcb3: { cx: -90.0, cy: 412.0, w: 156.0, h: 115.0 },  // X: -168..-12, Y: 354.5..469.5 (GND_ISO Sensor & I2C Hub)
+  pcb1: { cx:  90.0, cy: 412.0, w: 156.0, h: 115.0 },  // X: +12..+168, Y: 354.5..469.5 (15V->24V Boost + Iso 5V)
+  ductUpper: { cx: 0.0, cy: 330.0, w: 336.0, h: 25.0, d: 30.0 }, // Y: 317.5..342.5
+  pcb2a: { cx: -88.0, cy: 242.0, w: 160.0, h: 125.0 }, // X: -168..-8,  Y: 179.5..304.5 (10x IN Pumps + 2x Ball Valves)
+  pcb2b: { cx:  88.0, cy: 242.0, w: 160.0, h: 125.0 }, // X: +8..+168,  Y: 179.5..304.5 (10x OUT Pumps + Air Pump)
+  ductLower: { cx: 0.0, cy: 157.0, w: 336.0, h: 25.0, d: 30.0 }, // Y: 144.5..169.5
+  psuBay: { cx: -90.0, cy: 80.0, w: 156.0, h: 108.0 }, // X: -168..-12, Y: 26..134 (Surface Brick or DIN Terminals)
+  airBay: { cx:  88.0, cy: 78.0, w: 150.0, h: 108.0 }, // X: +13..+163, Y: 24..132 (Internal Diaphragm Air Pump)
+
+  // Microsoft Surface Dock Gen 1 PSU (Model 1749) — 15V 6A 90W
+  brickW: 130.0,
+  brickH: 70.0,
+  brickD: 30.0,
+
+  // External ESP32 DN50 PVC Pipe Pod (left of cabinet, +125 mm clear of 135 deg door sweep)
+  podX: -265.0,
+  podZ: 55.0,
+  podBotY: 295.0,
+  podH: 185.0,
+  podOD: 60.0,
+  podID: 53.0,
+
+  // Cable & Airline Glands
+  glands: {
+    // Bottom wall (Y = 0): [x, z]
+    psuIn:        { x: -145.0, y: 0.0, z: 85.0 },
+    wetSensUmb:   { x:  -55.0, y: 0.0, z: 90.0 },
+    wetPumpUmb:   { x:   20.0, y: 0.0, z: 90.0 },
+    tank10kValve: { x:   88.0, y: 0.0, z: 105.0 },
+    airBreather:  { x:  145.0, y: 0.0, z: 80.0 },
+
+    // Right wall (X = +200): [y, z]
+    pvcSensors:   { x: 200.0, y: 405.0, z: 85.0 },
+    pvcValve:     { x: 200.0, y: 225.0, z: 85.0 },
+    airOutBarb:   { x: 200.0, y: 110.0, z: 85.0 },
+
+    // Left wall (X = -200): [y, z]
+    espI2c:       { x: -200.0, y: 412.0, z: 55.0 }
+  }
+};
+
+const DRY_PWR = {
+  psuVolts: 15.0,
+  psuMaxAmps: 6.0,
+  psuMaxWatts: 90.0,
+  pumpW: 5.0,      // Kamoer NKP-DA-S10B (~24V x 0.205A)
+  boostEff: 0.90,  // 15V -> 24V boost efficiency
+  valveW: 4.5,     // Motorised ball valve actuating power
+  airPumpW: 6.0,   // Compact diaphragm air pump
+  logicBaseW: 3.5  // ESP32 + 4x MCP23017 + 20x EPT/Float sensors via Iso 5V
+};
+
+// --- Module: src/dry/dryState.js ---
+const dryState = {
+  encMode: 'xray',        // 'xray' | 'solid' | 'hidden'
+  shadeMode: 'pbr',       // 'pbr' | 'cad' | 'clay'
+  brickMode: 'external',  // 'external' | 'internal'
+  doorDeg: 110,
+  clipX: 220,
+  clipY: 580,
+  clipZ: 220,
+  shadowsOn: true,
+  showWiring: true,
+  showExtCables: true,
+  showIsoOverlay: true,
+  podXray: true,
+  showAirLoop: true,
+  show3DDims: true,
+  detailsVisible: true
+};
+
+const drySim = {
+  inPumpsOn: 4,           // 0..10 active IN Kamoer pumps
+  outPumpsOn: 0,          // 0..10 active OUT Kamoer pumps
+  pvcValveOpen: false,
+  tank10kValveOpen: false,
+  airPumpOn: true,
+  pvcSensorHigh: false,
+  showPulses: true
+};
+
+const dryCamLerp = {
+  active: false,
+  startPos: new THREE.Vector3(),
+  endPos: new THREE.Vector3(),
+  startTarget: new THREE.Vector3(),
+  endTarget: new THREE.Vector3(),
+  t: 0
+};
+
+let dryInitialChecked = {};
+try {
+  dryInitialChecked = JSON.parse(localStorage.getItem(DRY_BOM_KEY) || '{}') || {};
+} catch (_) {}
+
+const dryBomState = {
+  checked: dryInitialChecked,
+  search: ''
+};
+
+const dryCtx = {
+  scene: null,
+  camera: null,
+  renderer: null,
+  controls: null,
+  mats: null,
+  keyLight: null,
+  groundPlane: null,
+  clipPlanes: [],
+  groups: {
+    enclosure: null,
+    doorPivot: null,
+    backplate: null,
+    pcbs: null,
+    powerAndAir: null,
+    espPod: null,
+    wiring: null,
+    isoOverlay: null,
+    pulses: null,
+    dims: null,
+    beacon: null
+  },
+  channelLeds: {
+    inPumps: [],
+    outPumps: [],
+    pvcValve: null,
+    tankValve: null,
+    airPump: null,
+    espLed: null,
+    pvcSensLed: null
+  },
+  pulseTracks: [],
+  keysPressed: new Set(),
+  beaconTimer: 0
+};
+
+// --- Module: src/three/textures.js ---
+function createZincSpangleTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#9aa6b4';
+  ctx.fillRect(0, 0, 512, 512);
+  let s = 42;
+  const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let i = 0; i < 720; i++) {
+    const x = rnd() * 512, y = rnd() * 512, r = 7 + rnd() * 21;
+    const b = Math.floor(134 + rnd() * 78);
+    ctx.fillStyle = `rgb(${b}, ${b + 5}, ${b + 12})`;
+    ctx.beginPath();
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + rnd() * 0.4;
+      const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2.5);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createPowderCoatBumpTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(256, 256);
+  let s = 1337;
+  const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = Math.floor(110 + rnd() * 42);
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(14, 14);
+  return tex;
+}
+
+function createBrushedMetalTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, 256, 256);
+  let s = 9001;
+  const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let y = 0; y < 256; y++) {
+    const v = Math.floor(105 + rnd() * 55);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(0, y, 256, 1);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 4);
+  return tex;
+}
+
+function createThreadBumpTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 128;
+  const ctx = c.getContext('2d');
+  for (let y = 0; y < 128; y++) {
+    const v = Math.floor(128 + 115 * Math.sin((y / 128) * Math.PI * 2 * 18));
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(0, y, 64, 1);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1, 5);
+  return tex;
+}
+
+function createKnurlBumpTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#303030';
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.strokeStyle = '#e5e5e5';
+  ctx.lineWidth = 3;
+  for (let i = -128; i < 256; i += 10) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 128, 128); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(i + 128, 0); ctx.lineTo(i, 128); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1);
+  return tex;
+}
+
+function createKamoerLabelTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 256, 128);
+  ctx.fillStyle = '#2563eb'; ctx.fillRect(10, 14, 8, 42);
+  ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillStyle = '#1e3a8a'; ctx.fillText('Kamoer', 26, 40);
+  ctx.font = 'bold 16px "JetBrains Mono", monospace'; ctx.fillStyle = '#0f172a'; ctx.fillText('NKP-DA-S10B', 26, 66);
+  ctx.font = '600 13px "JetBrains Mono", monospace'; ctx.fillStyle = '#334155'; ctx.fillText('DC 24V  85mL/min', 26, 92);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createBadgeTexture(line1, line2, border = '#38bdf8', textCol = '#e0f2fe') {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 112;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 512, 112);
+  ctx.strokeStyle = border; ctx.lineWidth = 6; ctx.strokeRect(4, 4, 504, 104);
+  ctx.font = 'bold 30px "JetBrains Mono", monospace';
+  ctx.fillStyle = textCol; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (line2) {
+    ctx.fillText(line1, 256, 38);
+    ctx.font = '600 22px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(line2, 256, 78);
+  } else {
+    ctx.fillText(line1, 256, 56);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// --- Module: src/dry/dryMaterials.js ---
+function createDryMaterials() {
+  const powderBump = createPowderCoatBumpTexture();
+  const brushedTex = createBrushedMetalTexture();
+  const knurlBump = createKnurlBumpTexture();
+  const zincMap = createZincSpangleTexture();
+
+  const m = {
+    // ELDON RAL 1021 Enclosure Shell & Door
+    eldonShell: new THREE.MeshPhysicalMaterial({
+      color: 0xfacc15, metalness: 0.18, roughness: 0.34, clearcoat: 0.45, clearcoatRoughness: 0.22,
+      bumpMap: powderBump, bumpScale: 0.18, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide
+    }),
+    eldonDoor: new THREE.MeshPhysicalMaterial({
+      color: 0xfde047, metalness: 0.18, roughness: 0.32, clearcoat: 0.48, clearcoatRoughness: 0.20,
+      bumpMap: powderBump, bumpScale: 0.18, transparent: true, opacity: 0.25, depthWrite: false, side: THREE.DoubleSide
+    }),
+    gasketBlack: new THREE.MeshStandardMaterial({ color: 0x11151c, roughness: 0.88, metalness: 0.04 }),
+    galvPlate: new THREE.MeshStandardMaterial({ map: zincMap, roughnessMap: zincMap, color: 0xe2e8f0, metalness: 0.82, roughness: 0.32 }),
+    dinSteel: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, bumpMap: brushedTex, bumpScale: 0.08, metalness: 0.90, roughness: 0.24 }),
+    stainless: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, bumpMap: brushedTex, bumpScale: 0.06, metalness: 0.92, roughness: 0.20 }),
+    heatsinkAl: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, bumpMap: brushedTex, bumpScale: 0.05, metalness: 0.88, roughness: 0.26 }),
+    chrome: new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.96, roughness: 0.10 }),
+    darkSteel: new THREE.MeshStandardMaterial({ color: 0x475569, bumpMap: brushedTex, bumpScale: 0.08, metalness: 0.82, roughness: 0.34 }),
+    brass: new THREE.MeshStandardMaterial({ color: 0xe0a838, bumpMap: knurlBump, bumpScale: 0.35, metalness: 0.90, roughness: 0.22 }),
+
+    // PCBs & Electronic Components
+    pcbGreen: new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.42, metalness: 0.12 }),
+    pcbTeal: new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.40, metalness: 0.14 }),
+    pcbEmerald: new THREE.MeshStandardMaterial({ color: 0x065f46, roughness: 0.42, metalness: 0.12 }),
+    pcbEspDark: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.10 }),
+    silkWhite: new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.55, metalness: 0.02 }),
+    icBlack: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.48, metalness: 0.06 }),
+    optoIvory: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.38, metalness: 0.04 }),
+    termGreen: new THREE.MeshPhysicalMaterial({ color: 0x16a34a, roughness: 0.36, metalness: 0.04, clearcoat: 0.18 }),
+    termBlue: new THREE.MeshPhysicalMaterial({ color: 0x2563eb, roughness: 0.36, metalness: 0.04, clearcoat: 0.18 }),
+    isoOrange: new THREE.MeshPhysicalMaterial({ color: 0xea580c, roughness: 0.34, metalness: 0.06, clearcoat: 0.25 }),
+    copperCoil: new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.90, roughness: 0.24 }),
+    capBlack: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.32, metalness: 0.14 }),
+    relayBlue: new THREE.MeshPhysicalMaterial({ color: 0x0284c7, roughness: 0.28, metalness: 0.06, clearcoat: 0.32 }),
+    fuseRed: new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35 }),
+    fuseAmber: new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35 }),
+    fuseViolet: new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.35 }),
+    goldPin: new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.94, roughness: 0.18 }),
+
+    // Ducts, Glands, Air Pump & PVC Pod
+    ductGrey: new THREE.MeshPhysicalMaterial({ color: 0x64748b, roughness: 0.46, metalness: 0.05, clearcoat: 0.12 }),
+    ldpeBlack: new THREE.MeshStandardMaterial({ color: 0x14171d, roughness: 0.54, metalness: 0.06 }),
+    glandGrey: new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, roughness: 0.42, metalness: 0.04, clearcoat: 0.15 }),
+    rubberBlack: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.88, metalness: 0.02 }),
+    brickBody: new THREE.MeshPhysicalMaterial({ color: 0x181c24, roughness: 0.44, metalness: 0.12, clearcoat: 0.18 }),
+    pvcPipeWhite: new THREE.MeshPhysicalMaterial({ color: 0xe8edf3, roughness: 0.30, metalness: 0.02, clearcoat: 0.28, side: THREE.DoubleSide }),
+    pvcPipeXray: new THREE.MeshPhysicalMaterial({ color: 0xe8edf3, roughness: 0.24, metalness: 0.02, clearcoat: 0.35, transparent: true, opacity: 0.30, depthWrite: false, side: THREE.DoubleSide }),
+    pvcPressure: new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, roughness: 0.36, metalness: 0.06, clearcoat: 0.18, side: THREE.DoubleSide }),
+    siliconeClear: new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, roughness: 0.16, envMapIntensity: 1.4, transparent: true, opacity: 0.68, clearcoat: 0.65 }),
+    braidedSleeve: new THREE.MeshStandardMaterial({ color: 0x0f172a, bumpMap: knurlBump, bumpScale: 0.25, roughness: 0.84, metalness: 0.08 }),
+    shieldedGrey: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.48, metalness: 0.10 }),
+    checkValveRed: new THREE.MeshPhysicalMaterial({ color: 0xef4444, roughness: 0.30, clearcoat: 0.3 }),
+
+    // Isolation Zone Overlays
+    isoCyanZone: new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
+    pwrAmberZone: new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.15, depthWrite: false, side: THREE.DoubleSide }),
+
+    // Wire Colors
+    wireRed: new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.44 }),
+    wireBlack: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.50 }),
+    wireCyan: new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.40 }),
+    wireYellow: new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.44 }),
+    wireOrange: new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.44 }),
+    wireBlue: new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.44 }),
+    wireWhite: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.44 }),
+    wireGreen: new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.44 }),
+
+    // Utility / Clay / Badges
+    clayMat: new THREE.MeshStandardMaterial({ color: 0xd8dee9, roughness: 0.78, metalness: 0.05 }),
+    eldonBadge: new THREE.MeshBasicMaterial({ map: createBadgeTexture('ELECTRICALS • DRY CABINET', 'ELDON 500×400×210 • PC847 + I2C', '#facc15', '#fef08a') })
+  };
+
+  Object.values(m).forEach((mat) => {
+    mat.userData = { shared: true };
+    mat.clippingPlanes = dryCtx.clipPlanes;
+  });
+
+  return m;
+}
+
+function createDrySilkscreenPlane(title, subtitle, widthMm, heightMm, accentHex = '#38bdf8') {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 128;
+  const g = c.getContext('2d');
+
+  g.fillStyle = 'rgba(15, 23, 42, 0.94)';
+  g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = accentHex;
+  g.lineWidth = 6;
+  g.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+  g.fillStyle = '#f8fafc';
+  g.font = 'bold 30px "JetBrains Mono", monospace';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+
+  if (subtitle) {
+    g.fillText(title, 256, 44);
+    g.fillStyle = accentHex;
+    g.font = '600 22px "JetBrains Mono", monospace';
+    g.fillText(subtitle, 256, 88);
+  } else {
+    g.fillText(title, 256, 64);
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+  mat.userData = { disposeMap: true };
+  mat.clippingPlanes = dryCtx.clipPlanes;
+  return new THREE.Mesh(new THREE.PlaneGeometry(widthMm, heightMm), mat);
+}
+
+function applyDryEncMode() {
+  const mode = dryState.encMode;
+  const show = mode !== 'hidden';
+  if (dryCtx.groups.enclosure) dryCtx.groups.enclosure.visible = show;
+  if (!show || !dryCtx.mats) return;
+
+  const isXray = mode === 'xray';
+  dryCtx.mats.eldonShell.transparent = isXray;
+  dryCtx.mats.eldonShell.opacity = isXray ? 0.22 : 1.0;
+  dryCtx.mats.eldonShell.depthWrite = !isXray;
+  dryCtx.mats.eldonShell.needsUpdate = true;
+
+  dryCtx.mats.eldonDoor.transparent = isXray;
+  dryCtx.mats.eldonDoor.opacity = isXray ? 0.25 : 1.0;
+  dryCtx.mats.eldonDoor.depthWrite = !isXray;
+  dryCtx.mats.eldonDoor.needsUpdate = true;
+}
+
+function applyDryShadingMode() {
+  const mode = dryState.shadeMode;
+  if (mode === 'clay') {
+    dryCtx.scene.overrideMaterial = dryCtx.mats.clayMat;
+    dryCtx.mats.clayMat.clippingPlanes = dryCtx.clipPlanes;
+  } else {
+    dryCtx.scene.overrideMaterial = null;
+  }
+  dryCtx.scene.traverse((n) => {
+    if (n.userData && n.userData.isCadEdge) {
+      n.material.opacity = mode === 'cad' ? 0.88 : 0.36;
+      n.material.needsUpdate = true;
+    }
+  });
+}
+
+// --- Module: src/dry/dryCamera.js ---
+function flyDryCamera(pos, target) {
+  dryCamLerp.active = true;
+  dryCamLerp.startPos.copy(dryCtx.camera.position);
+  dryCamLerp.endPos.copy(pos);
+  dryCamLerp.startTarget.copy(dryCtx.controls.target);
+  dryCamLerp.endTarget.copy(target);
+  dryCamLerp.t = 0;
+}
+
+function getDryDefaultCameraPose() {
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 960;
+  if (narrow) {
+    return {
+      pos: new THREE.Vector3(-15, 340, 2100),
+      target: new THREE.Vector3(-10, 310, 75)
+    };
+  }
+  return {
+    pos: new THREE.Vector3(240, 310, 960),
+    target: new THREE.Vector3(-25, 245, 75)
+  };
+}
+
+function applyDryCameraPreset(name) {
+  const { pcb3, pcb1, pcb2a, airBay, podX, podBotY, podZ, glands } = DRY_M;
+  if (name === 'front34') {
+    const def = getDryDefaultCameraPose();
+    flyDryCamera(def.pos, def.target);
+  }
+  if (name === 'esppod')    flyDryCamera(new THREE.Vector3(-470, 415, 290), new THREE.Vector3(podX + 35, podBotY + 95, podZ));
+  if (name === 'pcb3')      flyDryCamera(new THREE.Vector3(pcb3.cx - 35, pcb3.cy + 15, 260), new THREE.Vector3(pcb3.cx, pcb3.cy, 32));
+  if (name === 'pcb1')      flyDryCamera(new THREE.Vector3(pcb1.cx + 45, pcb1.cy + 15, 260), new THREE.Vector3(pcb1.cx, pcb1.cy, 35));
+  if (name === 'drivers')   flyDryCamera(new THREE.Vector3(0, pcb2a.cy + 15, 340), new THREE.Vector3(0, pcb2a.cy, 35));
+  if (name === 'airpump')   flyDryCamera(new THREE.Vector3(airBay.cx + 95, airBay.cy + 65, 310), new THREE.Vector3(airBay.cx + 45, airBay.cy + 15, 65));
+  if (name === 'glands')    flyDryCamera(new THREE.Vector3(160, -85, 320), new THREE.Vector3(10, -45, 90));
+  if (name === 'isolation') flyDryCamera(new THREE.Vector3(-210, 295, 560), new THREE.Vector3(-20, 295, 35));
+}
+
+function triggerDryBeacon(coords) {
+  dryCtx.groups.beacon.position.set(...coords);
+  dryCtx.groups.beacon.visible = true;
+  dryCtx.beaconTimer = DRY_BEACON_DUR;
+}
+
+// --- Module: src/config/constants.js ---
+/**
+ * Locked 10-Unit ELDON MAS0504021R1021 Metric Constants (mm)
+ * Strict Metric: 1 unit = 1 mm
+ * X = Width (-200..+200) | Y = Height (0..500) | Z = Depth (0..210)
+ */
+
+const BEACON_DUR = 2.0;
+
+const M = {
+  units: 10,
+  pumpCols: 5, pumpRows: 4, pumpPitchX: 58.0, pumpPitchZ: 34.0,
+  pumpDeckW: 298.0,
+  pvcCols: 4, pvcRows: 3, pvcPitchX: 64.0, pvcPitchZ: 48.0,
+  encW: 400.0, encH: 500.0, encD: 210.0, wallT: 1.5,
+  galvW: 350.0, galvH: 470.0, galvT: 2.0, galvFrontZ: 17.0,
+  railLen: 380.0, railDepth: 7.5,
+  greenClipH: 43.0, greenClipW: 10.0, greenClipStandoff: 20.0,
+  bracketLegY: 80.0, bracketArmZ: 80.0, bracketW: 19.0, bracketT: 3.0,
+  downpipeRearZ: 100.0, downpipeFrontCutZ: 68.0, downpipeOverlap: 18.0, downpipeH: 50.0,
+  motorDia: 29.0, motorH: 44.0,
+  pvcOD: 33.5, pvcID: 27.0, pvcH: 105.0,
+  hoseGuideX: 180.0,
+  hoseGuideZStart: 48.0,
+  hoseGuidePitchZ: 12.6,      // Expanded from 5.6 -> 12.6 mm (25.2 mm staggered pitch -> 14+ mm sensor gap!)
+  hoseGuideWorldY: 200.0,
+  glandW: 294.0, glandD: 86.0, glandCenterZ: 106.0,
+  toolWallX: 189.0, toolWallY: 305.0, toolWallZ: 176.0
+};
+M.downpipeTotalZ = M.downpipeRearZ + M.downpipeFrontCutZ - M.downpipeOverlap; // 150.0 mm
+
+const UNIT_COLORS = [
+  0x06b6d4, 0x10b981, 0xf59e0b, 0xec4899, 0x3b82f6,
+  0x84cc16, 0xf97316, 0xa855f7, 0x14b8a6, 0xf43f5e
+];
+
+const FLUIDS = {
+  water:   { name: 'Water 20°C',      rho: 998,  mu: 0.001002 },
+  saline:  { name: 'Nutrient/Saline', rho: 1020, mu: 0.00125  },
+  reagent: { name: 'Viscous Reagent', rho: 1080, mu: 0.00500  }
+};
+
+const BOM_KEY = 'eldon_10u_pro_bom_v1';
+
+function getPlateRearZ() {
+  return M.galvFrontZ + M.greenClipStandoff; // 37.0 mm
+}
+
+// --- Module: src/state/appState.js ---
+// Interactive Application State
+const state = {
+  routeArch: 'left_right',  // 'left_right' | 'rear_chase' | 'thru_deck' | 'side_risers'
+  tubingType: 'silicone',   // Default: 3x5mm soft silicone + 4mm stepped barbs ('silicone' | 'pu')
+  isolateUnit: -1,          // -1 = All, 0..9 = single unit
+  encMode: 'xray',          // 'xray' | 'solid' | 'hidden'
+  shadeMode: 'pbr',         // 'pbr' | 'cad' | 'clay'
+  heatMode: 'unit',         // 'unit' | 'pressure' | 'velocity'
+  shadowsOn: true,
+  postFxOn: false,
+  clipX: 210, clipY: 510, clipZ: 220,
+  doorDeg: 110,
+  floatCal: 12.0,
+  rail1Y: 122.0,
+  rail2Y: 294.0,
+  rail3Y: 452.0,
+  hoseGuides: true,
+  showSprings: true,
+  showWiring: true,
+  showPulses: true,
+  showClashMarkers: true,
+  pvcXray: true,            // Default ON so dynamic water levels & floats are immediately visible!
+  headXray: false,
+  deckXray: false,
+  ratchetGhost: false,
+  wallTool: true,
+  show3DDims: true,
+  dimFilter: 'all',
+  detailsVisible: true,
+  // Drawings state
+  activeSheet: 'ga',
+  drwDims: true, drwCenter: true, drwTable: true, drwBalloons: true,
+  drwZoom: 1.0
+};
+
+// 1D Hydraulic Simulator State
+const sim = {
+  running: true,
+  mode: 'auto',     // 'auto' | 'continuous' | 'manual'
+  pwm: 80,          // %
+  speed: 4,         // time multiplier
+  fluidKey: 'water',
+  units: Array.from({ length: M.units }, (_, i) => ({
+    unitIdx: i,
+    phase: 'fill',        // 'fill' | 'hold' | 'drain'
+    holdTimer: 0,
+    levelMm: (i * 7.5) % 62, // Stagger initial levels visually
+    tripHeightMm: 60.0,
+    floatTripped: false,
+    flowDetected: true,
+    fault: 'none',        // 'none' | 'pinch' | 'clog' | 'dry' | 'stall'
+    qInMlMin: 0,
+    qOutMlMin: 0,
+    dpInKpa: 0,
+    dpOutKpa: 0,
+    velInMs: 0,
+    velOutMs: 0,
+    reIn: 0
+  }))
+};
+
+// Unified parametric routing & clash output (single source of truth for 3D, Hydraulics, Drawings, BOM)
+const routingData = {
+  units: [],
+  totalInternalMm: 0,
+  totalExternalMm: 0,
+  fittings: { elbows90: 0, joinersStraight: 0, barbTees: 10, bulkheadBarbs: 20, springGuards: 0 },
+  clashes: [],
+  minClearanceMm: 99,
+  allCurvesForClash: []
+};
+
+function resetRoutingData() {
+  routingData.units = [];
+  routingData.totalInternalMm = 0;
+  routingData.totalExternalMm = 0;
+  routingData.fittings = { elbows90: 0, joinersStraight: 0, barbTees: 10, bulkheadBarbs: 20, springGuards: 0 };
+  routingData.clashes = [];
+  routingData.minClearanceMm = 99;
+  routingData.allCurvesForClash = [];
+}
+
+const camLerp = {
+  active: false,
+  startPos: new THREE.Vector3(),
+  endPos: new THREE.Vector3(),
+  startTarget: new THREE.Vector3(),
+  endTarget: new THREE.Vector3(),
+  t: 0
+};
+
+// BOM tracker UI persistence state
+let initialChecked = {};
+try { initialChecked = JSON.parse(localStorage.getItem(BOM_KEY) || '{}') || {}; } catch (_) {}
+
+const bomState = {
+  checked: initialChecked,
+  search: ''
+};
+
+// Shared Three.js runtime context populated during scene init()
+const ctx = {
+  scene: null,
+  camera: null,
+  renderer: null,
+  controls: null,
+  mats: null,
+  composer: null,
+  gtaoPass: null,
+  bloomPass: null,
+  postFxSupported: true,
+  keyLight: null,
+  groundPlane: null,
+  clipPlanes: [],
+  groups: {
+    enclosure: null,
+    doorPivot: null,
+    backplate: null,
+    dinRails: null,
+    pumpShelf: null,
+    pvcStack: null,
+    rail3Clips: null,
+    glandBulkhead: null,
+    fluidLoom: null,
+    piping: null,
+    pulses: null,
+    wiring: null,
+    wallTool: null,
+    ratchetGhost: null,
+    dims: null,
+    dimCabinet: null,
+    dimRails: null,
+    dimDecks: null,
+    dimPvc: null,
+    dimPumps: null,
+    clash: null,
+    beacon: null,
+    // Reserved scene group for PR #2 (brick wall, 41x41mm Unistrut slotted channel & hanging barrels)
+    wallMount: null
+  },
+  pumpRotors: [],       // { mesh, unitIdx, role }
+  flowTracks: [],       // { curve, beads, unitIdx, role, lenMm, mesh }
+  calGroups: [],        // Moving calibration assemblies per well
+  knurledNuts: [],      // Brass knurled nuts
+  wellWaterMeshes: [],  // Dynamic liquid column + meniscus per well
+  floatBodies: [],      // Buoyant float mesh per well (moves vertically with water)
+  flowSensorLeds: [],   // Live LED mesh per flow sensor
+  keysPressed: new Set(),
+  beaconTimer: 0
+};
+
+// --- Module: src/three/geometry.js ---
+function disposeGroup(grp) {
+  if (!grp) return;
+  while (grp.children.length > 0) {
+    const ch = grp.children[0];
+    if (ch.children && ch.children.length > 0) disposeGroup(ch);
+    if (ch.geometry) ch.geometry.dispose();
+    if (ch.material) {
+      const list = Array.isArray(ch.material) ? ch.material : [ch.material];
+      list.forEach((m) => {
+        if (m.map && m.userData && m.userData.disposeMap) m.map.dispose();
+        if (!m.userData || !m.userData.shared) m.dispose();
+      });
+    }
+    grp.remove(ch);
+  }
+}
+
+function addEdges(mesh, color = 0x475569, opacity = 0.42) {
+  const e = new THREE.LineSegments(
+    new THREE.EdgesGeometry(mesh.geometry, 28),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity })
+  );
+  e.userData.isCadEdge = true;
+  mesh.add(e);
+}
+
+function setShadowFlags(obj, cast = true, receive = true) {
+  obj.traverse((n) => {
+    if (n.isMesh) {
+      n.castShadow = cast;
+      n.receiveShadow = receive;
+    }
+  });
+}
+
+function createHexGeometry(af, h, holeR = 0) {
+  const rV = (af / 2) / Math.cos(Math.PI / 6);
+  const s = new THREE.Shape();
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI / 6 + i * Math.PI / 3;
+    const x = Math.cos(a) * rV, y = Math.sin(a) * rV;
+    if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+  }
+  s.closePath();
+  if (holeR > 0) {
+    const hole = new THREE.Path();
+    hole.absarc(0, 0, holeR, 0, Math.PI * 2, true);
+    s.holes.push(hole);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 1 });
+  g.rotateX(-Math.PI / 2);
+  return g;
+}
+
+function createHollowDn25PipeGeo(height) {
+  const rOut = M.pvcOD / 2;
+  const rIn = M.pvcID / 2;
+  const pts = [
+    new THREE.Vector2(rIn, 0),
+    new THREE.Vector2(rOut, 0),
+    new THREE.Vector2(rOut, height - 1.2),
+    new THREE.Vector2(rOut - 0.8, height),
+    new THREE.Vector2(rIn + 0.6, height),
+    new THREE.Vector2(rIn, height - 0.8),
+    new THREE.Vector2(rIn, 0)
+  ];
+  return new THREE.LatheGeometry(pts, 32);
+}
+
+function createReducer25to15Geo() {
+  const pts = [
+    new THREE.Vector2(10.5, 0),
+    new THREE.Vector2(20.2, 0),
+    new THREE.Vector2(20.2, -13.0),
+    new THREE.Vector2(19.2, -14.2),
+    new THREE.Vector2(13.6, -21.0),
+    new THREE.Vector2(13.6, -29.0),
+    new THREE.Vector2(10.5, -29.0),
+    new THREE.Vector2(10.5, 0)
+  ];
+  return new THREE.LatheGeometry(pts, 28);
+}
+
+function createUShapedPvcPlateGeometry() {
+  const s = new THREE.Shape();
+  const xMin = -12.5, xMax = 32.5, hw = 12.5, cr = 2.5, slotHalf = 3.2, m10R = 5.25;
+  s.moveTo(xMin, slotHalf);
+  s.lineTo(xMin, hw - cr); s.quadraticCurveTo(xMin, hw, xMin + cr, hw);
+  s.lineTo(xMax - cr, hw); s.quadraticCurveTo(xMax, hw, xMax, hw - cr);
+  s.lineTo(xMax, -hw + cr); s.quadraticCurveTo(xMax, -hw, xMax - cr, -hw);
+  s.lineTo(xMin + cr, -hw); s.quadraticCurveTo(xMin, -hw, xMin, -hw + cr);
+  s.lineTo(xMin, -slotHalf);
+  const a0 = Math.asin(slotHalf / m10R);
+  s.lineTo(-Math.cos(a0) * m10R, -slotHalf);
+  s.absarc(0, 0, m10R, -Math.PI + a0, Math.PI - a0, false);
+  s.lineTo(xMin, slotHalf);
+  s.closePath();
+
+  const m6Hole = new THREE.Path();
+  m6Hole.absarc(21.0, 0, 3.25, 0, Math.PI * 2, true);
+  s.holes.push(m6Hole);
+
+  const g = new THREE.ExtrudeGeometry(s, { depth: 4.5, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 2 });
+  g.rotateX(-Math.PI / 2);
+  return g;
+}
+
+function makeBrassKnurledNut() {
+  const grp = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(8.0, 8.0, 6.0, 24), ctx.mats.brass);
+  body.position.y = 3.0;
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.6, 3.0, 18), ctx.mats.brass);
+  collar.position.y = 7.5;
+  grp.add(body, collar);
+  return grp;
+}
+
+function makeStainlessWingNut() {
+  const grp = new THREE.Group();
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.8, 6.0, 16), ctx.mats.stainless);
+  hub.position.y = 3.0;
+  grp.add(hub);
+  [-1, 1].forEach((side) => {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(7.8, 7.6, 2.2), ctx.mats.stainless);
+    wing.position.set(side * 6.8, 5.4, 0);
+    wing.rotation.z = side * 0.28;
+    grp.add(wing);
+  });
+  return grp;
+}
+
+// Shared barb geometries for fast, high-detail stepped barb elbows & joiners
+let sharedBarbGeo = null;
+function getSharedBarbGeos() {
+  if (sharedBarbGeo) return sharedBarbGeo;
+  // Stepped 3-ridge barb profile (LatheGeometry along +Y from y=0..10.5 mm)
+  const pts = [
+    new THREE.Vector2(1.4, 0),
+    new THREE.Vector2(2.6, 0),
+    new THREE.Vector2(2.6, 1.5),
+    new THREE.Vector2(1.9, 1.8),
+    new THREE.Vector2(2.35, 3.8),
+    new THREE.Vector2(1.85, 4.1),
+    new THREE.Vector2(2.30, 6.4),
+    new THREE.Vector2(1.80, 6.7),
+    new THREE.Vector2(2.22, 9.0),
+    new THREE.Vector2(1.65, 10.4),
+    new THREE.Vector2(1.3, 10.4)
+  ];
+  sharedBarbGeo = {
+    stem: new THREE.LatheGeometry(pts, 14),
+    elbowBody: new THREE.SphereGeometry(3.4, 12, 10),
+    collar: new THREE.CylinderGeometry(3.4, 3.4, 2.4, 14),
+    cuff: new THREE.CylinderGeometry(3.1, 3.2, 7.5, 12),
+    clamp: new THREE.TorusGeometry(3.35, 0.45, 6, 14),
+    bulkheadHex: createHexGeometry(11.0, 4.0, 2.5),
+    oRing: new THREE.TorusGeometry(4.5, 0.9, 8, 16)
+  };
+  sharedBarbGeo.oRing.rotateX(Math.PI / 2);
+  return sharedBarbGeo;
+}
+
+// High-fidelity 90° Stepped Barbed Elbow + Stretched Silicone Cuffs + Spring Clamps
+function addBarbedElbow90(parent, pos, dirA, dirB, tubeMat, dimmed = false) {
+  const g = getSharedBarbGeos();
+  const bodyMat = dimmed ? ctx.mats.dimmedTube : ctx.mats.barbAcetal;
+  const grp = new THREE.Group();
+  grp.position.copy(pos);
+
+  const knee = new THREE.Mesh(g.elbowBody, bodyMat);
+  grp.add(knee);
+
+  const upY = new THREE.Vector3(0, 1, 0);
+  const zAxis = new THREE.Vector3(0, 0, 1);
+
+  [dirA, dirB].forEach((d) => {
+    const n = d.clone().normalize();
+    const stem = new THREE.Mesh(g.stem, bodyMat);
+    stem.quaternion.setFromUnitVectors(upY, n);
+    stem.position.copy(n).multiplyScalar(1.4);
+    grp.add(stem);
+
+    // Stretched tube cuff overlapping the stepped barb
+    const cuffMat = dimmed ? ctx.mats.dimmedTube : (state.tubingType === 'silicone' ? ctx.mats.siliconeClear : tubeMat);
+    const cuff = new THREE.Mesh(g.cuff, cuffMat);
+    cuff.quaternion.setFromUnitVectors(upY, n);
+    cuff.position.copy(n).multiplyScalar(7.0);
+    grp.add(cuff);
+
+    // Stainless pinch/spring band clamp over barb
+    if (state.showSprings && !dimmed) {
+      const cl = new THREE.Mesh(g.clamp, ctx.mats.springSteel);
+      cl.quaternion.setFromUnitVectors(zAxis, n);
+      cl.position.copy(n).multiplyScalar(6.5);
+      grp.add(cl);
+    }
+  });
+
+  parent.add(grp);
+}
+
+// High-fidelity Straight Inline Double-Barb Joiner + Stop Flange + Clamps
+function addBarbedJoinerStraight(parent, pos, axisDir, tubeMat, dimmed = false) {
+  const g = getSharedBarbGeos();
+  const bodyMat = dimmed ? ctx.mats.dimmedTube : ctx.mats.barbAcetal;
+  const n = axisDir.clone().normalize();
+  const upY = new THREE.Vector3(0, 1, 0);
+  const zAxis = new THREE.Vector3(0, 0, 1);
+
+  const grp = new THREE.Group();
+  grp.position.copy(pos);
+
+  const flange = new THREE.Mesh(g.collar, bodyMat);
+  flange.quaternion.setFromUnitVectors(upY, n);
+  grp.add(flange);
+
+  [1, -1].forEach((sgn) => {
+    const dir = n.clone().multiplyScalar(sgn);
+    const stem = new THREE.Mesh(g.stem, bodyMat);
+    stem.quaternion.setFromUnitVectors(upY, dir);
+    stem.position.copy(dir).multiplyScalar(0.8);
+    grp.add(stem);
+
+    const cuff = new THREE.Mesh(g.cuff, dimmed ? ctx.mats.dimmedTube : (state.tubingType === 'silicone' ? ctx.mats.siliconeClear : tubeMat));
+    cuff.quaternion.setFromUnitVectors(upY, dir);
+    cuff.position.copy(dir).multiplyScalar(6.6);
+    grp.add(cuff);
+
+    if (state.showSprings && !dimmed) {
+      const cl = new THREE.Mesh(g.clamp, ctx.mats.springSteel);
+      cl.quaternion.setFromUnitVectors(zAxis, dir);
+      cl.position.copy(dir).multiplyScalar(6.2);
+      grp.add(cl);
+    }
+  });
+
+  parent.add(grp);
+}
+
+function buildFilletedPath(pts, cornerR = 8.0) {
+  const clean = [];
+  for (let i = 0; i < pts.length; i++) {
+    if (clean.length === 0 || clean[clean.length - 1].distanceTo(pts[i]) > 0.6) {
+      clean.push(pts[i].clone());
+    }
+  }
+  const path = new THREE.CurvePath();
+  if (clean.length < 2) return path;
+  if (clean.length === 2) {
+    path.add(new THREE.LineCurve3(clean[0], clean[1]));
+    return path;
+  }
+  let prevEnd = clean[0].clone();
+  for (let i = 1; i < clean.length - 1; i++) {
+    const pPrev = clean[i - 1], pCurr = clean[i], pNext = clean[i + 1];
+    const v1 = new THREE.Vector3().subVectors(pCurr, pPrev);
+    const v2 = new THREE.Vector3().subVectors(pNext, pCurr);
+    const l1 = v1.length(), l2 = v2.length();
+    if (l1 < 0.6 || l2 < 0.6) continue;
+    const n1 = v1.clone().divideScalar(l1);
+    const n2 = v2.clone().divideScalar(l2);
+    if (n1.dot(n2) > 0.996 || n1.dot(n2) < -0.996) continue;
+    const r = Math.min(cornerR, l1 * 0.42, l2 * 0.42);
+    const pIn = pCurr.clone().addScaledVector(n1, -r);
+    const pOut = pCurr.clone().addScaledVector(n2, r);
+    if (prevEnd.distanceTo(pIn) > 0.3) path.add(new THREE.LineCurve3(prevEnd, pIn));
+    path.add(new THREE.QuadraticBezierCurve3(pIn, pCurr, pOut));
+    prevEnd = pOut;
+  }
+  const last = clean[clean.length - 1];
+  if (prevEnd.distanceTo(last) > 0.3) path.add(new THREE.LineCurve3(prevEnd, last));
+  return path;
+}
+
+// --- Module: src/dry/dryEnclosure.js ---
+function makeDryCableGland(outerR, nutH, collarMat, bodyMat) {
+  const grp = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(outerR * 1.15, outerR * 1.15, 4.0, 16), bodyMat);
+  base.position.y = 2.0;
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(outerR * 0.88, outerR * 0.88, nutH, 16), bodyMat);
+  barrel.position.y = -nutH / 2;
+  const domeNut = new THREE.Mesh(createHexGeometry(outerR * 2.0, nutH * 0.65, outerR * 0.55), collarMat);
+  domeNut.position.y = -nutH * 0.9;
+  const boot = new THREE.Mesh(new THREE.CylinderGeometry(outerR * 0.52, outerR * 0.78, 7.0, 14), collarMat);
+  boot.position.y = -nutH - 2.5;
+  grp.add(base, barrel, domeNut, boot);
+  return grp;
+}
+
+function makeDryWireDuct(cx, cy, w, h, d, mats) {
+  const grp = new THREE.Group();
+  const backZ = DRY_M.galvFrontZ;
+  const t = 2.0;
+
+  // Rear base plate
+  const back = new THREE.Mesh(new THREE.BoxGeometry(w, h, t), mats.ductGrey);
+  back.position.set(cx, cy, backZ + t / 2);
+  addEdges(back, 0x1e293b, 0.35);
+  grp.add(back);
+
+  // Slotted finger walls (top & bottom)
+  const slotPitch = 14.0;
+  const fingerW = 6.5;
+  const count = Math.floor((w - 10) / slotPitch);
+  const startX = cx - ((count - 1) * slotPitch) / 2;
+  const fingerGeo = new THREE.BoxGeometry(fingerW, t, d - t);
+
+  for (let i = 0; i < count; i++) {
+    const fx = startX + i * slotPitch;
+    const fTop = new THREE.Mesh(fingerGeo, mats.ductGrey);
+    fTop.position.set(fx, cy + h / 2 - t / 2, backZ + t + (d - t) / 2);
+    const fBot = new THREE.Mesh(fingerGeo, mats.ductGrey);
+    fBot.position.set(fx, cy - h / 2 + t / 2, backZ + t + (d - t) / 2);
+    grp.add(fTop, fBot);
+  }
+
+  // Translucent front clip-on duct cover outline so internal wires stay visible
+  const coverMat = new THREE.MeshPhysicalMaterial({
+    color: 0x94a3b8, roughness: 0.38, metalness: 0.05, transparent: true, opacity: 0.24, depthWrite: false
+  });
+  coverMat.clippingPlanes = dryCtx.clipPlanes;
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(w, h, 2.0), coverMat);
+  cover.position.set(cx, cy, backZ + d + 1.0);
+  addEdges(cover, 0x334155, 0.45);
+  grp.add(cover);
+
+  return grp;
+}
+
+function buildDryEnclosure() {
+  disposeGroup(dryCtx.groups.enclosure);
+  disposeGroup(dryCtx.groups.backplate);
+
+  const mats = dryCtx.mats;
+  const { encW: w, encH: h, encD: d, wallT: t, glands } = DRY_M;
+
+  const addWall = (sx, sy, sz, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mats.eldonShell);
+    m.position.set(x, y, z);
+    m.receiveShadow = true;
+    addEdges(m, 0xa16207, 0.45);
+    dryCtx.groups.enclosure.add(m);
+  };
+  addWall(w, h, t, 0, h / 2, t / 2);
+  addWall(t, h, d, -w / 2 + t / 2, h / 2, d / 2);
+  addWall(t, h, d,  w / 2 - t / 2, h / 2, d / 2);
+  addWall(w, t, d, 0, h - t / 2, d / 2);
+  addWall(w, t, d, 0, t / 2, d / 2);
+
+  // Formed Rain-Gutter Front Lip around Cabinet Opening
+  const lipTop = new THREE.Mesh(new THREE.BoxGeometry(w + 3, 5.0, 8.0), mats.eldonShell);
+  lipTop.position.set(0, h - 2.5, d + 2.0);
+  const lipBot = new THREE.Mesh(new THREE.BoxGeometry(w + 3, 5.0, 6.0), mats.eldonShell);
+  lipBot.position.set(0, 2.5, d + 1.0);
+  dryCtx.groups.enclosure.add(lipTop, lipBot);
+
+  // 4x Rear Wall-Mount Keyhole Brackets (exterior corners at Z = -2.5 mm)
+  [-w / 2 + 18, w / 2 - 18].forEach((mx) => {
+    [24, h - 24].forEach((my) => {
+      const lug = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 4), mats.darkSteel);
+      lug.position.set(mx, my, -2.5);
+      dryCtx.groups.enclosure.add(lug);
+    });
+  });
+
+  // Left-side Chrome Concealed Pin Hinges
+  [95, 405].forEach((hy) => {
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 26.0, 16), mats.chrome);
+    pin.position.set(-w / 2 - 2.5, hy, d);
+    pin.castShadow = true;
+    dryCtx.groups.enclosure.add(pin);
+  });
+
+  // Hinged RAL 1021 Yellow Door
+  dryCtx.groups.doorPivot = new THREE.Group();
+  dryCtx.groups.doorPivot.position.set(-w / 2, 0, d);
+  const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, 2.4), mats.eldonDoor);
+  doorMesh.position.set(w / 2, h / 2, 1.2);
+  addEdges(doorMesh, 0xca8a04, 0.50);
+  dryCtx.groups.doorPivot.add(doorMesh);
+
+  // Interior stiffening return lips on door
+  const dLipL = new THREE.Mesh(new THREE.BoxGeometry(2.0, h - 10, 14.0), mats.eldonDoor);
+  dLipL.position.set(8, h / 2, -6.5);
+  const dLipR = dLipL.clone();
+  dLipR.position.x = w - 8;
+  dryCtx.groups.doorPivot.add(dLipL, dLipR);
+
+  // Exterior ELECTRICALS / DRY CABINET Badge
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(160, 35), mats.eldonBadge);
+  badge.position.set(w / 2, h - 42, 2.8);
+  dryCtx.groups.doorPivot.add(badge);
+
+  // IP66 Foamed Polyurethane Black Gasket + Twin Chrome Quarter-Turn Cam Locks
+  const gTop = new THREE.Mesh(new THREE.BoxGeometry(w - 24, 5, 3), mats.gasketBlack);
+  gTop.position.set(w / 2, h - 14, -1.5);
+  const gBot = gTop.clone(); gBot.position.y = 14;
+  const gL = new THREE.Mesh(new THREE.BoxGeometry(5, h - 24, 3), mats.gasketBlack);
+  gL.position.set(14, h / 2, -1.5);
+  const gR = gL.clone(); gR.position.x = w - 14;
+  dryCtx.groups.doorPivot.add(gTop, gBot, gL, gR);
+
+  [140, 360].forEach((ly) => {
+    const bezel = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 11.2, 2.2, 20), mats.darkSteel);
+    bezel.rotation.x = Math.PI / 2; bezel.position.set(w - 22, ly, 3.0);
+    const lock = new THREE.Mesh(new THREE.CylinderGeometry(8.0, 8.0, 6.5, 20), mats.chrome);
+    lock.rotation.x = Math.PI / 2; lock.position.set(w - 22, ly, 4.4);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(2.4, 9.0, 1.5), mats.gasketBlack);
+    slot.position.set(w - 22, ly, 7.8);
+    dryCtx.groups.doorPivot.add(bezel, lock, slot);
+  });
+
+  dryCtx.groups.doorPivot.rotation.y = -THREE.MathUtils.degToRad(dryState.doorDeg);
+  dryCtx.groups.enclosure.add(dryCtx.groups.doorPivot);
+
+  // Galvanized Steel Backplate (350 x 470 x 2 mm, front at Z = 17 mm)
+  const galv = new THREE.Mesh(new THREE.BoxGeometry(DRY_M.galvW, DRY_M.galvH, DRY_M.galvT), mats.galvPlate);
+  galv.position.set(0, DRY_M.encH / 2, DRY_M.galvFrontZ - DRY_M.galvT / 2);
+  galv.castShadow = true;
+  galv.receiveShadow = true;
+  addEdges(galv, 0x64748b, 0.45);
+  dryCtx.groups.backplate.add(galv);
+
+  // 4x 15 mm Backplate Mounting Studs + M8 Hex Flange Nuts
+  const studGeo = new THREE.CylinderGeometry(4.0, 4.0, 15.0, 12);
+  studGeo.rotateX(Math.PI / 2);
+  const nutGeo = createHexGeometry(13.0, 5.0, 4.0);
+  nutGeo.rotateX(Math.PI / 2);
+  [-158, 158].forEach((sx) => {
+    [32, 468].forEach((sy) => {
+      const st = new THREE.Mesh(studGeo, mats.darkSteel);
+      st.position.set(sx, sy, 8.5);
+      const nt = new THREE.Mesh(nutGeo, mats.chrome);
+      nt.position.set(sx, sy, DRY_M.galvFrontZ + 0.5);
+      dryCtx.groups.backplate.add(st, nt);
+    });
+  });
+
+  // Earth bonding stud on bottom-left of backplate
+  const peStud = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, 10.0, 12), mats.brass);
+  peStud.rotation.x = Math.PI / 2;
+  peStud.position.set(-164, 24, DRY_M.galvFrontZ + 5.0);
+  const peCollar = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 2.0, 12), mats.wireGreen);
+  peCollar.rotation.x = Math.PI / 2;
+  peCollar.position.set(-164, 24, DRY_M.galvFrontZ + 2.0);
+  dryCtx.groups.backplate.add(peStud, peCollar);
+
+  // 2x Slotted PVC Wiring Ducts (Upper Y=330 mm, Lower Y=157 mm)
+  const upperDuct = makeDryWireDuct(DRY_M.ductUpper.cx, DRY_M.ductUpper.cy, DRY_M.ductUpper.w, DRY_M.ductUpper.h, DRY_M.ductUpper.d, mats);
+  const lowerDuct = makeDryWireDuct(DRY_M.ductLower.cx, DRY_M.ductLower.cy, DRY_M.ductLower.w, DRY_M.ductLower.h, DRY_M.ductLower.d, mats);
+  dryCtx.groups.backplate.add(upperDuct, lowerDuct);
+
+  // Bottom Wall Cable & Breather Glands (Y = 0)
+  const addBotGland = (pos, r, hLen, cMat, bMat) => {
+    const g = makeDryCableGland(r, hLen, cMat, bMat);
+    g.position.set(pos.x, pos.y, pos.z);
+    dryCtx.groups.backplate.add(g);
+  };
+  addBotGland(glands.psuIn,        7.5, 13.0, mats.ldpeBlack, mats.ldpeBlack);
+  addBotGland(glands.wetSensUmb,  11.5, 16.0, mats.glandGrey, mats.glandGrey); // 23-core shielded sensor umbilical
+  addBotGland(glands.wetPumpUmb,  11.5, 16.0, mats.ldpeBlack, mats.ldpeBlack); // 22-core braided pump umbilical
+  addBotGland(glands.tank10kValve, 7.5, 13.0, mats.termBlue,  mats.ldpeBlack);
+
+  // M20 Filtered Breather Vent Gland (Bottom-Right X = +145, Y = 0, Z = 80)
+  const breatherGrp = new THREE.Group();
+  breatherGrp.position.set(glands.airBreather.x, 0, glands.airBreather.z);
+  const bBody = new THREE.Mesh(createHexGeometry(26.0, 10.0, 6.0), mats.stainless);
+  bBody.position.y = -10.0;
+  const bCap = new THREE.Mesh(new THREE.CylinderGeometry(12.5, 12.5, 8.0, 20), mats.stainless);
+  bCap.position.y = -14.0;
+  const bMeshFilter = new THREE.Mesh(new THREE.CylinderGeometry(9.0, 9.0, 3.0, 16), mats.darkSteel);
+  bMeshFilter.position.y = -18.5;
+  const bBarb = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.8, 12.0, 12), mats.brass);
+  bBarb.position.y = 6.0;
+  breatherGrp.add(bBody, bCap, bMeshFilter, bBarb);
+  dryCtx.groups.backplate.add(breatherGrp);
+
+  // Right Wall Glands (X = +200 mm)
+  const gPvcSens = makeDryCableGland(7.5, 13.0, mats.glandGrey, mats.glandGrey);
+  gPvcSens.rotation.z = Math.PI / 2;
+  gPvcSens.position.set(glands.pvcSensors.x, glands.pvcSensors.y, glands.pvcSensors.z);
+  dryCtx.groups.backplate.add(gPvcSens);
+
+  const gPvcVlv = makeDryCableGland(7.5, 13.0, mats.termBlue, mats.ldpeBlack);
+  gPvcVlv.rotation.z = Math.PI / 2;
+  gPvcVlv.position.set(glands.pvcValve.x, glands.pvcValve.y, glands.pvcValve.z);
+  dryCtx.groups.backplate.add(gPvcVlv);
+
+  // Bulkhead Airline Barb on Right Wall (X = +200, Y = 110, Z = 85)
+  const airBulkGrp = new THREE.Group();
+  airBulkGrp.position.set(glands.airOutBarb.x, glands.airOutBarb.y, glands.airOutBarb.z);
+  const abHex = new THREE.Mesh(createHexGeometry(14.0, 6.0, 2.5), mats.brass);
+  abHex.rotation.z = Math.PI / 2;
+  abHex.position.x = 3.0;
+  const abInBarb = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.4, 14.0, 12), mats.brass);
+  abInBarb.rotation.z = Math.PI / 2;
+  abInBarb.position.x = -7.0;
+  const abOutBarb = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.4, 14.0, 12), mats.brass);
+  abOutBarb.rotation.z = -Math.PI / 2;
+  abOutBarb.position.x = 9.0;
+  airBulkGrp.add(abHex, abInBarb, abOutBarb);
+  dryCtx.groups.backplate.add(airBulkGrp);
+
+  // Left Wall M12 Shielded I2C Gland (X = -200, Y = 412, Z = 55)
+  const gEspI2c = makeDryCableGland(6.5, 12.0, mats.wireCyan, mats.ldpeBlack);
+  gEspI2c.rotation.z = -Math.PI / 2;
+  gEspI2c.position.set(glands.espI2c.x, glands.espI2c.y, glands.espI2c.z);
+  dryCtx.groups.backplate.add(gEspI2c);
+
+  setShadowFlags(dryCtx.groups.backplate, true, true);
+}
+
+// --- Module: src/dry/dryPcbs.js ---
+function makeDryPcbBase(cx, cy, w, h, boardMat, title, subtitle, accentHex) {
+  const grp = new THREE.Group();
+  const zBack = DRY_M.galvFrontZ;
+  const zPcbCenter = DRY_M.pcbRearZ + DRY_M.pcbT / 2;
+  const zTop = DRY_M.pcbRearZ + DRY_M.pcbT;
+
+  // Board substrate
+  const board = new THREE.Mesh(new THREE.BoxGeometry(w, h, DRY_M.pcbT), boardMat);
+  board.position.set(cx, cy, zPcbCenter);
+  addEdges(board, 0x0f172a, 0.5);
+  grp.add(board);
+
+  // 4x M3 Brass Hex Standoffs + Stainless Screws
+  const standoffGeo = new THREE.CylinderGeometry(3.2, 3.2, DRY_M.standoffZ, 6);
+  standoffGeo.rotateX(Math.PI / 2);
+  const screwGeo = new THREE.CylinderGeometry(2.8, 2.8, 2.2, 12);
+  screwGeo.rotateX(Math.PI / 2);
+
+  const offX = w / 2 - 7.5;
+  const offY = h / 2 - 7.5;
+  [-offX, offX].forEach((dx) => {
+    [-offY, offY].forEach((dy) => {
+      const st = new THREE.Mesh(standoffGeo, dryCtx.mats.brass);
+      st.position.set(cx + dx, cy + dy, zBack + DRY_M.standoffZ / 2);
+      const sc = new THREE.Mesh(screwGeo, dryCtx.mats.chrome);
+      sc.position.set(cx + dx, cy + dy, zTop + 1.1);
+      grp.add(st, sc);
+    });
+  });
+
+  // Top silkscreen nameplate
+  const lbl = createDrySilkscreenPlane(title, subtitle, Math.min(w - 22, 136), 19, accentHex);
+  lbl.position.set(cx, cy + h / 2 - 12.5, zTop + 0.35);
+  grp.add(lbl);
+
+  return { grp, zTop };
+}
+
+function makeDipIc(x, y, zTop, w, h, d, pinCountPerSide, bodyMat, mats, alongX = true) {
+  const grp = new THREE.Group();
+  grp.position.set(x, y, zTop);
+
+  // Socket + IC Body
+  const sock = new THREE.Mesh(new THREE.BoxGeometry(w + 1.2, h + 1.2, 2.2), mats.icBlack);
+  sock.position.z = 1.1;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bodyMat);
+  body.position.z = 2.2 + d / 2;
+  addEdges(body, 0x334155, 0.4);
+  grp.add(sock, body);
+
+  // Pin-1 orientation dot
+  const dot = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.4, 10), mats.silkWhite);
+  dot.rotation.x = Math.PI / 2;
+  dot.position.set(-w / 2 + 2.4, h / 2 - 2.0, 2.2 + d + 0.2);
+  grp.add(dot);
+
+  // Metal DIP Pins along both long edges
+  const pinGeo = new THREE.BoxGeometry(0.9, 1.4, 2.8);
+  const span = (alongX ? w : h) - 3.6;
+  const step = span / Math.max(1, pinCountPerSide - 1);
+  for (let i = 0; i < pinCountPerSide; i++) {
+    const pos = -span / 2 + i * step;
+    [-1, 1].forEach((side) => {
+      const p = new THREE.Mesh(pinGeo, mats.chrome);
+      if (alongX) {
+        p.position.set(pos, side * (h / 2 + 0.6), 1.4);
+      } else {
+        p.rotation.z = Math.PI / 2;
+        p.position.set(side * (w / 2 + 0.6), pos, 1.4);
+      }
+      grp.add(p);
+    });
+  }
+  return grp;
+}
+
+function makeTerminalBlock(x, y, zTop, len, isHorizontal, mat, mats, screwCount = 4) {
+  const grp = new THREE.Group();
+  grp.position.set(x, y, zTop);
+  const w = isHorizontal ? len : 9.5;
+  const h = isHorizontal ? 9.5 : len;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, 11.5), mat);
+  body.position.z = 5.75;
+  addEdges(body, 0x052e16, 0.45);
+  grp.add(body);
+
+  const screwGeo = new THREE.CylinderGeometry(1.7, 1.7, 0.8, 10);
+  screwGeo.rotateX(Math.PI / 2);
+  const span = len - 5.0;
+  for (let i = 0; i < screwCount; i++) {
+    const off = screwCount === 1 ? 0 : -span / 2 + (i / (screwCount - 1)) * span;
+    const sc = new THREE.Mesh(screwGeo, mats.chrome);
+    sc.position.set(isHorizontal ? off : 0, isHorizontal ? 0 : off, 11.7);
+    grp.add(sc);
+  }
+  return grp;
+}
+
+function makeStatusLed(x, y, zTop, initColorHex) {
+  const mat = new THREE.MeshStandardMaterial({
+    color: initColorHex,
+    emissive: initColorHex,
+    emissiveIntensity: 0.9,
+    roughness: 0.25
+  });
+  mat.clippingPlanes = dryCtx.clipPlanes;
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1.9, 10, 8), mat);
+  mesh.position.set(x, y, zTop + 2.2);
+  return { mesh, mat };
+}
+
+function buildDryPcbs() {
+  disposeGroup(dryCtx.groups.pcbs);
+  dryCtx.channelLeds = {
+    inPumps: [],
+    outPumps: [],
+    pvcValve: null,
+    tankValve: null,
+    airPump: null,
+    espLed: dryCtx.channelLeds.espLed,
+    pvcSensLed: null
+  };
+
+  const mats = dryCtx.mats;
+  const { pcb3, pcb1, pcb2a, pcb2b } = DRY_M;
+
+  // =========================================================================
+  // 1. PCB 3: Sensor Input & I2C Hub (GND_ISO) — Top-Left
+  // =========================================================================
+  const p3 = makeDryPcbBase(pcb3.cx, pcb3.cy, pcb3.w, pcb3.h, mats.pcbGreen, 'PCB 3 • SENSOR & I2C HUB', '2× MCP23017 • 32 ON/OFF IN (GND_ISO)', '#38bdf8');
+  dryCtx.groups.pcbs.add(p3.grp);
+
+  // 2x MCP23017 DIP-28 I2C Expanders (0x20, 0x21)
+  p3.grp.add(makeDipIc(pcb3.cx - 28, pcb3.cy + 14, p3.zTop, 36, 10, 4.5, 14, mats.icBlack, mats, true));
+  p3.grp.add(makeDipIc(pcb3.cx + 28, pcb3.cy + 14, p3.zTop, 36, 10, 4.5, 14, mats.icBlack, mats, true));
+
+  // Instanced 32-channel pull-up resistors & debounce capacitors
+  const resGeo = new THREE.BoxGeometry(3.4, 1.5, 1.4);
+  const capGeo = new THREE.BoxGeometry(2.4, 1.4, 1.4);
+  const resInst = new THREE.InstancedMesh(resGeo, mats.wireYellow, 32);
+  const capInst = new THREE.InstancedMesh(capGeo, mats.wireOrange, 32);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < 32; i++) {
+    const row = Math.floor(i / 16);
+    const col = i % 16;
+    const rx = pcb3.cx - 58 + col * 7.8;
+    const ry = pcb3.cy - 8 - row * 9.0;
+    dummy.position.set(rx, ry, p3.zTop + 0.7);
+    dummy.updateMatrix();
+    resInst.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(rx, ry - 3.2, p3.zTop + 0.7);
+    dummy.updateMatrix();
+    capInst.setMatrixAt(i, dummy.matrix);
+  }
+  p3.grp.add(resInst, capInst);
+
+  // Left-edge I2C + 5V_ISO Input Header from ESP32 PVC Pod
+  const pcb3I2cIn = new THREE.Vector3(pcb3.cx - pcb3.w / 2 + 8, pcb3.cy + 4, p3.zTop + 6);
+  p3.grp.add(makeTerminalBlock(pcb3I2cIn.x, pcb3I2cIn.y, p3.zTop, 26, false, mats.termBlue, mats, 5));
+
+  // Bottom Pluggable Terminal Blocks: 10x EPT FLOW, 10x M10 FLOAT, I2C Daisy Out
+  const pcb3I2cOut = new THREE.Vector3(pcb3.cx - 58, pcb3.cy - pcb3.h / 2 + 9, p3.zTop + 6);
+  const pcb3FlowTerm = new THREE.Vector3(pcb3.cx - 12, pcb3.cy - pcb3.h / 2 + 9, p3.zTop + 6);
+  const pcb3FloatTerm = new THREE.Vector3(pcb3.cx + 42, pcb3.cy - pcb3.h / 2 + 9, p3.zTop + 6);
+  p3.grp.add(makeTerminalBlock(pcb3I2cOut.x, pcb3I2cOut.y, p3.zTop, 24, true, mats.termBlue, mats, 4));
+  p3.grp.add(makeTerminalBlock(pcb3FlowTerm.x, pcb3FlowTerm.y, p3.zTop, 48, true, mats.termGreen, mats, 12));
+  p3.grp.add(makeTerminalBlock(pcb3FloatTerm.x, pcb3FloatTerm.y, p3.zTop, 46, true, mats.termGreen, mats, 11));
+
+  // Right-edge Terminal: PVC Column Sensors + Valve Limit Feedback
+  const pcb3PvcSensTerm = new THREE.Vector3(pcb3.cx + pcb3.w / 2 - 8, pcb3.cy - 8, p3.zTop + 6);
+  p3.grp.add(makeTerminalBlock(pcb3PvcSensTerm.x, pcb3PvcSensTerm.y, p3.zTop, 32, false, mats.termGreen, mats, 6));
+  const sensLed = makeStatusLed(pcb3.cx + pcb3.w / 2 - 20, pcb3.cy - 8, p3.zTop, 0x06b6d4);
+  p3.grp.add(sensLed.mesh);
+  dryCtx.channelLeds.pvcSensLed = sensLed;
+
+  // =========================================================================
+  // 2. PCB 1: Power & Galvanic Isolation (15V->24V + Iso 5V) — Top-Right
+  // =========================================================================
+  const p1 = makeDryPcbBase(pcb1.cx, pcb1.cy, pcb1.w, pcb1.h, mats.pcbTeal, 'PCB 1 • POWER & ISOLATION', '15V→24V 150W BOOST + ISO 5V DC-DC', '#f59e0b');
+  dryCtx.groups.pcbs.add(p1.grp);
+
+  // Vertical White Galvanic Isolation Barrier Line (separates GND_ISO left vs GND_PWR right)
+  const isoBar1 = new THREE.Mesh(new THREE.BoxGeometry(3.2, pcb1.h - 28, 0.5), mats.silkWhite);
+  isoBar1.position.set(pcb1.cx - 38, pcb1.cy - 10, p1.zTop + 0.25);
+  p1.grp.add(isoBar1);
+
+  // Isolated 15V -> 5V DC-DC Potted Module (URB2405YMD-6WR3 style straddling barrier!)
+  const isoDc = new THREE.Mesh(new THREE.BoxGeometry(25, 25, 12), mats.isoOrange);
+  isoDc.position.set(pcb1.cx - 38, pcb1.cy + 4, p1.zTop + 6);
+  addEdges(isoDc, 0x7c2d12, 0.5);
+  p1.grp.add(isoDc);
+
+  // Left-side 5V_ISO Output Terminal
+  const pcb1Iso5Out = new THREE.Vector3(pcb1.cx - pcb1.w / 2 + 10, pcb1.cy - 8, p1.zTop + 6);
+  p1.grp.add(makeTerminalBlock(pcb1Iso5Out.x, pcb1Iso5Out.y, p1.zTop, 20, false, mats.termBlue, mats, 3));
+
+  // Heatsinked 15V -> 24V (150W) Boost Converter Assembly
+  const boostX = pcb1.cx + 26;
+  const boostY = pcb1.cy + 14;
+  const hsBase = new THREE.Mesh(new THREE.BoxGeometry(72, 46, 5), mats.heatsinkAl);
+  hsBase.position.set(boostX, boostY, p1.zTop + 2.5);
+  p1.grp.add(hsBase);
+  for (let f = 0; f < 9; f++) {
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(72, 2.2, 18), mats.heatsinkAl);
+    fin.position.set(boostX, boostY - 20 + f * 5.0, p1.zTop + 14);
+    p1.grp.add(fin);
+  }
+  // Copper-wound toroid inductor + input/output filter capacitors
+  const toroid = new THREE.Mesh(new THREE.TorusGeometry(9.5, 4.2, 12, 24), mats.copperCoil);
+  toroid.position.set(boostX - 18, boostY - 2, p1.zTop + 26);
+  p1.grp.add(toroid);
+  [boostX + 14, boostX + 27].forEach((cxCap) => {
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 18, 16), mats.capBlack);
+    cap.rotation.x = Math.PI / 2;
+    cap.position.set(cxCap, boostY + 4, p1.zTop + 24);
+    p1.grp.add(cap);
+  });
+
+  // 4x ATO Automotive Blade Fuses (Main 7.5A, IN 3A, OUT 3A, Valves/Air 3A)
+  const fuseSpecs = [
+    { x: pcb1.cx - 8,  mat: mats.fuseAmber },
+    { x: pcb1.cx + 12, mat: mats.fuseViolet },
+    { x: pcb1.cx + 32, mat: mats.fuseViolet },
+    { x: pcb1.cx + 52, mat: mats.fuseRed }
+  ];
+  fuseSpecs.forEach((fs) => {
+    const holder = new THREE.Mesh(new THREE.BoxGeometry(14, 18, 10), mats.icBlack);
+    holder.position.set(fs.x, pcb1.cy - 24, p1.zTop + 5);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(10, 14, 6), fs.mat);
+    blade.position.set(fs.x, pcb1.cy - 24, p1.zTop + 11);
+    p1.grp.add(holder, blade);
+  });
+
+  // Bottom Terminals on PCB 1: 15V_IN + +24V_BUS / +15V_GATE OUT
+  const pcb1InTerm = new THREE.Vector3(pcb1.cx - 12, pcb1.cy - pcb1.h / 2 + 9, p1.zTop + 6);
+  const pcb1OutTerm = new THREE.Vector3(pcb1.cx + 42, pcb1.cy - pcb1.h / 2 + 9, p1.zTop + 6);
+  p1.grp.add(makeTerminalBlock(pcb1InTerm.x, pcb1InTerm.y, p1.zTop, 28, true, mats.termGreen, mats, 4));
+  p1.grp.add(makeTerminalBlock(pcb1OutTerm.x, pcb1OutTerm.y, p1.zTop, 42, true, mats.termGreen, mats, 6));
+
+  // =========================================================================
+  // 3. PCB 2A: Isolated Output Driver A (10x IN Pumps + 2x Ball Valves)
+  // =========================================================================
+  const p2a = makeDryPcbBase(pcb2a.cx, pcb2a.cy, pcb2a.w, pcb2a.h, mats.pcbEmerald, 'PCB 2A • DRIVER A (IN + VALVES)', '4× PC847 OPTO • 10 MOSFET + 2 RELAY', '#34d399');
+  dryCtx.groups.pcbs.add(p2a.grp);
+
+  // Horizontal Galvanic Isolation Barrier Line across Y = 262 mm
+  const barY = pcb2a.cy + 20;
+  const isoBar2a = new THREE.Mesh(new THREE.BoxGeometry(pcb2a.w - 10, 3.6, 0.5), mats.silkWhite);
+  isoBar2a.position.set(pcb2a.cx, barY, p2a.zTop + 0.25);
+  p2a.grp.add(isoBar2a);
+
+  // Above barrier (GND_ISO): 1x MCP23017 + I2C Header
+  p2a.grp.add(makeDipIc(pcb2a.cx + 10, pcb2a.cy + 36, p2a.zTop, 36, 10, 4.5, 14, mats.icBlack, mats, true));
+  const pcb2aI2c = new THREE.Vector3(pcb2a.cx - 58, pcb2a.cy + 36, p2a.zTop + 6);
+  p2a.grp.add(makeTerminalBlock(pcb2aI2c.x, pcb2aI2c.y, p2a.zTop, 22, true, mats.termBlue, mats, 4));
+
+  // Straddling barrier (Y = barY): 4x PC847 DIP-16 Quad Optocouplers (ivory body!)
+  [-52, -18, 16, 50].forEach((dx) => {
+    p2a.grp.add(makeDipIc(pcb2a.cx + dx, barY, p2a.zTop, 20, 7.2, 4.2, 8, mats.optoIvory, mats, true));
+  });
+
+  // Below barrier (GND_PWR): 10x TO-220 MOSFETs + Flyback Diodes + Live LEDs
+  const mosGeo = new THREE.BoxGeometry(9.5, 4.5, 10.5);
+  const tabGeo = new THREE.BoxGeometry(9.5, 1.3, 14.5);
+  const diodeGeo = new THREE.CylinderGeometry(1.4, 1.4, 4.8, 10);
+  diodeGeo.rotateZ(Math.PI / 2);
+
+  for (let i = 0; i < 10; i++) {
+    const mx = pcb2a.cx - 66 + i * 11.2;
+    const my = pcb2a.cy - 10;
+    const mos = new THREE.Mesh(mosGeo, mats.icBlack);
+    mos.position.set(mx, my, p2a.zTop + 5.25);
+    const tab = new THREE.Mesh(tabGeo, mats.stainless);
+    tab.position.set(mx, my + 2.5, p2a.zTop + 7.25);
+    const dio = new THREE.Mesh(diodeGeo, mats.icBlack);
+    dio.position.set(mx, my - 11, p2a.zTop + 1.5);
+    p2a.grp.add(mos, tab, dio);
+
+    const led = makeStatusLed(mx, my - 18, p2a.zTop, 0x10b981);
+    p2a.grp.add(led.mesh);
+    dryCtx.channelLeds.inPumps.push(led);
+  }
+
+  // 2x Blue Miniature Relays for PVC Column & 10,000L Tank Ball Valves
+  const relayGeo = new THREE.BoxGeometry(15, 19, 15);
+  const vlvPvcRly = new THREE.Mesh(relayGeo, mats.relayBlue);
+  vlvPvcRly.position.set(pcb2a.cx + 58, pcb2a.cy - 4, p2a.zTop + 7.5);
+  addEdges(vlvPvcRly, 0x0c4a6e, 0.45);
+  const vlvTankRly = new THREE.Mesh(relayGeo, mats.relayBlue);
+  vlvTankRly.position.set(pcb2a.cx + 58, pcb2a.cy - 28, p2a.zTop + 7.5);
+  addEdges(vlvTankRly, 0x0c4a6e, 0.45);
+  p2a.grp.add(vlvPvcRly, vlvTankRly);
+
+  const pvcVlvLed = makeStatusLed(pcb2a.cx + 46, pcb2a.cy - 4, p2a.zTop, 0x38bdf8);
+  const tankVlvLed = makeStatusLed(pcb2a.cx + 46, pcb2a.cy - 28, p2a.zTop, 0x38bdf8);
+  p2a.grp.add(pvcVlvLed.mesh, tankVlvLed.mesh);
+  dryCtx.channelLeds.pvcValve = pvcVlvLed;
+  dryCtx.channelLeds.tankValve = tankVlvLed;
+
+  // Bottom Terminals on PCB 2A: +24V/15V Feed, 10x IN Pumps, 2x Ball Valves
+  const pcb2aPwrIn = new THREE.Vector3(pcb2a.cx - 64, pcb2a.cy - pcb2a.h / 2 + 9, p2a.zTop + 6);
+  const pcb2aPumpOut = new THREE.Vector3(pcb2a.cx - 10, pcb2a.cy - pcb2a.h / 2 + 9, p2a.zTop + 6);
+  const pcb2aValveOut = new THREE.Vector3(pcb2a.cx + 54, pcb2a.cy - pcb2a.h / 2 + 9, p2a.zTop + 6);
+  p2a.grp.add(makeTerminalBlock(pcb2aPwrIn.x, pcb2aPwrIn.y, p2a.zTop, 22, true, mats.termBlue, mats, 3));
+  p2a.grp.add(makeTerminalBlock(pcb2aPumpOut.x, pcb2aPumpOut.y, p2a.zTop, 68, true, mats.termGreen, mats, 12));
+  p2a.grp.add(makeTerminalBlock(pcb2aValveOut.x, pcb2aValveOut.y, p2a.zTop, 36, true, mats.termGreen, mats, 6));
+
+  // =========================================================================
+  // 4. PCB 2B: Isolated Output Driver B (10x OUT Pumps + Air Pump)
+  // =========================================================================
+  const p2b = makeDryPcbBase(pcb2b.cx, pcb2b.cy, pcb2b.w, pcb2b.h, mats.pcbEmerald, 'PCB 2B • DRIVER B (OUT + AIR)', '3× PC847 OPTO • 10 MOSFET + AIR RLY', '#34d399');
+  dryCtx.groups.pcbs.add(p2b.grp);
+
+  const isoBar2b = new THREE.Mesh(new THREE.BoxGeometry(pcb2b.w - 10, 3.6, 0.5), mats.silkWhite);
+  isoBar2b.position.set(pcb2b.cx, barY, p2b.zTop + 0.25);
+  p2b.grp.add(isoBar2b);
+
+  // Above barrier (GND_ISO): 1x MCP23017 + I2C Header
+  p2b.grp.add(makeDipIc(pcb2b.cx + 10, pcb2b.cy + 36, p2b.zTop, 36, 10, 4.5, 14, mats.icBlack, mats, true));
+  const pcb2bI2c = new THREE.Vector3(pcb2b.cx - 58, pcb2b.cy + 36, p2b.zTop + 6);
+  p2b.grp.add(makeTerminalBlock(pcb2bI2c.x, pcb2bI2c.y, p2b.zTop, 22, true, mats.termBlue, mats, 4));
+
+  // Straddling barrier: 3x PC847 DIP-16 Quad Optocouplers (12 channels)
+  [-42, 0, 42].forEach((dx) => {
+    p2b.grp.add(makeDipIc(pcb2b.cx + dx, barY, p2b.zTop, 20, 7.2, 4.2, 8, mats.optoIvory, mats, true));
+  });
+
+  // Below barrier (GND_PWR): 10x TO-220 MOSFETs + Flyback Diodes + Live LEDs
+  for (let i = 0; i < 10; i++) {
+    const mx = pcb2b.cx - 66 + i * 11.2;
+    const my = pcb2b.cy - 10;
+    const mos = new THREE.Mesh(mosGeo, mats.icBlack);
+    mos.position.set(mx, my, p2b.zTop + 5.25);
+    const tab = new THREE.Mesh(tabGeo, mats.stainless);
+    tab.position.set(mx, my + 2.5, p2b.zTop + 7.25);
+    const dio = new THREE.Mesh(diodeGeo, mats.icBlack);
+    dio.position.set(mx, my - 11, p2b.zTop + 1.5);
+    p2b.grp.add(mos, tab, dio);
+
+    const led = makeStatusLed(mx, my - 18, p2b.zTop, 0xf59e0b);
+    p2b.grp.add(led.mesh);
+    dryCtx.channelLeds.outPumps.push(led);
+  }
+
+  // Air Pump Driver Relay
+  const airRly = new THREE.Mesh(relayGeo, mats.relayBlue);
+  airRly.position.set(pcb2b.cx + 58, pcb2b.cy - 12, p2b.zTop + 7.5);
+  addEdges(airRly, 0x0c4a6e, 0.45);
+  p2b.grp.add(airRly);
+  const airLed = makeStatusLed(pcb2b.cx + 58, pcb2b.cy - 28, p2b.zTop, 0x10b981);
+  p2b.grp.add(airLed.mesh);
+  dryCtx.channelLeds.airPump = airLed;
+
+  // Bottom Terminals on PCB 2B
+  const pcb2bPwrIn = new THREE.Vector3(pcb2b.cx - 64, pcb2b.cy - pcb2b.h / 2 + 9, p2b.zTop + 6);
+  const pcb2bPumpOut = new THREE.Vector3(pcb2b.cx - 10, pcb2b.cy - pcb2b.h / 2 + 9, p2b.zTop + 6);
+  const pcb2bAirOut = new THREE.Vector3(pcb2b.cx + 54, pcb2b.cy - pcb2b.h / 2 + 9, p2b.zTop + 6);
+  p2b.grp.add(makeTerminalBlock(pcb2bPwrIn.x, pcb2bPwrIn.y, p2b.zTop, 22, true, mats.termBlue, mats, 3));
+  p2b.grp.add(makeTerminalBlock(pcb2bPumpOut.x, pcb2bPumpOut.y, p2b.zTop, 68, true, mats.termGreen, mats, 12));
+  p2b.grp.add(makeTerminalBlock(pcb2bAirOut.x, pcb2bAirOut.y, p2b.zTop, 24, true, mats.termGreen, mats, 3));
+
+  setShadowFlags(dryCtx.groups.pcbs, true, true);
+
+  return {
+    pcb3I2cIn,
+    pcb3I2cOut,
+    pcb3FlowTerm,
+    pcb3FloatTerm,
+    pcb3PvcSensTerm,
+    pcb1Iso5Out,
+    pcb1InTerm,
+    pcb1OutTerm,
+    pcb2aI2c,
+    pcb2aPwrIn,
+    pcb2aPumpOut,
+    pcb2aValveOut,
+    pcb2bI2c,
+    pcb2bPwrIn,
+    pcb2bPumpOut,
+    pcb2bAirOut
+  };
+}
+
+// --- Module: src/dry/dryPowerAndAir.js ---
+function buildPowerBayAndAirPump() {
+  disposeGroup(dryCtx.groups.powerAndAir);
+  const mats = dryCtx.mats;
+  const grp = dryCtx.groups.powerAndAir;
+  const zBack = DRY_M.galvFrontZ;
+  const { psuBay, airBay, glands } = DRY_M;
+
+  let psu15vTerm = new THREE.Vector3(psuBay.cx - 40, psuBay.cy + 14, zBack + 28);
+
+  // =========================================================================
+  // 1. Bottom-Left Bay: External DIN Terminals OR Internal Surface Brick
+  // =========================================================================
+  if (dryState.brickMode === 'internal') {
+    // Stainless retaining cradle on backplate
+    const cradle = new THREE.Mesh(new THREE.BoxGeometry(DRY_M.brickW + 10, DRY_M.brickH + 10, 4), mats.stainless);
+    cradle.position.set(psuBay.cx, psuBay.cy, zBack + 2);
+    addEdges(cradle, 0x334155, 0.4);
+    grp.add(cradle);
+
+    // Microsoft Surface Dock Gen 1 Power Brick (Model 1749: 130 x 70 x 30 mm)
+    const brick = new THREE.Mesh(new THREE.BoxGeometry(DRY_M.brickW, DRY_M.brickH, DRY_M.brickD), mats.brickBody);
+    brick.position.set(psuBay.cx, psuBay.cy, zBack + 4 + DRY_M.brickD / 2);
+    addEdges(brick, 0x0f172a, 0.55);
+    grp.add(brick);
+
+    // Retaining straps across brick
+    [-38, 38].forEach((sx) => {
+      const strap = new THREE.Mesh(new THREE.BoxGeometry(10, DRY_M.brickH + 12, DRY_M.brickD + 4), mats.ldpeBlack);
+      strap.position.set(psuBay.cx + sx, psuBay.cy, zBack + 4 + DRY_M.brickD / 2);
+      grp.add(strap);
+    });
+
+    const bLbl = createDrySilkscreenPlane('SURFACE DOCK PSU (1749)', '15V DC • 6A • 90W (INTERNAL)', 94, 24, '#38bdf8');
+    bLbl.position.set(psuBay.cx, psuBay.cy, zBack + 4 + DRY_M.brickD + 0.5);
+    grp.add(bLbl);
+
+    // Strain relief + figure-8 AC input & 15V DC exit cord
+    const acCurve = buildFilletedPath([
+      new THREE.Vector3(psuBay.cx - 56, psuBay.cy - 20, zBack + 18),
+      new THREE.Vector3(glands.psuIn.x, 22, glands.psuIn.z),
+      new THREE.Vector3(glands.psuIn.x, -4, glands.psuIn.z)
+    ], 12);
+    grp.add(new THREE.Mesh(new THREE.TubeGeometry(acCurve, 20, 3.6, 10, false), mats.ldpeBlack));
+
+    psu15vTerm = new THREE.Vector3(psuBay.cx + 58, psuBay.cy + 14, zBack + 18);
+  } else {
+    // Clean TS35 DIN Rail + 12x Feed-Through Terminal Blocks (15V Brick stays external!)
+    const railW = 148;
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(railW, 35, 7.5), mats.dinSteel);
+    rail.position.set(psuBay.cx, psuBay.cy, zBack + 3.75);
+    addEdges(rail, 0x334155, 0.45);
+    grp.add(rail);
+
+    const blockCols = [
+      mats.wireRed, mats.wireRed, mats.wireBlack, mats.wireBlack,
+      mats.wireOrange, mats.wireOrange, mats.wireBlue, mats.wireBlue,
+      mats.termGreen, mats.termGreen, mats.wireGreen, mats.wireGreen
+    ];
+    const blkGeo = new THREE.BoxGeometry(8.2, 42, 34);
+    for (let i = 0; i < blockCols.length; i++) {
+      const bx = psuBay.cx - 50 + i * 9.0;
+      const blk = new THREE.Mesh(blkGeo, blockCols[i]);
+      blk.position.set(bx, psuBay.cy, zBack + 24);
+      addEdges(blk, 0x0f172a, 0.45);
+      grp.add(blk);
+    }
+
+    // End clamps
+    [-64, 64].forEach((ex) => {
+      const ec = new THREE.Mesh(new THREE.BoxGeometry(8, 38, 28), mats.ldpeBlack);
+      ec.position.set(psuBay.cx + ex, psuBay.cy, zBack + 20);
+      grp.add(ec);
+    });
+
+    const dLbl = createDrySilkscreenPlane('15V IN & POWER BUS', 'EXTERNAL SURFACE BRICK (SAFE DC IN)', 124, 22, '#34d399');
+    dLbl.position.set(psuBay.cx, psuBay.cy + 36, zBack + 6);
+    grp.add(dLbl);
+
+    psu15vTerm = new THREE.Vector3(psuBay.cx - 42, psuBay.cy + 20, zBack + 32);
+  }
+
+  // =========================================================================
+  // 2. Bottom-Right Bay: Vibration-Mounted Internal Diaphragm Air Pump
+  // =========================================================================
+  // Galvanized L-Shelf supporting pump cleanly off backplate
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(118, 4, 78), mats.stainless);
+  shelf.position.set(airBay.cx, airBay.cy - 28, zBack + 39);
+  addEdges(shelf, 0x334155, 0.45);
+  const backLeg = new THREE.Mesh(new THREE.BoxGeometry(118, 42, 4), mats.stainless);
+  backLeg.position.set(airBay.cx, airBay.cy - 9, zBack + 2);
+  grp.add(shelf, backLeg);
+
+  // 4x Black Rubber Anti-Vibration Isolation Feet
+  const footGeo = new THREE.CylinderGeometry(5.5, 6.5, 9.0, 14);
+  [-36, 36].forEach((fx) => {
+    [-22, 22].forEach((fz) => {
+      const foot = new THREE.Mesh(footGeo, mats.rubberBlack);
+      foot.position.set(airBay.cx + fx, airBay.cy - 21.5, zBack + 42 + fz);
+      grp.add(foot);
+    });
+  });
+
+  // Pump Cradle & Acoustic Rubber Collar
+  const pumpY = airBay.cy + 2;
+  const pumpZ = zBack + 42;
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(21, 21, 18, 20), mats.rubberBlack);
+  collar.rotation.z = Math.PI / 2;
+  collar.position.set(airBay.cx - 12, pumpY, pumpZ);
+  grp.add(collar);
+
+  // Brushed DC Motor Body (Ø36 x 56 mm)
+  const motor = new THREE.Mesh(new THREE.CylinderGeometry(18, 18, 56, 24), mats.stainless);
+  motor.rotation.z = Math.PI / 2;
+  motor.position.set(airBay.cx - 14, pumpY, pumpZ);
+  addEdges(motor, 0x334155, 0.4);
+  grp.add(motor);
+
+  // Diaphragm Pump Head (42 x 44 x 42 mm) on Right
+  const head = new THREE.Mesh(new THREE.BoxGeometry(40, 44, 42), mats.ldpeBlack);
+  head.position.set(airBay.cx + 32, pumpY + 2, pumpZ);
+  addEdges(head, 0x475569, 0.45);
+  grp.add(head);
+
+  // Brass Suction Barb (bottom) & Discharge Barb (right/top)
+  const inBarb = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.6, 14, 12), mats.brass);
+  inBarb.position.set(airBay.cx + 34, pumpY - 25, pumpZ);
+  const outBarb = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.6, 14, 12), mats.brass);
+  outBarb.rotation.z = -Math.PI / 2;
+  outBarb.position.set(airBay.cx + 57, pumpY + 12, pumpZ);
+  grp.add(inBarb, outBarb);
+
+  const airLbl = createDrySilkscreenPlane('AIR PUMP (VIBRATION ISO)', 'BREATHER IN -> ANTI-SIPHON OUT', 112, 20, '#38bdf8');
+  airLbl.position.set(airBay.cx + 6, airBay.cy + 40, zBack + 36);
+  grp.add(airLbl);
+
+  // Internal Silicone Intake Line (Bottom Breather Gland -> Pump Suction)
+  const intakeCurve = buildFilletedPath([
+    new THREE.Vector3(glands.airBreather.x, 8, glands.airBreather.z),
+    new THREE.Vector3(glands.airBreather.x, 34, glands.airBreather.z),
+    new THREE.Vector3(airBay.cx + 34, pumpY - 30, pumpZ)
+  ], 10);
+  grp.add(new THREE.Mesh(new THREE.TubeGeometry(intakeCurve, 20, 3.4, 10, false), mats.siliconeClear));
+
+  // Internal Silicone Discharge Line (Pump Discharge -> Right Wall Bulkhead Barb)
+  const dischCurve = buildFilletedPath([
+    new THREE.Vector3(airBay.cx + 60, pumpY + 12, pumpZ),
+    new THREE.Vector3(182, glands.airOutBarb.y, pumpZ),
+    new THREE.Vector3(glands.airOutBarb.x - 4, glands.airOutBarb.y, glands.airOutBarb.z)
+  ], 10);
+  grp.add(new THREE.Mesh(new THREE.TubeGeometry(dischCurve, 20, 3.4, 10, false), mats.siliconeClear));
+
+  // External Anti-Siphon Loop + Inline Check Valve (> PVC Column Top at Y = 545 mm)
+  let airLoopCurve = null;
+  if (dryState.showAirLoop) {
+    const chkY = 205;
+    const chkX = 236;
+    const loopPts = [
+      new THREE.Vector3(glands.airOutBarb.x + 6, glands.airOutBarb.y, glands.airOutBarb.z),
+      new THREE.Vector3(chkX, glands.airOutBarb.y, glands.airOutBarb.z),
+      new THREE.Vector3(chkX, chkY, glands.airOutBarb.z),
+      new THREE.Vector3(chkX, 545, glands.airOutBarb.z),
+      new THREE.Vector3(276, 545, glands.airOutBarb.z),
+      new THREE.Vector3(276, 360, glands.airOutBarb.z)
+    ];
+    airLoopCurve = buildFilletedPath(loopPts, 16);
+    grp.add(new THREE.Mesh(new THREE.TubeGeometry(airLoopCurve, 44, 3.4, 10, false), mats.siliconeClear));
+
+    // Inline One-Way Check Valve body (red/black) on external vertical riser
+    const cvBody = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 6.5, 22, 16), mats.checkValveRed);
+    cvBody.position.set(chkX, chkY, glands.airOutBarb.z);
+    const cvRing = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 6, 16), mats.ldpeBlack);
+    cvRing.position.set(chkX, chkY - 6, glands.airOutBarb.z);
+    grp.add(cvBody, cvRing);
+  }
+
+  setShadowFlags(grp, true, true);
+
+  return {
+    psu15vTerm,
+    airPumpMotorTerm: new THREE.Vector3(airBay.cx - 32, pumpY + 14, pumpZ),
+    airLoopCurve
+  };
+}
+
+// --- Module: src/dry/dryEspPod.js ---
+function buildEsp32PvcPod() {
+  disposeGroup(dryCtx.groups.espPod);
+  const grp = dryCtx.groups.espPod;
+  const mats = dryCtx.mats;
+
+  const { podX, podZ, podBotY, podH, podOD, podID, glands } = DRY_M;
+  const rOut = podOD / 2;
+  const rIn = podID / 2;
+  const podTopY = podBotY + podH;
+
+  // 1. Two Stainless Wall Saddle Clamps (connecting PVC pod back to Z = 0 wall datum)
+  [podBotY + 38, podTopY - 38].forEach((cy) => {
+    const flange = new THREE.Mesh(new THREE.BoxGeometry(36, 26, 4), mats.stainless);
+    flange.position.set(podX, cy, 2);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(20, 14, podZ - rOut + 4), mats.stainless);
+    arm.position.set(podX, cy, (podZ - rOut) / 2 + 2);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(rOut + 3, rOut + 3, 20, 24, 1, true), mats.stainless);
+    collar.position.set(podX, cy, podZ);
+    addEdges(collar, 0x334155, 0.45);
+    grp.add(flange, arm, collar);
+  });
+
+  // 2. DN50 White PVC Pipe Body (semi-translucent when podXray is ON)
+  const pipePts = [
+    new THREE.Vector2(rIn, 0),
+    new THREE.Vector2(rOut, 0),
+    new THREE.Vector2(rOut, podH),
+    new THREE.Vector2(rIn, podH),
+    new THREE.Vector2(rIn, 0)
+  ];
+  const pipeGeo = new THREE.LatheGeometry(pipePts, 32);
+  const pipeMat = dryState.podXray ? mats.pvcPipeXray : mats.pvcPipeWhite;
+  const pipeMesh = new THREE.Mesh(pipeGeo, pipeMat);
+  pipeMesh.position.set(podX, podBotY, podZ);
+  addEdges(pipeMesh, 0x64748b, 0.38);
+  grp.add(pipeMesh);
+
+  // Top Solvent-Welded End Cap (sealed dome for outdoor Wi-Fi visibility)
+  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(rOut + 4, rOut + 4, 24, 28), mats.pvcPipeWhite);
+  topCap.position.set(podX, podTopY + 8, podZ);
+  addEdges(topCap, 0x64748b, 0.4);
+  grp.add(topCap);
+
+  // Bottom Threaded Inspection Screw Cap (with knurled grip lugs)
+  const botCap = new THREE.Mesh(new THREE.CylinderGeometry(rOut + 4.5, rOut + 4.5, 22, 28), mats.pvcPressure);
+  botCap.position.set(podX, podBotY - 8, podZ);
+  const screwKnob = new THREE.Mesh(createHexGeometry(28, 12, 0), mats.pvcPressure);
+  screwKnob.position.set(podX, podBotY - 22, podZ);
+  addEdges(botCap, 0x334155, 0.45);
+  grp.add(botCap, screwKnob);
+
+  // 3. Internal PVC Mounting Sled + ESP32-WROOM-32 DevKit
+  const sled = new THREE.Mesh(new THREE.BoxGeometry(34, 130, 3.0), mats.pvcPipeWhite);
+  sled.position.set(podX, podBotY + 95, podZ - 4);
+  grp.add(sled);
+
+  const espY = podBotY + 115;
+  const espZ = podZ + 1.5;
+  const espPcb = new THREE.Mesh(new THREE.BoxGeometry(28, 56, 1.8), mats.pcbEspDark);
+  espPcb.position.set(podX, espY, espZ);
+  addEdges(espPcb, 0x0f172a, 0.5);
+  grp.add(espPcb);
+
+  // Silver RF Shield Can + Top PCB Wi-Fi Trace Antenna (pointing up inside non-metallic PVC!)
+  const rfCan = new THREE.Mesh(new THREE.BoxGeometry(18, 16, 3.2), mats.chrome);
+  rfCan.position.set(podX, espY + 12, espZ + 2.4);
+  const antArea = new THREE.Mesh(new THREE.BoxGeometry(18, 9, 0.6), mats.pcbEspDark);
+  antArea.position.set(podX, espY + 25, espZ + 1.1);
+  const antTrace = new THREE.Mesh(new THREE.BoxGeometry(14, 5, 0.4), mats.goldPin);
+  antTrace.position.set(podX, espY + 25, espZ + 1.5);
+  grp.add(rfCan, antArea, antTrace);
+
+  // Dual pin headers + downward USB-C port
+  [-11.5, 11.5].forEach((hx) => {
+    const hdr = new THREE.Mesh(new THREE.BoxGeometry(3.2, 46, 4.5), mats.ldpeBlack);
+    hdr.position.set(podX + hx, espY - 3, espZ + 2.5);
+    grp.add(hdr);
+  });
+  const usbPort = new THREE.Mesh(new THREE.BoxGeometry(9.0, 7.5, 3.5), mats.chrome);
+  usbPort.position.set(podX, espY - 26, espZ + 2.2);
+  grp.add(usbPort);
+
+  // Live Glowing Cyan ESP32 Wi-Fi/I2C Status LED
+  const espLedMat = new THREE.MeshStandardMaterial({
+    color: 0x06b6d4,
+    emissive: 0x06b6d4,
+    emissiveIntensity: 1.2,
+    roughness: 0.2
+  });
+  espLedMat.clippingPlanes = dryCtx.clipPlanes;
+  const espLed = new THREE.Mesh(new THREE.SphereGeometry(2.1, 10, 8), espLedMat);
+  espLed.position.set(podX + 6, espY - 14, espZ + 2.5);
+  grp.add(espLed);
+  dryCtx.channelLeds.espLed = { mesh: espLed, mat: espLedMat };
+
+  // Front Curved Identification Badge on PVC Pod
+  const podLbl = createDrySilkscreenPlane('ESP32 PVC POD', 'WIFI CLEAR • I2C + 5V_ISO', 52, 16, '#06b6d4');
+  podLbl.position.set(podX, podBotY + 38, podZ + rOut + 1.2);
+  grp.add(podLbl);
+
+  // 4. Right-side M12 Gland on PVC Pod + Short Shielded I2C Cable -> Cabinet Left Wall
+  const podGland = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 6.5, 12, 14), mats.wireCyan);
+  podGland.rotation.z = Math.PI / 2;
+  podGland.position.set(podX + rOut + 4, espY - 20, podZ);
+  grp.add(podGland);
+
+  const i2cCurve = buildFilletedPath([
+    new THREE.Vector3(podX + rOut + 8, espY - 20, podZ),
+    new THREE.Vector3(podX + rOut + 20, espY - 20, podZ),
+    new THREE.Vector3(-214, glands.espI2c.y, glands.espI2c.z),
+    new THREE.Vector3(glands.espI2c.x + 2, glands.espI2c.y, glands.espI2c.z)
+  ], 10);
+  const i2cCable = new THREE.Mesh(new THREE.TubeGeometry(i2cCurve, 28, 3.6, 10, false), mats.wireCyan);
+  grp.add(i2cCable);
+
+  setShadowFlags(grp, true, true);
+  return {
+    espI2cCurve: i2cCurve,
+    espLedPos: new THREE.Vector3(podX, espY - 20, podZ)
+  };
+}
+
+// --- Module: src/dry/dryWiring.js ---
+function buildDryIsoOverlay() {
+  disposeGroup(dryCtx.groups.isoOverlay);
+  dryCtx.groups.isoOverlay.visible = dryState.showIsoOverlay;
+  if (!dryState.showIsoOverlay) return;
+
+  const grp = dryCtx.groups.isoOverlay;
+  const mats = dryCtx.mats;
+  const zOverlay = DRY_M.galvFrontZ + 1.2;
+  const { pcb3, pcb1, pcb2a, pcb2b, psuBay, airBay, podX, podZ, podBotY, podH } = DRY_M;
+
+  const addZone = (cx, cy, w, h, z, mat) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.position.set(cx, cy, z);
+    grp.add(m);
+  };
+
+  // GND_ISO Clean Logic Domains (Cyan)
+  addZone(pcb3.cx, pcb3.cy, pcb3.w + 8, pcb3.h + 8, zOverlay, mats.isoCyanZone);
+  addZone(pcb1.cx - 56, pcb1.cy, 44, pcb1.h + 8, zOverlay, mats.isoCyanZone); // Left strip of PCB 1
+  addZone(pcb2a.cx, pcb2a.cy + 41, pcb2a.w + 8, 42, zOverlay, mats.isoCyanZone); // Upper strip of PCB 2A
+  addZone(pcb2b.cx, pcb2b.cy + 41, pcb2b.w + 8, 42, zOverlay, mats.isoCyanZone); // Upper strip of PCB 2B
+  addZone(podX, podBotY + podH / 2, 72, podH + 16, podZ + 32, mats.isoCyanZone);
+
+  // GND_PWR High-Current Power Domains (Amber/Orange)
+  addZone(pcb1.cx + 22, pcb1.cy, 114, pcb1.h + 8, zOverlay, mats.pwrAmberZone); // Right side of PCB 1
+  addZone(pcb2a.cx, pcb2a.cy - 22, pcb2a.w + 8, 82, zOverlay, mats.pwrAmberZone); // Lower MOSFET/relay half of PCB 2A
+  addZone(pcb2b.cx, pcb2b.cy - 22, pcb2b.w + 8, 82, zOverlay, mats.pwrAmberZone); // Lower MOSFET/relay half of PCB 2B
+  addZone(psuBay.cx, psuBay.cy, psuBay.w + 6, psuBay.h + 6, zOverlay, mats.pwrAmberZone);
+  addZone(airBay.cx, airBay.cy, airBay.w + 6, airBay.h + 6, zOverlay, mats.pwrAmberZone);
+
+  // Glowing Isolation Barrier Lines across PC847 & Isolated DC-DC
+  const lineMat = new THREE.LineDashedMaterial({
+    color: 0xf8fafc,
+    dashSize: 6,
+    gapSize: 4,
+    transparent: true,
+    opacity: 0.92
+  });
+  const addBarrierLine = (pA, pB) => {
+    const geo = new THREE.BufferGeometry().setFromPoints([pA, pB]);
+    const ln = new THREE.Line(geo, lineMat);
+    ln.computeLineDistances();
+    grp.add(ln);
+  };
+  const zBar = DRY_M.pcbRearZ + DRY_M.pcbT + 5.5;
+  addBarrierLine(new THREE.Vector3(pcb1.cx - 38, pcb1.cy - pcb1.h / 2 - 4, zBar), new THREE.Vector3(pcb1.cx - 38, pcb1.cy + pcb1.h / 2 + 4, zBar));
+  addBarrierLine(new THREE.Vector3(pcb2a.cx - pcb2a.w / 2 - 4, pcb2a.cy + 20, zBar), new THREE.Vector3(pcb2a.cx + pcb2a.w / 2 + 4, pcb2a.cy + 20, zBar));
+  addBarrierLine(new THREE.Vector3(pcb2b.cx - pcb2b.w / 2 - 4, pcb2b.cy + 20, zBar), new THREE.Vector3(pcb2b.cx + pcb2b.w / 2 + 4, pcb2b.cy + 20, zBar));
+}
+
+function buildDryWiring(pcbPorts, airPorts, espPorts) {
+  disposeGroup(dryCtx.groups.wiring);
+  disposeGroup(dryCtx.groups.pulses);
+  dryCtx.pulseTracks.length = 0;
+
+  const grp = dryCtx.groups.wiring;
+  const pulseGrp = dryCtx.groups.pulses;
+  const mats = dryCtx.mats;
+  const { glands, ductUpper, ductLower } = DRY_M;
+
+  const ductZ = DRY_M.galvFrontZ + 15.0; // Center inside 30mm deep slotted wire duct
+  const spineZ = DRY_M.galvFrontZ + 8.0;
+
+  const addWire = (pts, radius, mat, cornerR = 8.0, pulseRole = null) => {
+    const curve = buildFilletedPath(pts, cornerR);
+    if (!curve || curve.curves.length === 0) return null;
+    const len = curve.getLength();
+    if (!isFinite(len) || len < 1.0) return null;
+    const segs = Math.max(10, Math.min(44, Math.round(len / 8.0)));
+    grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, segs, radius, 8, false), mat));
+
+    if (pulseRole) {
+      const beadColor = pulseRole === 'i2c' ? 0x38bdf8 : (pulseRole === 'air' ? 0x34d399 : (pulseRole === 'valve' ? 0xf59e0b : 0xef4444));
+      const beadGeo = new THREE.SphereGeometry(Math.max(2.4, radius * 1.35), 10, 8);
+      const beadMat = new THREE.MeshBasicMaterial({ color: beadColor });
+      beadMat.clippingPlanes = dryCtx.clipPlanes;
+      const count = Math.max(2, Math.min(5, Math.round(len / 95)));
+      const beads = [];
+      for (let i = 0; i < count; i++) {
+        const mesh = new THREE.Mesh(beadGeo, beadMat);
+        pulseGrp.add(mesh);
+        beads.push({ mesh, u: i / count });
+      }
+      dryCtx.pulseTracks.push({ curve, beads, lenMm: len, role: pulseRole });
+    }
+    return curve;
+  };
+
+  // =========================================================================
+  // 1. Internal Wiring (GND_ISO Logic + GND_PWR Power + Consolidated Bundles)
+  // =========================================================================
+  if (dryState.showWiring) {
+    // A. I2C Bus from ESP32 Pod Left Gland -> PCB 3 -> Upper Duct -> PCB 2A & PCB 2B
+    addWire([
+      new THREE.Vector3(glands.espI2c.x + 4, glands.espI2c.y, glands.espI2c.z),
+      new THREE.Vector3(pcbPorts.pcb3I2cIn.x - 16, pcbPorts.pcb3I2cIn.y, 44),
+      pcbPorts.pcb3I2cIn
+    ], 2.2, mats.wireCyan, 6.0, 'i2c');
+
+    // Isolated 5V_ISO bridge: PCB 1 left strip -> PCB 3 right edge
+    addWire([
+      pcbPorts.pcb1Iso5Out,
+      new THREE.Vector3(6, 406, 40),
+      new THREE.Vector3(pcbPorts.pcb3PvcSensTerm.x + 12, 412, 40)
+    ], 1.8, mats.wireCyan, 5.0, 'i2c');
+
+    // I2C Daisy-Chain: PCB 3 -> Upper Duct -> PCB 2A & PCB 2B logic headers
+    addWire([
+      pcbPorts.pcb3I2cOut,
+      new THREE.Vector3(pcbPorts.pcb3I2cOut.x, ductUpper.cy, ductZ),
+      new THREE.Vector3(pcbPorts.pcb2aI2c.x, ductUpper.cy, ductZ),
+      pcbPorts.pcb2aI2c
+    ], 1.8, mats.wireCyan, 6.0, 'i2c');
+
+    addWire([
+      new THREE.Vector3(pcbPorts.pcb3I2cOut.x, ductUpper.cy, ductZ),
+      new THREE.Vector3(pcbPorts.pcb2bI2c.x, ductUpper.cy, ductZ),
+      pcbPorts.pcb2bI2c
+    ], 1.8, mats.wireCyan, 6.0, 'i2c');
+
+    // B. Primary 15V Power Feed: Bottom-Left PSU Bay -> Lower Duct -> Center Spine -> PCB 1
+    addWire([
+      airPorts.psu15vTerm,
+      new THREE.Vector3(airPorts.psu15vTerm.x, ductLower.cy, ductZ),
+      new THREE.Vector3(6, ductLower.cy, ductZ),
+      new THREE.Vector3(6, ductUpper.cy, spineZ),
+      new THREE.Vector3(pcbPorts.pcb1InTerm.x, ductUpper.cy, ductZ),
+      pcbPorts.pcb1InTerm
+    ], 2.6, mats.wireRed, 8.0);
+
+    // C. Boosted +24V & +15V Gate Bus: PCB 1 -> Upper Duct -> Center Spine -> Lower Duct -> PCB 2A & PCB 2B
+    addWire([
+      pcbPorts.pcb1OutTerm,
+      new THREE.Vector3(pcbPorts.pcb1OutTerm.x, ductUpper.cy + 4, ductZ),
+      new THREE.Vector3(3, ductUpper.cy + 4, ductZ),
+      new THREE.Vector3(3, ductLower.cy + 4, spineZ),
+      new THREE.Vector3(pcbPorts.pcb2aPwrIn.x, ductLower.cy + 4, ductZ),
+      pcbPorts.pcb2aPwrIn
+    ], 2.4, mats.wireOrange, 8.0);
+
+    addWire([
+      new THREE.Vector3(3, ductLower.cy + 4, spineZ),
+      new THREE.Vector3(pcbPorts.pcb2bPwrIn.x, ductLower.cy + 4, ductZ),
+      pcbPorts.pcb2bPwrIn
+    ], 2.4, mats.wireOrange, 8.0);
+
+    // D. Consolidated 23-Core Wet Sensor Umbilical: Bottom M25 Sensor Gland -> Center Spine -> Upper Duct -> PCB 3
+    addWire([
+      new THREE.Vector3(glands.wetSensUmb.x, 8, glands.wetSensUmb.z),
+      new THREE.Vector3(glands.wetSensUmb.x, 22, 62),
+      new THREE.Vector3(-6, 30, spineZ),
+      new THREE.Vector3(-6, ductUpper.cy - 4, spineZ),
+      new THREE.Vector3(pcbPorts.pcb3FlowTerm.x, ductUpper.cy - 4, ductZ),
+      pcbPorts.pcb3FlowTerm
+    ], 3.8, mats.shieldedGrey, 10.0);
+
+    addWire([
+      new THREE.Vector3(-6, ductUpper.cy - 4, spineZ),
+      new THREE.Vector3(pcbPorts.pcb3FloatTerm.x, ductUpper.cy - 4, ductZ),
+      pcbPorts.pcb3FloatTerm
+    ], 3.2, mats.wireWhite, 8.0);
+
+    // E. Consolidated PVC Column Sensors: Right-Wall Gland (X=+200, Y=405) -> Upper Duct -> PCB 3
+    addWire([
+      new THREE.Vector3(glands.pvcSensors.x - 4, glands.pvcSensors.y, glands.pvcSensors.z),
+      new THREE.Vector3(176, glands.pvcSensors.y, 44),
+      new THREE.Vector3(176, ductUpper.cy - 6, ductZ),
+      new THREE.Vector3(pcbPorts.pcb3PvcSensTerm.x + 12, ductUpper.cy - 6, ductZ),
+      pcbPorts.pcb3PvcSensTerm
+    ], 2.4, mats.wireYellow, 8.0, 'i2c');
+
+    // F. Consolidated 22-Core Wet Pump Umbilical: PCB 2A & 2B -> Lower Duct -> Bottom M25 Pump Gland
+    addWire([
+      pcbPorts.pcb2aPumpOut,
+      new THREE.Vector3(pcbPorts.pcb2aPumpOut.x, ductLower.cy - 4, ductZ),
+      new THREE.Vector3(5, ductLower.cy - 4, ductZ),
+      new THREE.Vector3(glands.wetPumpUmb.x, 22, 62),
+      new THREE.Vector3(glands.wetPumpUmb.x, 8, glands.wetPumpUmb.z)
+    ], 3.6, mats.wireBlack, 10.0, 'inPump');
+
+    addWire([
+      pcbPorts.pcb2bPumpOut,
+      new THREE.Vector3(pcbPorts.pcb2bPumpOut.x, ductLower.cy - 4, ductZ),
+      new THREE.Vector3(5, ductLower.cy - 4, ductZ)
+    ], 3.4, mats.wireBlack, 10.0, 'outPump');
+
+    // G. Motorised Ball Valve Cables from PCB 2A Relay Terminals -> Lower Duct -> PVC Valve & 10,000L Tank Glands
+    addWire([
+      pcbPorts.pcb2aValveOut,
+      new THREE.Vector3(pcbPorts.pcb2aValveOut.x, ductLower.cy + 5, ductZ),
+      new THREE.Vector3(176, ductLower.cy + 5, ductZ),
+      new THREE.Vector3(176, glands.pvcValve.y, 48),
+      new THREE.Vector3(glands.pvcValve.x - 4, glands.pvcValve.y, glands.pvcValve.z)
+    ], 2.1, mats.wireBlue, 8.0, 'pvcValve');
+
+    addWire([
+      pcbPorts.pcb2aValveOut,
+      new THREE.Vector3(pcbPorts.pcb2aValveOut.x, ductLower.cy - 6, ductZ),
+      new THREE.Vector3(10, ductLower.cy - 6, ductZ),
+      new THREE.Vector3(10, 26, 68),
+      new THREE.Vector3(glands.tank10kValve.x, 24, glands.tank10kValve.z),
+      new THREE.Vector3(glands.tank10kValve.x, 8, glands.tank10kValve.z)
+    ], 2.1, mats.wireBlue, 8.0, 'tankValve');
+
+    // H. Air Pump Power: PCB 2B Air Driver -> Lower Duct -> Air Pump Motor
+    addWire([
+      pcbPorts.pcb2bAirOut,
+      new THREE.Vector3(pcbPorts.pcb2bAirOut.x, ductLower.cy, ductZ),
+      new THREE.Vector3(airPorts.airPumpMotorTerm.x, ductLower.cy, ductZ),
+      airPorts.airPumpMotorTerm
+    ], 2.0, mats.wireGreen, 7.0, 'air');
+  }
+
+  // Pulse track along external ESP32 I2C cable (always synced if espPorts present)
+  if (espPorts && espPorts.espI2cCurve && dryState.showExtCables) {
+    const len = espPorts.espI2cCurve.getLength();
+    const beadMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    beadMat.clippingPlanes = dryCtx.clipPlanes;
+    const beads = [];
+    for (let i = 0; i < 3; i++) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(2.8, 10, 8), beadMat);
+      pulseGrp.add(m);
+      beads.push({ mesh: m, u: i / 3 });
+    }
+    dryCtx.pulseTracks.push({ curve: espPorts.espI2cCurve, beads, lenMm: len, role: 'i2c' });
+  }
+
+  // Pulse track along external air anti-siphon loop
+  if (airPorts && airPorts.airLoopCurve) {
+    const len = airPorts.airLoopCurve.getLength();
+    const beadMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
+    beadMat.clippingPlanes = dryCtx.clipPlanes;
+    const beads = [];
+    for (let i = 0; i < 4; i++) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(2.6, 10, 8), beadMat);
+      pulseGrp.add(m);
+      beads.push({ mesh: m, u: i / 4 });
+    }
+    dryCtx.pulseTracks.push({ curve: airPorts.airLoopCurve, beads, lenMm: len, role: 'air' });
+  }
+
+  // =========================================================================
+  // 2. External Exiting Cable Stubs (showing all cabinet outputs & inputs)
+  // =========================================================================
+  if (dryState.showExtCables) {
+    // 15V DC Surface Brick Input Lead (Bottom-Left)
+    addWire([
+      new THREE.Vector3(glands.psuIn.x, -4, glands.psuIn.z),
+      new THREE.Vector3(glands.psuIn.x, -110, glands.psuIn.z)
+    ], 3.4, mats.ldpeBlack, 6.0);
+
+    // 23-Core Wet Sensor Umbilical (Bottom-Center-Left -> 150 mm gap to Wet Cabinet)
+    addWire([
+      new THREE.Vector3(glands.wetSensUmb.x, -4, glands.wetSensUmb.z),
+      new THREE.Vector3(glands.wetSensUmb.x, -80, glands.wetSensUmb.z + 6),
+      new THREE.Vector3(glands.wetSensUmb.x, -150, glands.wetSensUmb.z)
+    ], 6.4, mats.shieldedGrey, 10.0);
+
+    // 22-Core Wet Pump Braided Umbilical (Bottom-Center -> 150 mm gap to Wet Cabinet)
+    addWire([
+      new THREE.Vector3(glands.wetPumpUmb.x, -4, glands.wetPumpUmb.z),
+      new THREE.Vector3(glands.wetPumpUmb.x, -80, glands.wetPumpUmb.z + 8),
+      new THREE.Vector3(glands.wetPumpUmb.x, -150, glands.wetPumpUmb.z)
+    ], 7.0, mats.braidedSleeve, 10.0);
+
+    // 10,000L Tank Motorised Ball Valve Cable (Bottom-Right)
+    addWire([
+      new THREE.Vector3(glands.tank10kValve.x, -4, glands.tank10kValve.z),
+      new THREE.Vector3(glands.tank10kValve.x, -75, glands.tank10kValve.z),
+      new THREE.Vector3(glands.tank10kValve.x + 28, -125, glands.tank10kValve.z)
+    ], 3.2, mats.wireBlue, 10.0);
+
+    // PVC Column Sensors Cable (Right Wall -> PVC Column Top)
+    addWire([
+      new THREE.Vector3(glands.pvcSensors.x + 4, glands.pvcSensors.y, glands.pvcSensors.z),
+      new THREE.Vector3(258, glands.pvcSensors.y, glands.pvcSensors.z),
+      new THREE.Vector3(276, glands.pvcSensors.y + 36, glands.pvcSensors.z)
+    ], 3.2, mats.shieldedGrey, 10.0);
+
+    // PVC Column Motorised Ball Valve Cable (Right Wall -> PVC Column Valve)
+    addWire([
+      new THREE.Vector3(glands.pvcValve.x + 4, glands.pvcValve.y, glands.pvcValve.z),
+      new THREE.Vector3(252, glands.pvcValve.y, glands.pvcValve.z),
+      new THREE.Vector3(276, glands.pvcValve.y - 68, glands.pvcValve.z)
+    ], 3.2, mats.wireBlue, 10.0);
+  }
+}
+
+// --- Module: src/dry/dryDims.js ---
+function makeDryDimSprite(text, color = '#38bdf8', scaleH = 10.0) {
+  const c = document.createElement('canvas');
+  const g = c.getContext('2d');
+  g.font = '700 30px "JetBrains Mono", monospace';
+  const tw = Math.ceil(g.measureText(text).width);
+  c.width = tw + 36;
+  c.height = 52;
+  g.fillStyle = 'rgba(9, 14, 23, 0.93)';
+  g.strokeStyle = color;
+  g.lineWidth = 4;
+  g.fillRect(2, 2, c.width - 4, c.height - 4);
+  g.strokeRect(2, 2, c.width - 4, c.height - 4);
+  g.font = '700 30px "JetBrains Mono", monospace';
+  g.fillStyle = '#f8fafc';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(text, c.width / 2, c.height / 2 + 1);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  mat.userData = { disposeMap: true };
+  const sp = new THREE.Sprite(mat);
+  sp.scale.set(scaleH * (c.width / c.height), scaleH, 1);
+  sp.renderOrder = 999;
+  return sp;
+}
+
+function addDryDim3D(parent, p1, p2, off, label, hex = 0x38bdf8, scaleH = 9.5) {
+  const d1 = p1.clone().add(off);
+  const d2 = p2.clone().add(off);
+  const extDir = off.lengthSq() > 0.001 ? off.clone().normalize() : new THREE.Vector3(0, 1, 0);
+  const extLines = new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints([
+      p1.clone().addScaledVector(extDir, 2), d1.clone().addScaledVector(extDir, 3),
+      p2.clone().addScaledVector(extDir, 2), d2.clone().addScaledVector(extDir, 3)
+    ]),
+    new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: 0.45, depthTest: false })
+  );
+  extLines.renderOrder = 988;
+  parent.add(extLines);
+
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([d1, d2]),
+    new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: 0.94, depthTest: false })
+  );
+  line.renderOrder = 990;
+  parent.add(line);
+
+  const sp = makeDryDimSprite(label, '#' + new THREE.Color(hex).getHexString(), scaleH);
+  sp.position.addVectors(d1, d2).multiplyScalar(0.5);
+  parent.add(sp);
+}
+
+function addDryTag(parent, pos, label, colorHex = '#38bdf8', scaleH = 10.5) {
+  const sp = makeDryDimSprite(label, colorHex, scaleH);
+  sp.position.copy(pos);
+  parent.add(sp);
+}
+
+function buildDryDimensions() {
+  disposeGroup(dryCtx.groups.dims);
+  dryCtx.groups.dims.visible = dryState.show3DDims;
+  if (!dryState.show3DDims) return;
+
+  const grp = dryCtx.groups.dims;
+  const { podX, podBotY, podH, podZ, glands } = DRY_M;
+
+  // Cabinet Overall Envelope
+  addDryDim3D(grp, new THREE.Vector3(-200, 500, 210), new THREE.Vector3(200, 500, 210), new THREE.Vector3(0, 32, 0), 'ELDON DRY: 400 mm W', 0xfacc15, 10.5);
+  addDryDim3D(grp, new THREE.Vector3(200, 0, 210), new THREE.Vector3(200, 500, 210), new THREE.Vector3(44, 0, 0), '500 mm H', 0xa78bfa, 10.5);
+
+  // ESP32 PVC Pod & I2C Link
+  addDryTag(grp, new THREE.Vector3(podX, podBotY + podH + 40, podZ), 'ESP32 IN DN50 PVC (WIFI CLEAR)', '#06b6d4', 10.5);
+  addDryTag(grp, new THREE.Vector3(-226, 444, podZ + 12), 'I2C + 5V_ISO (~160 mm)', '#38bdf8', 9.2);
+
+  // Isolation Barrier Tag centered in open gap without covering PC847 chips
+  addDryTag(grp, new THREE.Vector3(0, 314, 52), 'GND_ISO (TOP) | PC847 BARRIER | GND_PWR (BOT)', '#f8fafc', 8.6);
+
+  // Bottom & Right External I/O Callouts
+  addDryTag(grp, new THREE.Vector3(glands.psuIn.x - 10, -124, glands.psuIn.z), '15V 6A PSU IN', '#f59e0b', 8.6);
+  addDryTag(grp, new THREE.Vector3(glands.wetSensUmb.x - 24, -104, glands.wetSensUmb.z), '23-CORE SENS UMB', '#94a3b8', 8.8);
+  addDryTag(grp, new THREE.Vector3(glands.wetPumpUmb.x + 26, -138, glands.wetPumpUmb.z), '22-CORE PUMP UMB', '#38bdf8', 8.8);
+  addDryTag(grp, new THREE.Vector3(glands.tank10kValve.x + 52, -110, glands.tank10kValve.z), '10,000L TANK VALVE', '#60a5fa', 8.8);
+  addDryTag(grp, new THREE.Vector3(270, 565, glands.airOutBarb.z), 'ANTI-SIPHON AIR LOOP > PVC TOP', '#34d399', 9.4);
+  addDryTag(grp, new THREE.Vector3(286, 442, glands.pvcSensors.z), 'PVC COL SENSORS', '#facc15', 8.8);
+  addDryTag(grp, new THREE.Vector3(282, 152, glands.pvcValve.z), 'PVC COL VALVE', '#60a5fa', 8.8);
+}
+
+// --- Module: src/dry/dryBom.js ---
+function getDryBomItems() {
+  const isInt = dryState.brickMode === 'internal';
+  const { pcb3, pcb1, pcb2a, pcb2b, psuBay, airBay, podX, podBotY, podZ, glands } = DRY_M;
+  return [
+    { id: 'eldon-dry', cat: 'Enclosure', name: 'ELDON MAS0504021R1021 Dry Cabinet', spec: '500×400×210 mm IP66 RAL1021 + 350×470×2 mm Galv Plate', qty: 1, unit: 'pcs', focus: () => ({ t: [0, 250, 80], c: [240, 290, 740] }) },
+    { id: 'esp-pod', cat: 'Controller', name: 'DN50 PVC Pipe Pod + End Caps + Clamps', spec: 'Ø60×185 mm UV PVC + Threaded Screw Cap (Wi-Fi Clear)', qty: 1, unit: 'set', focus: () => ({ t: [podX, podBotY + 95, podZ], c: [-460, 415, 290] }) },
+    { id: 'esp32', cat: 'Controller', name: 'ESP32-WROOM-32 DevKit + I2C Cable', spec: 'Mounted in PVC Pod; short 5-wire shielded I2C + 5V_ISO link', qty: 1, unit: 'pcs', focus: () => ({ t: [podX, podBotY + 115, podZ], c: [-410, 415, 210] }) },
+    { id: 'pcb3', cat: 'PCB', name: 'PCB 3: Custom Sensor Input & I2C Hub', spec: '156×115 mm (GND_ISO) • 2× MCP23017 + RC debounce', qty: 1, unit: 'pcs', focus: () => ({ t: [pcb3.cx, pcb3.cy, 35], c: [pcb3.cx - 40, pcb3.cy + 15, 240] }) },
+    { id: 'pcb1', cat: 'PCB', name: 'PCB 1: Custom Power & Isolation Board', spec: '156×115 mm • Vertical GND_ISO/GND_PWR barrier + 4× ATO fuses', qty: 1, unit: 'pcs', focus: () => ({ t: [pcb1.cx, pcb1.cy, 35], c: [pcb1.cx + 45, pcb1.cy + 15, 240] }) },
+    { id: 'pcb2', cat: 'PCB', name: 'PCB 2A & 2B: Isolated Output Driver Boards', spec: '2× 160×125 mm • 20× Pump MOSFETs + 3× Relays + LEDs', qty: 2, unit: 'pcs', focus: () => ({ t: [0, pcb2a.cy, 35], c: [0, pcb2a.cy + 15, 340] }) },
+    { id: 'pc847', cat: 'Isolation', name: 'PC847 Quad Photocouplers (DIP-16)', spec: 'Straddling isolation slots: 4× on PCB 2A + 3× on PCB 2B (28 ch)', qty: 7, unit: 'pcs', focus: () => ({ t: [pcb2a.cx, pcb2a.cy + 20, 35], c: [pcb2a.cx + 20, pcb2a.cy + 25, 195] }) },
+    { id: 'mcp23017', cat: 'Logic IC', name: 'MCP23017-E/SP 16-Bit I2C I/O Expanders', spec: 'DIP-28 + sockets (2× on PCB 3 inputs, 1× each on PCB 2A/2B)', qty: 4, unit: 'pcs', focus: () => ({ t: [pcb3.cx, pcb3.cy + 14, 35], c: [pcb3.cx, pcb3.cy + 20, 200] }) },
+    { id: 'iso-dcdc', cat: 'Power', name: 'Isolated 15V → 5V DC-DC Module (6W)', spec: 'URB2405YMD-6WR3 / SKA05 • Powers ESP32 + PCB 3 + Opto LEDs', qty: 1, unit: 'pcs', focus: () => ({ t: [pcb1.cx - 38, pcb1.cy + 4, 38], c: [pcb1.cx - 20, pcb1.cy + 15, 185] }) },
+    { id: 'boost-24v', cat: 'Power', name: '15V → 24V (150W) Heatsinked Boost Converter', spec: '10A input rating • Drives 20× Kamoer 24V pumps', qty: 1, unit: 'pcs', focus: () => ({ t: [pcb1.cx + 26, pcb1.cy + 14, 48], c: [pcb1.cx + 55, pcb1.cy + 20, 210] }) },
+    { id: 'surface-psu', cat: 'Power', name: 'Microsoft Surface Dock Gen 1 PSU (Model 1749)', spec: isInt ? '15V DC 6A (90W) • Mounted internally in stainless cradle' : '15V DC 6A (90W) • Kept external; safe DC enters bottom-left gland', qty: 1, unit: 'pcs', focus: () => ({ t: [psuBay.cx, psuBay.cy, 38], c: [psuBay.cx - 30, psuBay.cy + 25, 250] }) },
+    { id: 'din-terms', cat: 'Wiring', name: isInt ? 'Bracket & Straps for Internal 15V PSU' : 'TS35 DIN Rail + 12× Feed-Through Terminals', spec: isInt ? '130×70×30 mm Surface brick clamp' : 'Color-coded 15V IN / 24V BUS / Valves / Earth', qty: 1, unit: 'set', focus: () => ({ t: [psuBay.cx, psuBay.cy, 38], c: [psuBay.cx - 30, psuBay.cy + 25, 250] }) },
+    { id: 'mosfets', cat: 'Power', name: 'Logic-Level N-MOSFETs (TO-220) + 1N5819 Diodes', spec: 'Low-side pump drivers with 12V PC847 gate drive + flyback', qty: 20, unit: 'sets', focus: () => ({ t: [pcb2a.cx - 10, pcb2a.cy - 10, 38], c: [pcb2a.cx, pcb2a.cy - 10, 195] }) },
+    { id: 'relays', cat: 'Power', name: 'Miniature Control Relays (PVC & 10,000L Valves + Air)', spec: '2× on PCB 2A (valves) + 1× on PCB 2B (air pump)', qty: 3, unit: 'pcs', focus: () => ({ t: [pcb2a.cx + 58, pcb2a.cy - 16, 40], c: [pcb2a.cx + 75, pcb2a.cy - 10, 195] }) },
+    { id: 'air-pump', cat: 'Pneumatics', name: 'Compact Diaphragm Air Pump + 4× Rubber Feet', spec: 'Vibration-isolated on galv shelf; feeds PVC column air stone', qty: 1, unit: 'set', focus: () => ({ t: [airBay.cx, airBay.cy, 58], c: [airBay.cx + 35, airBay.cy + 30, 260] }) },
+    { id: 'breather', cat: 'Pneumatics', name: 'M20 Stainless Filtered Breather Intake Gland', spec: 'Allows clean air intake into IP66 cabinet without vacuum', qty: 1, unit: 'pcs', focus: () => ({ t: [glands.airBreather.x, 0, glands.airBreather.z], c: [220, -45, 220] }) },
+    { id: 'anti-siphon', cat: 'Pneumatics', name: 'Inline Check Valve + Bulkhead Barb + Silicone Airline', spec: 'Rises to Y=545 mm above PVC column top to block siphoning', qty: 1, unit: 'set', focus: () => ({ t: [236, 205, glands.airOutBarb.z], c: [380, 260, 260] }) },
+    { id: 'wire-ducts', cat: 'Wiring', name: 'Slotted PVC Wiring Ducts (336×25×30 mm)', spec: 'Upper (Y=330) & Lower (Y=157) separating logic & power', qty: 2, unit: 'pcs', focus: () => ({ t: [0, 330, 32], c: [0, 345, 310] }) },
+    { id: 'glands', cat: 'Enclosure', name: 'IP66 Cable Glands (2× M25, 3× M16, 2× M12)', spec: 'Consolidated bottom/side entries + 1× M12 on PVC pod', qty: 7, unit: 'pcs', focus: () => ({ t: [0, 0, 90], c: [0, -65, 265] }) },
+    { id: 'standoffs', cat: 'Hardware', name: 'M3×12 mm Brass Hex Standoffs + Screws', spec: '4 per PCB across PCB 1, 2A, 2B, 3', qty: 16, unit: 'sets', focus: () => ({ t: [pcb3.cx + 70, pcb3.cy - 50, 24], c: [pcb3.cx + 120, pcb3.cy - 40, 140] }) },
+    { id: 'umb-pump', cat: 'Cables', name: '22-Core Braided Pump Umbilical (Dry → Wet)', spec: 'Consolidated 2× +24V common banks + 20× low-side returns', qty: 0.5, unit: 'm', focus: () => ({ t: [glands.wetPumpUmb.x, -75, glands.wetPumpUmb.z], c: [110, -75, 260] }) },
+    { id: 'umb-sens', cat: 'Cables', name: '23-Core Shielded Sensor Umbilical (Wet → Dry)', spec: 'Consolidated VCC/COM + 10× EPT flow + 10× M10 floats', qty: 0.5, unit: 'm', focus: () => ({ t: [glands.wetSensUmb.x, -75, glands.wetSensUmb.z], c: [-130, -75, 260] }) }
+  ];
+}
+
+function renderDryBom() {
+  const listEl = document.getElementById('bom-list');
+  if (!listEl) return;
+  const items = getDryBomItems();
+  const done = items.filter((it) => !!dryBomState.checked[it.id]).length;
+  const pct = Math.round((done / items.length) * 100);
+
+  document.getElementById('bom-pill-count').textContent = `${done}/${items.length}`;
+  document.getElementById('bom-progress-text').textContent = `${done} / ${items.length} (${pct}%)`;
+  document.getElementById('bom-progress-bar').style.width = `${pct}%`;
+
+  const q = dryBomState.search.trim().toLowerCase();
+  const filtered = items.filter((it) => !q || it.name.toLowerCase().includes(q) || it.spec.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q));
+  listEl.innerHTML = '';
+
+  filtered.forEach((it) => {
+    const checked = !!dryBomState.checked[it.id];
+    const row = document.createElement('div');
+    row.className = checked ? 'bom-row is-done' : 'bom-row';
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = checked;
+    cb.className = 'bom-row-cb';
+    cb.addEventListener('click', (e) => e.stopPropagation());
+    cb.addEventListener('change', () => {
+      dryBomState.checked[it.id] = cb.checked;
+      try { localStorage.setItem(DRY_BOM_KEY, JSON.stringify(dryBomState.checked)); } catch (_) {}
+      renderDryBom();
+    });
+
+    const body = document.createElement('div');
+    body.className = 'bom-row-body';
+    body.innerHTML = `
+      <div class="bom-row-top">
+        <span class="bom-row-name">${it.name}</span>
+        <span class="bom-qty-badge">${it.qty} ${it.unit}</span>
+      </div>
+      <div class="bom-row-spec">${it.spec}</div>
+    `;
+
+    row.appendChild(cb);
+    row.appendChild(body);
+    row.addEventListener('click', () => {
+      const f = it.focus();
+      flyDryCamera(new THREE.Vector3(...f.c), new THREE.Vector3(...f.t));
+      dryCtx.groups.beacon.position.set(...f.t);
+      dryCtx.groups.beacon.visible = true;
+      dryCtx.beaconTimer = DRY_BEACON_DUR;
+    });
+    listEl.appendChild(row);
+  });
+}
+
+// --- Module: src/dryMain.js ---
+function computeDryPowerBudget() {
+  const totalPumps = drySim.inPumpsOn + drySim.outPumpsOn;
+  const pump24vW = totalPumps * DRY_PWR.pumpW;
+  const pumpInputW = pump24vW / DRY_PWR.boostEff;
+  const valveW = (drySim.pvcValveOpen ? DRY_PWR.valveW : 0) + (drySim.tank10kValveOpen ? DRY_PWR.valveW : 0);
+  const airW = drySim.airPumpOn ? DRY_PWR.airPumpW : 0;
+  const logicW = DRY_PWR.logicBaseW;
+  const totalW = pumpInputW + valveW + airW + logicW;
+  const amps15v = totalW / DRY_PWR.psuVolts;
+  const pct = (totalW / DRY_PWR.psuMaxWatts) * 100;
+  const status = totalW > 85 ? 'overload' : (totalW > 70 ? 'warn' : 'ok');
+
+  return {
+    totalPumps,
+    pump24vW: Number(pump24vW.toFixed(1)),
+    pumpInputW: Number(pumpInputW.toFixed(1)),
+    valveW: Number(valveW.toFixed(1)),
+    airW: Number(airW.toFixed(1)),
+    logicW: Number(logicW.toFixed(1)),
+    totalW: Number(totalW.toFixed(1)),
+    amps15v: Number(amps15v.toFixed(2)),
+    maxW: DRY_PWR.psuMaxWatts,
+    maxA: DRY_PWR.psuMaxAmps,
+    pct: Number(pct.toFixed(0)),
+    status
+  };
+}
+
+function syncDryChannelLeds() {
+  const leds = dryCtx.channelLeds;
+  const setLed = (entry, on, colorOn = 0x10b981) => {
+    if (!entry || !entry.mat) return;
+    entry.mat.color.setHex(on ? colorOn : 0x1e293b);
+    entry.mat.emissive.setHex(on ? colorOn : 0x000000);
+    entry.mat.emissiveIntensity = on ? 1.2 : 0.0;
+  };
+
+  leds.inPumps.forEach((l, idx) => setLed(l, idx < drySim.inPumpsOn, 0x10b981));
+  leds.outPumps.forEach((l, idx) => setLed(l, idx < drySim.outPumpsOn, 0xf59e0b));
+  setLed(leds.pvcValve, drySim.pvcValveOpen, 0x38bdf8);
+  setLed(leds.tankValve, drySim.tank10kValveOpen, 0x38bdf8);
+  setLed(leds.airPump, drySim.airPumpOn, 0x34d399);
+  setLed(leds.pvcSensLed, drySim.pvcSensorHigh, 0xfacc15);
+  setLed(leds.espLed, true, 0x06b6d4);
+}
+
+function updateDryPowerUi() {
+  const b = computeDryPowerBudget();
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+  setTxt('hud-pwr-w', `${b.totalW.toFixed(1)} / ${b.maxW} W`);
+  setTxt('hud-pwr-a', `${b.amps15v.toFixed(2)} / ${b.maxA.toFixed(1)} A @ 15V`);
+  setTxt('pwr-pill-text', `${b.totalW.toFixed(1)} / ${b.maxW} W`);
+
+  const pill = document.getElementById('btn-pwr-pill');
+  if (pill) {
+    pill.classList.toggle('is-ok', b.status === 'ok');
+    pill.classList.toggle('is-danger', b.status !== 'ok');
+  }
+
+  setTxt('sim-total-w', `${b.totalW.toFixed(1)} W`);
+  setTxt('sim-total-a', `${b.amps15v.toFixed(2)} A`);
+  setTxt('sim-pumps-w', `${b.pumpInputW.toFixed(1)} W`);
+  setTxt('sim-aux-w', `${(b.valveW + b.airW + b.logicW).toFixed(1)} W`);
+  setTxt('val-in-pumps', `${drySim.inPumpsOn} / 10`);
+  setTxt('val-out-pumps', `${drySim.outPumpsOn} / 10`);
+
+  const bar = document.getElementById('sim-pwr-bar');
+  if (bar) {
+    bar.style.width = `${Math.min(100, b.pct)}%`;
+    bar.style.background = b.status === 'overload'
+      ? 'linear-gradient(90deg, #f59e0b, #ef4444)'
+      : (b.status === 'warn'
+        ? 'linear-gradient(90deg, #10b981, #f59e0b)'
+        : 'linear-gradient(90deg, #10b981, #38bdf8)');
+  }
+
+  const warn = document.getElementById('sim-pwr-note');
+  if (warn) {
+    if (b.status === 'overload') {
+      warn.textContent = `OVERLOAD RISK (${b.totalW.toFixed(1)}W / 90W): Limit firmware concurrency to ≤10 pumps simultaneously!`;
+      warn.className = 'clash-box is-danger';
+    } else if (b.status === 'warn') {
+      warn.textContent = `HIGH LOAD (${b.totalW.toFixed(1)}W / 90W): Safe, near Surface Dock Gen 1 PSU continuous ceiling.`;
+      warn.className = 'clash-box';
+    } else {
+      warn.textContent = `SAFE BUDGET (${b.totalW.toFixed(1)}W / 90W): ${(b.maxW - b.totalW).toFixed(1)}W headroom on 15V 6A PSU.`;
+      warn.className = 'clash-box';
+    }
+  }
+
+  syncDryChannelLeds();
+}
+
+function rebuildDryAll() {
+  buildDryEnclosure();
+  const pcbPorts = buildDryPcbs();
+  const airPorts = buildPowerBayAndAirPump();
+  const espPorts = buildEsp32PvcPod();
+  buildDryWiring(pcbPorts, airPorts, espPorts);
+  buildDryIsoOverlay();
+  buildDryDimensions();
+  applyDryEncMode();
+  applyDryShadingMode();
+  updateDryPowerUi();
+  renderDryBom();
+}
+
+function updateDryClipPlanes() {
+  dryCtx.clipPlanes[0].constant = dryState.clipX;
+  dryCtx.clipPlanes[1].constant = dryState.clipY;
+  dryCtx.clipPlanes[2].constant = dryState.clipZ;
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('val-clip-x', dryState.clipX >= 220 ? 'Off' : `${dryState.clipX} mm`);
+  setTxt('val-clip-y', dryState.clipY >= 580 ? 'Off' : `${dryState.clipY} mm`);
+  setTxt('val-clip-z', dryState.clipZ >= 220 ? 'Off' : `${dryState.clipZ} mm`);
+}
+
+function downloadDryCsv() {
+  const items = getDryBomItems();
+  const header = 'Category,Item,Specification,Quantity,Unit\n';
+  const rows = items.map((it) =>
+    `"${it.cat}","${it.name.replace(/"/g, '""')}","${it.spec.replace(/"/g, '""')}","${it.qty}","${it.unit}"`
+  ).join('\n');
+  const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ELDON_DryCabinet_BOM.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function bindDryUI() {
+  const bomDrawer = document.getElementById('bom-drawer');
+  const simDrawer = document.getElementById('sim-drawer');
+  const sidebar = document.getElementById('details-sidebar');
+  const kbHint = document.getElementById('kb-hint');
+  const toggleBtn = document.getElementById('btn-toggle-details');
+  const dimsBtn = document.getElementById('btn-toggle-3ddims');
+
+  const syncHudVisibility = () => {
+    const leftBusy = !bomDrawer.classList.contains('hidden') || !simDrawer.classList.contains('hidden');
+    const narrow = window.innerWidth < 960;
+    const hideHud = leftBusy || (!narrow && !dryState.detailsVisible);
+    document.getElementById('details-hud').classList.toggle('hidden', hideHud);
+  };
+
+  const applyPanelVisibility = () => {
+    sidebar.classList.toggle('hidden', !dryState.detailsVisible);
+    kbHint.classList.toggle('hidden', !dryState.detailsVisible);
+    toggleBtn.textContent = dryState.detailsVisible ? 'Hide UI' : 'Show UI';
+    toggleBtn.classList.toggle('is-active', dryState.detailsVisible);
+    syncHudVisibility();
+  };
+
+  if (window.innerWidth < 960) dryState.detailsVisible = false;
+  applyPanelVisibility();
+
+  toggleBtn.addEventListener('click', () => {
+    dryState.detailsVisible = !dryState.detailsVisible;
+    if (dryState.detailsVisible && window.innerWidth < 960) {
+      bomDrawer.classList.add('hidden');
+      simDrawer.classList.add('hidden');
+    }
+    applyPanelVisibility();
+  });
+
+  const syncDimsToggle = () => {
+    dryCtx.groups.dims.visible = dryState.show3DDims;
+    dimsBtn.textContent = dryState.show3DDims ? 'Hide Dims' : 'Show Dims';
+    dimsBtn.classList.toggle('is-active', dryState.show3DDims);
+    const chk = document.getElementById('chk-3ddims');
+    if (chk) chk.checked = dryState.show3DDims;
+  };
+  dimsBtn.addEventListener('click', () => {
+    dryState.show3DDims = !dryState.show3DDims;
+    syncDimsToggle();
+  });
+
+  const openSimDrawer = (forceOpen = null) => {
+    const willOpen = forceOpen === null ? simDrawer.classList.contains('hidden') : forceOpen;
+    simDrawer.classList.toggle('hidden', !willOpen);
+    if (willOpen) {
+      bomDrawer.classList.add('hidden');
+      if (window.innerWidth < 960) { dryState.detailsVisible = false; applyPanelVisibility(); }
+      updateDryPowerUi();
+    }
+    syncHudVisibility();
+  };
+
+  document.getElementById('btn-toggle-sim').addEventListener('click', () => openSimDrawer());
+  document.getElementById('btn-pwr-pill').addEventListener('click', () => openSimDrawer(true));
+  document.getElementById('btn-close-sim').addEventListener('click', () => openSimDrawer(false));
+
+  document.getElementById('btn-toggle-bom').addEventListener('click', () => {
+    const open = bomDrawer.classList.toggle('hidden') === false;
+    if (open) {
+      simDrawer.classList.add('hidden');
+      if (window.innerWidth < 960) { dryState.detailsVisible = false; applyPanelVisibility(); }
+      renderDryBom();
+    }
+    syncHudVisibility();
+  });
+  document.getElementById('btn-close-bom').addEventListener('click', () => { bomDrawer.classList.add('hidden'); syncHudVisibility(); });
+  document.getElementById('btn-bom-clear').addEventListener('click', () => {
+    dryBomState.checked = {};
+    try { localStorage.setItem(DRY_BOM_KEY, '{}'); } catch (_) {}
+    renderDryBom();
+  });
+  document.getElementById('bom-search').addEventListener('input', (e) => { dryBomState.search = e.target.value; renderDryBom(); });
+  document.getElementById('btn-bom-csv').addEventListener('click', downloadDryCsv);
+
+  // Camera Presets
+  document.querySelectorAll('.cam-btn').forEach((btn) => {
+    btn.addEventListener('click', () => applyDryCameraPreset(btn.dataset.cam));
+  });
+
+  // Brick Mode (External vs Internal Surface Dock 15V 6A PSU)
+  document.querySelectorAll('.brick-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      dryState.brickMode = btn.dataset.brick;
+      document.querySelectorAll('.brick-btn').forEach((b) => b.classList.toggle('is-active-emerald', b.dataset.brick === dryState.brickMode));
+      const note = document.getElementById('brick-note');
+      if (note) {
+        note.textContent = dryState.brickMode === 'internal'
+          ? 'Surface Dock Gen 1 brick (130×70×30 mm) mounted in bottom-left stainless cradle; figure-8 AC cord enters bottom-left.'
+          : 'Surface Dock 15V/6A brick stays outside; only safe 15V DC enters via bottom-left gland to TS35 DIN terminal blocks.';
+      }
+      rebuildDryAll();
+    });
+  });
+
+  // Checkboxes
+  document.getElementById('chk-iso-overlay').addEventListener('change', (e) => { dryState.showIsoOverlay = e.target.checked; buildDryIsoOverlay(); });
+  document.getElementById('chk-wiring').addEventListener('change', (e) => { dryState.showWiring = e.target.checked; rebuildDryAll(); });
+  document.getElementById('chk-ext-cables').addEventListener('change', (e) => { dryState.showExtCables = e.target.checked; rebuildDryAll(); });
+  document.getElementById('chk-pod-xray').addEventListener('change', (e) => { dryState.podXray = e.target.checked; rebuildDryAll(); });
+  document.getElementById('chk-air-loop').addEventListener('change', (e) => { dryState.showAirLoop = e.target.checked; rebuildDryAll(); });
+  document.getElementById('chk-pulses').addEventListener('change', (e) => {
+    drySim.showPulses = e.target.checked;
+    dryCtx.groups.pulses.visible = drySim.showPulses;
+  });
+  document.getElementById('chk-3ddims').addEventListener('change', (e) => { dryState.show3DDims = e.target.checked; syncDimsToggle(); });
+
+  // Shading & Enclosure Modes
+  document.querySelectorAll('.shade-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      dryState.shadeMode = btn.dataset.shade;
+      document.querySelectorAll('.shade-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.shade === dryState.shadeMode));
+      applyDryShadingMode();
+    });
+  });
+
+  document.querySelectorAll('.enc-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      dryState.encMode = btn.dataset.enc;
+      document.querySelectorAll('.enc-btn').forEach((b) => b.classList.toggle('is-active-amber', b.dataset.enc === dryState.encMode));
+      applyDryEncMode();
+    });
+  });
+
+  document.getElementById('chk-shadows').addEventListener('change', (e) => {
+    dryState.shadowsOn = e.target.checked;
+    dryCtx.renderer.shadowMap.enabled = dryState.shadowsOn;
+    if (dryCtx.keyLight) dryCtx.keyLight.castShadow = dryState.shadowsOn;
+    if (dryCtx.groundPlane) dryCtx.groundPlane.visible = dryState.shadowsOn;
+  });
+
+  // Door & Section Cut Sliders
+  document.getElementById('sl-door').addEventListener('input', (e) => {
+    dryState.doorDeg = parseFloat(e.target.value);
+    document.getElementById('val-door').textContent = `${dryState.doorDeg}°`;
+    if (dryCtx.groups.doorPivot) dryCtx.groups.doorPivot.rotation.y = -THREE.MathUtils.degToRad(dryState.doorDeg);
+  });
+
+  document.getElementById('sl-clip-x').addEventListener('input', (e) => { dryState.clipX = parseFloat(e.target.value); updateDryClipPlanes(); });
+  document.getElementById('sl-clip-y').addEventListener('input', (e) => { dryState.clipY = parseFloat(e.target.value); updateDryClipPlanes(); });
+  document.getElementById('sl-clip-z').addEventListener('input', (e) => { dryState.clipZ = parseFloat(e.target.value); updateDryClipPlanes(); });
+  document.getElementById('btn-reset-clip').addEventListener('click', () => {
+    dryState.clipX = 220; dryState.clipY = 580; dryState.clipZ = 220;
+    document.getElementById('sl-clip-x').value = 220;
+    document.getElementById('sl-clip-y').value = 580;
+    document.getElementById('sl-clip-z').value = 220;
+    updateDryClipPlanes();
+  });
+
+  // Circuit & Power Simulator Controls
+  const slIn = document.getElementById('sl-in-pumps');
+  const slOut = document.getElementById('sl-out-pumps');
+  const chkVlvPvc = document.getElementById('chk-vlv-pvc');
+  const chkVlvTank = document.getElementById('chk-vlv-tank');
+  const chkAirPump = document.getElementById('chk-air-pump');
+  const chkPvcSens = document.getElementById('chk-pvc-sens');
+
+  slIn.addEventListener('input', (e) => { drySim.inPumpsOn = parseInt(e.target.value, 10); updateDryPowerUi(); });
+  slOut.addEventListener('input', (e) => { drySim.outPumpsOn = parseInt(e.target.value, 10); updateDryPowerUi(); });
+  chkVlvPvc.addEventListener('change', (e) => { drySim.pvcValveOpen = e.target.checked; updateDryPowerUi(); });
+  chkVlvTank.addEventListener('change', (e) => { drySim.tank10kValveOpen = e.target.checked; updateDryPowerUi(); });
+  chkAirPump.addEventListener('change', (e) => { drySim.airPumpOn = e.target.checked; updateDryPowerUi(); });
+  chkPvcSens.addEventListener('change', (e) => { drySim.pvcSensorHigh = e.target.checked; updateDryPowerUi(); });
+
+  const applySimScenario = (inN, outN, vPvc, vTank, airOn) => {
+    drySim.inPumpsOn = inN;
+    drySim.outPumpsOn = outN;
+    drySim.pvcValveOpen = vPvc;
+    drySim.tank10kValveOpen = vTank;
+    drySim.airPumpOn = airOn;
+    slIn.value = inN;
+    slOut.value = outN;
+    chkVlvPvc.checked = vPvc;
+    chkVlvTank.checked = vTank;
+    chkAirPump.checked = airOn;
+    updateDryPowerUi();
+  };
+  document.getElementById('btn-scen-normal').addEventListener('click', () => applySimScenario(4, 0, false, false, true));
+  document.getElementById('btn-scen-maxsafe').addEventListener('click', () => applySimScenario(6, 4, true, false, true));
+  document.getElementById('btn-scen-overload').addEventListener('click', () => applySimScenario(10, 10, true, true, true));
+
+  // Keyboard Navigation
+  window.addEventListener('keydown', (e) => {
+    if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+    if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey) { openSimDrawer(); return; }
+    if (e.code === 'Escape') { openSimDrawer(false); bomDrawer.classList.add('hidden'); syncHudVisibility(); return; }
+    dryCtx.keysPressed.add(e.code);
+  });
+  window.addEventListener('keyup', (e) => dryCtx.keysPressed.delete(e.code));
+  window.addEventListener('blur', () => dryCtx.keysPressed.clear());
+}
+
+function initDryApp() {
+  const container = document.getElementById('viewport');
+  dryCtx.scene = new THREE.Scene();
+  dryCtx.scene.background = new THREE.Color(0x080c14);
+
+  const defCam = getDryDefaultCameraPose();
+  dryCtx.camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 2, 4800);
+  dryCtx.camera.position.copy(defCam.pos);
+
+  dryCtx.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  dryCtx.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  dryCtx.renderer.setSize(window.innerWidth, window.innerHeight);
+  dryCtx.renderer.shadowMap.enabled = true;
+  dryCtx.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  dryCtx.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  dryCtx.renderer.toneMappingExposure = 1.08;
+  dryCtx.renderer.outputColorSpace = THREE.SRGBColorSpace;
+  dryCtx.renderer.localClippingEnabled = true;
+  container.appendChild(dryCtx.renderer.domElement);
+
+  dryCtx.clipPlanes = [
+    new THREE.Plane(new THREE.Vector3(-1, 0, 0), dryState.clipX),
+    new THREE.Plane(new THREE.Vector3(0, -1, 0), dryState.clipY),
+    new THREE.Plane(new THREE.Vector3(0, 0, -1), dryState.clipZ)
+  ];
+
+  const pmrem = new THREE.PMREMGenerator(dryCtx.renderer);
+  dryCtx.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+
+  dryCtx.controls = new OrbitControls(dryCtx.camera, dryCtx.renderer.domElement);
+  dryCtx.controls.target.copy(defCam.target);
+  dryCtx.controls.enableDamping = true;
+  dryCtx.controls.dampingFactor = 0.07;
+  dryCtx.controls.minDistance = 45;
+  dryCtx.controls.maxDistance = 2600;
+  dryCtx.controls.addEventListener('start', () => { dryCamLerp.active = false; });
+
+  // Studio Lighting
+  dryCtx.scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.72));
+  dryCtx.keyLight = new THREE.DirectionalLight(0xfffbeb, 1.50);
+  dryCtx.keyLight.position.set(340, 620, 480);
+  dryCtx.keyLight.castShadow = true;
+  dryCtx.keyLight.shadow.mapSize.set(2048, 2048);
+  dryCtx.keyLight.shadow.camera.near = 100;
+  dryCtx.keyLight.shadow.camera.far = 1700;
+  dryCtx.keyLight.shadow.camera.left = -450;
+  dryCtx.keyLight.shadow.camera.right = 450;
+  dryCtx.keyLight.shadow.camera.top = 480;
+  dryCtx.keyLight.shadow.camera.bottom = -420;
+  dryCtx.keyLight.shadow.bias = -0.0004;
+  dryCtx.keyLight.shadow.normalBias = 0.8;
+  dryCtx.scene.add(dryCtx.keyLight);
+
+  const fill = new THREE.DirectionalLight(0x93c5fd, 0.58);
+  fill.position.set(-420, 260, 220);
+  dryCtx.scene.add(fill);
+
+  const rim = new THREE.DirectionalLight(0xfef08a, 0.42);
+  rim.position.set(0, 300, -380);
+  dryCtx.scene.add(rim);
+
+  const grid = new THREE.GridHelper(1200, 48, 0x334155, 0x131c2e);
+  grid.position.set(-40, -155, 80);
+  dryCtx.scene.add(grid);
+
+  dryCtx.groundPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(1200, 1200),
+    new THREE.ShadowMaterial({ opacity: 0.34 })
+  );
+  dryCtx.groundPlane.rotation.x = -Math.PI / 2;
+  dryCtx.groundPlane.position.set(-40, -155.2, 80);
+  dryCtx.groundPlane.receiveShadow = true;
+  dryCtx.scene.add(dryCtx.groundPlane);
+
+  dryCtx.mats = createDryMaterials();
+  ['enclosure', 'backplate', 'pcbs', 'powerAndAir', 'espPod', 'wiring', 'isoOverlay', 'pulses', 'dims'].forEach((k) => {
+    const g = new THREE.Group();
+    dryCtx.groups[k] = g;
+    dryCtx.scene.add(g);
+  });
+
+  dryCtx.groups.beacon = new THREE.Group();
+  dryCtx.groups.beacon.visible = false;
+  const bRing = new THREE.Mesh(new THREE.TorusGeometry(14, 1.4, 10, 32), new THREE.MeshBasicMaterial({ color: 0x38bdf8, depthTest: false }));
+  bRing.renderOrder = 1000;
+  dryCtx.groups.beacon.add(bRing);
+  dryCtx.scene.add(dryCtx.groups.beacon);
+
+  rebuildDryAll();
+  bindDryUI();
+
+  window.__DRY_CAD__ = {
+    getState: () => ({ ...dryState, sim: { ...drySim } }),
+    getPowerBudget: computeDryPowerBudget,
+    getBomItems: () => getDryBomItems().map((b) => ({ id: b.id, cat: b.cat, name: b.name, qty: b.qty, unit: b.unit })),
+    setCamera: (preset) => {
+      applyDryCameraPreset(preset);
+      dryCtx.camera.position.copy(dryCamLerp.endPos);
+      dryCtx.controls.target.copy(dryCamLerp.endTarget);
+      dryCamLerp.active = false;
+      dryCtx.controls.update();
+    },
+    setBrickMode: (mode) => {
+      const btn = document.querySelector(`.brick-btn[data-brick="${mode}"]`);
+      if (btn) btn.click();
+    },
+    setEncMode: (mode) => {
+      const btn = document.querySelector(`.enc-btn[data-enc="${mode}"]`);
+      if (btn) btn.click();
+    }
+  };
+
+  window.addEventListener('resize', () => {
+    dryCtx.camera.aspect = window.innerWidth / window.innerHeight;
+    dryCtx.camera.updateProjectionMatrix();
+    dryCtx.renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+}
+
+const dryClock = new THREE.Clock();
+let dryAnimT = 0;
+const dryVRight = new THREE.Vector3();
+const dryVUp = new THREE.Vector3();
+const dryVFwd = new THREE.Vector3();
+const dryVPan = new THREE.Vector3();
+
+function animateDry() {
+  requestAnimationFrame(animateDry);
+  const dt = Math.min(dryClock.getDelta(), 0.05);
+  dryAnimT += dt;
+
+  if (dryCamLerp.active) {
+    dryCamLerp.t = Math.min(1, dryCamLerp.t + 0.055);
+    const ease = 1 - Math.pow(1 - dryCamLerp.t, 3);
+    dryCtx.camera.position.lerpVectors(dryCamLerp.startPos, dryCamLerp.endPos, ease);
+    dryCtx.controls.target.lerpVectors(dryCamLerp.startTarget, dryCamLerp.endTarget, ease);
+    if (dryCamLerp.t >= 1) dryCamLerp.active = false;
+  }
+
+  if (dryCtx.keysPressed.size > 0) {
+    const boost = (dryCtx.keysPressed.has('ShiftLeft') || dryCtx.keysPressed.has('ShiftRight')) ? 3.0 : 1.0;
+    const spd = 240.0 * boost * dt;
+    dryVPan.set(0, 0, 0);
+    dryVRight.setFromMatrixColumn(dryCtx.camera.matrixWorld, 0).normalize();
+    dryVUp.setFromMatrixColumn(dryCtx.camera.matrixWorld, 1).normalize();
+    if (dryCtx.keysPressed.has('KeyD')) dryVPan.addScaledVector(dryVRight, spd);
+    if (dryCtx.keysPressed.has('KeyA')) dryVPan.addScaledVector(dryVRight, -spd);
+    if (dryCtx.keysPressed.has('KeyW')) dryVPan.addScaledVector(dryVUp, spd);
+    if (dryCtx.keysPressed.has('KeyS')) dryVPan.addScaledVector(dryVUp, -spd);
+    if (dryVPan.lengthSq() > 0) { dryCtx.camera.position.add(dryVPan); dryCtx.controls.target.add(dryVPan); }
+    const zIn = dryCtx.keysPressed.has('KeyE');
+    const zOut = dryCtx.keysPressed.has('KeyQ');
+    if (zIn !== zOut) {
+      dryVFwd.subVectors(dryCtx.controls.target, dryCtx.camera.position);
+      const dist = dryVFwd.length();
+      if (dist > 1) {
+        dryVFwd.divideScalar(dist);
+        const nextD = THREE.MathUtils.clamp(dist - spd * 1.4 * (zIn ? 1 : -1), dryCtx.controls.minDistance, dryCtx.controls.maxDistance);
+        dryCtx.camera.position.copy(dryCtx.controls.target).addScaledVector(dryVFwd, -nextD);
+      }
+    }
+  }
+
+  // Animated I2C & Active Power Pulses
+  if (drySim.showPulses) {
+    for (const tr of dryCtx.pulseTracks) {
+      let active = true;
+      let speedMm = 140;
+      if (tr.role === 'inPump') { active = drySim.inPumpsOn > 0; speedMm = 110 + drySim.inPumpsOn * 12; }
+      if (tr.role === 'outPump') { active = drySim.outPumpsOn > 0; speedMm = 110 + drySim.outPumpsOn * 12; }
+      if (tr.role === 'pvcValve') active = drySim.pvcValveOpen;
+      if (tr.role === 'tankValve') active = drySim.tank10kValveOpen;
+      if (tr.role === 'air') active = drySim.airPumpOn;
+      if (tr.role === 'i2c') speedMm = 175;
+
+      const du = (speedMm * dt) / Math.max(30, tr.lenMm);
+      for (const b of tr.beads) {
+        b.mesh.visible = active;
+        if (active) {
+          b.u = (b.u + du) % 1.0;
+          b.mesh.position.copy(tr.curve.getPointAt(b.u));
+        }
+      }
+    }
+  }
+
+  // Subtle ESP32 heartbeat pulse
+  if (dryCtx.channelLeds.espLed && dryCtx.channelLeds.espLed.mat) {
+    dryCtx.channelLeds.espLed.mat.emissiveIntensity = 0.8 + Math.sin(dryAnimT * 4.5) * 0.45;
+  }
+
+  if (dryCtx.groups.beacon && dryCtx.groups.beacon.visible) {
+    dryCtx.beaconTimer -= dt;
+    if (dryCtx.beaconTimer <= 0) dryCtx.groups.beacon.visible = false;
+    else {
+      dryCtx.groups.beacon.lookAt(dryCtx.camera.position);
+      dryCtx.groups.beacon.scale.setScalar(1.0 + Math.sin(dryAnimT * 9) * 0.16);
+    }
+  }
+
+  dryCtx.controls.update();
+  dryCtx.renderer.render(dryCtx.scene, dryCtx.camera);
+}
+
+function bootDryApp() {
+  if (window.__DRY_CAD__) return;
+  try {
+    initDryApp();
+    animateDry();
+  } catch (err) {
+    console.error('Dry Cabinet CAD Init Error:', err);
+    document.getElementById('error-msg').textContent = err.message || 'Failed to initialize 3D WebGL viewport.';
+    document.getElementById('error-modal').classList.remove('hidden');
+  }
+}
+
+if (document.readyState !== 'loading') requestAnimationFrame(bootDryApp);
+else document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(bootDryApp));
+  </script>
+</body>
+</html>

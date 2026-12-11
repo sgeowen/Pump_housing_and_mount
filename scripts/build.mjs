@@ -117,6 +117,13 @@ function buildAll() {
     outputPath: path.join(ROOT, 'external-mount-cad.html'),
     scriptTag: '<script type="module" src="./src/extMain.js"></script>'
   });
+
+  bundleApp({
+    templatePath: path.join(ROOT, 'src', 'dryTemplate.html'),
+    entryPath: path.join(ROOT, 'src', 'dryMain.js'),
+    outputPath: path.join(ROOT, 'dry-cabinet-cad.html'),
+    scriptTag: '<script type="module" src="./src/dryMain.js"></script>'
+  });
 }
 
 buildAll();

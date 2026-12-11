@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ELDON MAS0504021R1021 — Dry Cabinet 3D CAD Pro</title>
+  <meta name="description" content="Interactive 3D CAD viewer, PC847 galvanic isolation diagram, Surface Dock 15V 6A power budget simulator, and live BOM tracker for the ELDON MAS0504021R1021 Dry Cabinet." />
+  <link rel="icon" href="data:," />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="./styles/cad.css" />
+</head>
+<body>
+  <main id="viewport" aria-label="Dry Cabinet 3D CAD Viewport"></main>
+
+  <!-- Top Navigation & Action Bar -->
+  <nav id="cad-topbar" class="cad-topbar" aria-label="Dry Cabinet CAD Controls">
+    <div class="cad-brand">
+      <span class="cad-brand-swatch" aria-hidden="true"></span>
+      <div class="cad-brand-text">
+        <div class="cad-brand-row">
+          <h1 class="cad-title">ELDON MAS0504021R1021 &mdash; Dry Cabinet CAD</h1>
+          <span class="cad-badge-fit">PC847 ISOLATED</span>
+        </div>
+        <p class="cad-subtitle">15V 6A PSU &bull; 7&times; PC847 Opto &bull; 4&times; MCP23017 &bull; External ESP32 PVC Pod &bull; Air Pump</p>
+      </div>
+    </div>
+
+    <div class="cad-toolbar">
+      <button id="btn-pwr-pill" type="button" title="Inspect Surface Dock 15V 6A Power Budget" class="tb-btn tb-btn-status is-ok">
+        <span class="status-dot"></span>
+        <span id="pwr-pill-text">31.7 / 90 W</span>
+      </button>
+      <button id="btn-toggle-sim" type="button" class="tb-btn">Sim &amp; Power</button>
+      <button id="btn-toggle-bom" type="button" class="tb-btn">
+        <span>BOM</span>
+        <span id="bom-pill-count" class="tb-pill-count">0/22</span>
+      </button>
+      <button id="btn-toggle-3ddims" type="button" class="tb-btn is-active">Hide Dims</button>
+      <button id="btn-toggle-details" type="button" class="tb-btn is-active">Hide UI</button>
+    </div>
+  </nav>
+
+  <!-- Left Telemetry Strip -->
+  <header id="details-hud" class="cad-hud">
+    <div class="hud-metrics-grid">
+      <div class="hud-cell">
+        <div class="hud-label">Cabinet</div>
+        <div class="hud-value yellow">500&times;400&times;210</div>
+        <div class="hud-sub">ELDON + PVC Pod</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Surface PSU</div>
+        <div id="hud-pwr-w" class="hud-value emerald">31.7 / 90 W</div>
+        <div id="hud-pwr-a" class="hud-sub">2.11 / 6.0 A @ 15V</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Isolation</div>
+        <div class="hud-value cyan">7&times; PC847 + 5V</div>
+        <div class="hud-sub">4&times; MCP23017 I2C</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label">Consolidated</div>
+        <div class="hud-value emerald">45 Umbilical</div>
+        <div class="hud-sub">22 Pump + 23 Sens</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Scrollable CAD Inspector Sidebar -->
+  <aside id="details-sidebar" class="cad-sidebar cad-scroll" aria-label="Dry Cabinet Inspector">
+
+    <!-- 1. CAMERA PRESETS -->
+    <details class="cad-section" open>
+      <summary>
+        <span>Camera Presets</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-2">
+          <button data-cam="front34" type="button" class="cad-btn cam-btn">Full Front 3/4</button>
+          <button data-cam="esppod" type="button" class="cad-btn cam-btn">ESP32 PVC Pod</button>
+          <button data-cam="pcb3" type="button" class="cad-btn cam-btn">PCB 3: Sensor Hub</button>
+          <button data-cam="pcb1" type="button" class="cad-btn cam-btn">PCB 1: Power &amp; Iso</button>
+          <button data-cam="drivers" type="button" class="cad-btn cam-btn">PCB 2A/2B: PC847</button>
+          <button data-cam="airpump" type="button" class="cad-btn cam-btn">Air Pump &amp; Loop</button>
+          <button data-cam="glands" type="button" class="cad-btn cam-btn">Bottom Glands</button>
+          <button data-cam="isolation" type="button" class="cad-btn cam-btn">Isolation Zones</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- 2. SURFACE DOCK PSU PLACEMENT -->
+    <details class="cad-section" open>
+      <summary>
+        <span>15V 6A Surface Dock PSU</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-2">
+          <button data-brick="external" type="button" class="cad-btn brick-btn is-active-emerald">
+            <div class="arch-title">External Brick</div>
+            <div class="arch-sub">DIN Terminals (Safe DC)</div>
+          </button>
+          <button data-brick="internal" type="button" class="cad-btn brick-btn">
+            <div class="arch-title">Internal Brick</div>
+            <div class="arch-sub">130&times;70&times;30 Cradle</div>
+          </button>
+        </div>
+        <div id="brick-note" class="info-note">
+          Surface Dock 15V/6A brick stays outside; only safe 15V DC enters via bottom-left gland to TS35 DIN terminal blocks.
+        </div>
+      </div>
+    </details>
+
+    <!-- 3. INSPECTION & ISOLATION OVERLAYS -->
+    <details class="cad-section" open>
+      <summary>
+        <span>Inspection &amp; Isolation Zones</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <label class="toggle-row"><span>GND_ISO (Cyan) / GND_PWR (Amber)</span><input id="chk-iso-overlay" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Internal Duct &amp; PCB Wiring</span><input id="chk-wiring" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>External Umbilicals &amp; Cables</span><input id="chk-ext-cables" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>X-Ray ESP32 PVC Pod</span><input id="chk-pod-xray" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Anti-Siphon Air Loop (&gt; PVC Top)</span><input id="chk-air-loop" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>Animated I2C &amp; Power Pulses</span><input id="chk-pulses" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>3D Labels &amp; Dimensions</span><input id="chk-3ddims" type="checkbox" checked /></label>
+      </div>
+    </details>
+
+    <!-- 4. VISUAL FIDELITY & SECTION CUT -->
+    <details class="cad-section">
+      <summary>
+        <span>Visual Fidelity &amp; Section Cut</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-3">
+          <button data-shade="pbr" type="button" class="cad-btn shade-btn is-active">Photoreal PBR</button>
+          <button data-shade="cad" type="button" class="cad-btn shade-btn">CAD Edges</button>
+          <button data-shade="clay" type="button" class="cad-btn shade-btn">Tech Clay</button>
+        </div>
+        <label class="toggle-row"><span>2K Soft Shadows</span><input id="chk-shadows" type="checkbox" checked /></label>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span>Interactive Section Cut</span>
+            <button id="btn-reset-clip" type="button" class="link-btn">Reset</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>X Cut</span><span id="val-clip-x">Off</span></div>
+            <input id="sl-clip-x" type="range" min="-290" max="220" step="2" value="220" class="cad-slider cad-slider-rose" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Y Cut</span><span id="val-clip-y">Off</span></div>
+            <input id="sl-clip-y" type="range" min="-160" max="580" step="2" value="580" class="cad-slider cad-slider-rose" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Z Cut</span><span id="val-clip-z">Off</span></div>
+            <input id="sl-clip-z" type="range" min="0" max="220" step="2" value="220" class="cad-slider cad-slider-rose" />
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 5. RAL 1021 ENCLOSURE & DOOR -->
+    <details class="cad-section">
+      <summary>
+        <span>RAL 1021 Enclosure &amp; Door</span>
+        <svg class="chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="grid-3">
+          <button data-enc="xray" type="button" class="cad-btn enc-btn is-active-amber">X-Ray Yellow</button>
+          <button data-enc="solid" type="button" class="cad-btn enc-btn">Solid Yellow</button>
+          <button data-enc="hidden" type="button" class="cad-btn enc-btn">Hide Shell</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Door Swing</span><span id="val-door">110&deg;</span></div>
+          <input id="sl-door" type="range" min="0" max="135" step="1" value="110" class="cad-slider cad-slider-amber" />
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <!-- Live Circuit & 90W Power Budget Simulator Drawer -->
+  <section id="sim-drawer" class="cad-drawer hidden" aria-label="Circuit and Power Simulator">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">Circuit &amp; 90W PSU Budget Simulator</h2>
+        <p class="drawer-sub">Microsoft Surface Dock 15V 6A &bull; Staggered Concurrency Check</p>
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-close-sim" type="button" class="tb-btn">Close</button>
+      </div>
+    </div>
+
+    <div class="drawer-controls">
+      <div class="grid-4 font-mono-tech">
+        <div class="hud-cell"><div class="hud-label">Total Load</div><div id="sim-total-w" class="hud-value emerald">31.7 W</div></div>
+        <div class="hud-cell"><div class="hud-label">15V Draw</div><div id="sim-total-a" class="hud-value cyan">2.11 A</div></div>
+        <div class="hud-cell"><div class="hud-label">24V Pumps</div><div id="sim-pumps-w" class="hud-value yellow">22.2 W</div></div>
+        <div class="hud-cell"><div class="hud-label">Air+Vlv+MCU</div><div id="sim-aux-w" class="hud-value emerald">9.5 W</div></div>
+      </div>
+
+      <div class="progress-track">
+        <div id="sim-pwr-bar" class="progress-fill" style="width: 40%;"></div>
+      </div>
+
+      <div id="sim-pwr-note" class="clash-box">SAFE BUDGET (31.7W / 90W): 53.7W headroom on 15V 6A PSU.</div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>Active IN Pumps (PCB 2A)</span><span id="val-in-pumps">4 / 10</span></div>
+        <input id="sl-in-pumps" type="range" min="0" max="10" step="1" value="4" class="cad-slider cad-slider-emerald" />
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>Active OUT Pumps (PCB 2B)</span><span id="val-out-pumps">0 / 10</span></div>
+        <input id="sl-out-pumps" type="range" min="0" max="10" step="1" value="0" class="cad-slider cad-slider-amber" />
+      </div>
+
+      <div class="grid-2">
+        <label class="toggle-row"><span>PVC Col Ball Valve</span><input id="chk-vlv-pvc" type="checkbox" /></label>
+        <label class="toggle-row"><span>10,000L Tank Valve</span><input id="chk-vlv-tank" type="checkbox" /></label>
+        <label class="toggle-row"><span>Internal Air Pump</span><input id="chk-air-pump" type="checkbox" checked /></label>
+        <label class="toggle-row"><span>PVC Sensor Trip</span><input id="chk-pvc-sens" type="checkbox" /></label>
+      </div>
+
+      <div class="grid-3">
+        <button id="btn-scen-normal" type="button" class="cad-btn">Normal (4+Air)</button>
+        <button id="btn-scen-maxsafe" type="button" class="cad-btn">Max Safe (10)</button>
+        <button id="btn-scen-overload" type="button" class="cad-btn">Overload (20!)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive BOM Drawer -->
+  <section id="bom-drawer" class="cad-drawer hidden" aria-label="Dry Cabinet Bill of Materials">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">Dry Cabinet BOM Tracker</h2>
+        <p class="drawer-sub">22 Consolidated Assemblies &bull; Click item to focus camera</p>
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-bom-csv" type="button" class="tb-btn">CSV</button>
+        <button id="btn-close-bom" type="button" class="tb-btn">Close</button>
+      </div>
+    </div>
+    <div class="drawer-controls">
+      <div class="slider-head">
+        <span>Progress: <strong id="bom-progress-text">0 / 22</strong></span>
+        <button id="btn-bom-clear" type="button" class="link-btn">Clear</button>
+      </div>
+      <div class="progress-track">
+        <div id="bom-progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <input id="bom-search" type="text" placeholder="Search PC847, MCP23017, Surface PSU, ESP32, Air Pump..." class="cad-input" />
+    </div>
+    <div id="bom-list" class="drawer-list cad-scroll"></div>
+  </section>
+
+  <!-- Keyboard Hint Bar -->
+  <div id="kb-hint" class="kb-hint">
+    <strong>Drag</strong> Orbit &bull; <strong>Scroll</strong> Zoom &bull; <strong>WASD</strong> Pan &bull; <strong>Q/E</strong> Zoom &bull; <strong>F</strong> Power Sim
+  </div>
+
+  <!-- Error Modal -->
+  <div id="error-modal" class="error-modal hidden">
+    <div class="error-card">
+      <h2>WebGL Initialization Error</h2>
+      <p id="error-msg"></p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/dryMain.js"></script>
+</body>
+</html>
