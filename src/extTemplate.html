@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>External Wall-Mount Assembly — 3D CAD</title>
+  <title>Full Wall &amp; External Mount (IKEA GRILLSK&Auml;R) — 3D CAD</title>
   <link rel="icon" href="data:," />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,45 +27,172 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 8px 10px;
+      gap: 6px 10px;
+      height: auto;
+      min-height: 52px;
+      padding: 6px 12px;
     }
     .ext-toolbar {
       display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
       max-width: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .ext-toolbar::-webkit-scrollbar { display: none; }
-    .ext-toolbar .tb-btn { white-space: nowrap; flex-shrink: 0; }
+    .ext-toolbar .tb-btn { white-space: nowrap; flex-shrink: 0; padding: 4px 6.5px; font-size: 11px; height: 28px; }
+    @media (min-width: 1120px) {
+      .ext-topbar { flex-wrap: nowrap; }
+      .ext-toolbar { justify-content: flex-end; }
+    }
     .ext-sidebar {
       position: fixed;
-      top: 64px;
+      top: calc(var(--topbar-h, 52px) + 10px);
       right: 10px;
       left: 10px;
-      max-width: 340px;
+      max-width: 345px;
       margin-left: auto;
-      max-height: calc(100dvh - 80px);
+      max-height: calc(100dvh - var(--topbar-h, 52px) - 22px);
       overflow-y: auto;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
       padding: 14px;
       z-index: 25;
       color: #e2e8f0;
       font-size: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+    .ext-env-box {
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .ext-env-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 6px 0;
+    }
+    .ext-env-grid label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+    .ext-env-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    .ext-locked-spec {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .ext-locked-spec strong {
+      color: #f8fafc;
+      display: block;
+      font-size: 11.5px;
+    }
+    .ext-locked-spec span {
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
     }
     @media (min-width: 640px) {
-      .ext-sidebar { left: auto; width: 320px; top: 68px; right: 14px; }
+      .ext-sidebar { left: auto; width: 332px; right: 14px; }
     }
+    .ext-move-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 50;
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #f1f5f9;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      width: min(94vw, 560px);
+      font-size: 12px;
+    }
+    .ext-move-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .ext-move-bar-title {
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.03em;
+    }
+    .ext-move-bar-coord {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #facc15;
+    }
+    .ext-move-bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ext-move-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ext-move-btn:hover { background: #334155; border-color: #38bdf8; }
+    .ext-move-btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
   </style>
 </head>
 <body>
-  <main id="viewport" aria-label="External Wall-Mount 3D CAD Viewport"></main>
+  <main id="viewport" aria-label="Full Wall and External Mount 3D CAD Viewport"></main>
+
+  <div id="ext-move-bar" class="ext-move-bar ext-hidden" role="region" aria-label="Move Selected Item">
+    <div class="ext-move-bar-top">
+      <span id="move-bar-title" class="ext-move-bar-title">Selected Item</span>
+      <span id="move-bar-coord" class="ext-move-bar-coord">X = 0 mm</span>
+      <div style="display:flex;gap:6px;">
+        <button id="btn-move-snap" type="button" class="ext-move-btn primary">Snap</button>
+        <button id="btn-move-reset" type="button" class="ext-move-btn">Reset</button>
+        <button id="btn-move-close" type="button" class="ext-move-btn">Done</button>
+      </div>
+    </div>
+    <div class="ext-move-bar-controls">
+      <button id="btn-move-m50" type="button" class="ext-move-btn">-50</button>
+      <button id="btn-move-m10" type="button" class="ext-move-btn">-10</button>
+      <input id="move-bar-slider" type="range" min="-2000" max="2000" step="10" value="0" style="flex:1;min-width:120px;" />
+      <button id="btn-move-p10" type="button" class="ext-move-btn">+10</button>
+      <button id="btn-move-p50" type="button" class="ext-move-btn">+50</button>
+    </div>
+  </div>
 
   <nav id="cad-topbar" class="cad-topbar ext-topbar" aria-label="External Mount Controls">
     <div class="cad-brand">
@@ -73,40 +200,46 @@
       <div class="cad-brand-text">
         <div class="cad-brand-row">
           <h1 class="cad-title">External Wall-Mount</h1>
-          <span class="cad-badge-fit">41&times;41 SS</span>
+          <span class="cad-badge-fit">IKEA GRILLSK&Auml;R</span>
         </div>
+        <p class="cad-subtitle">63-Course Brick Wall &bull; 41&times;41 SS 316 &bull; 5&times;20L + 5&times;5L</p>
       </div>
     </div>
 
     <div class="ext-toolbar">
       <button id="btn-toggle-menu" type="button" class="tb-btn">Menu</button>
       <button id="btn-toggle-hud" type="button" class="tb-btn">HUD</button>
-      <button id="btn-toggle-labels" type="button" class="tb-btn">Labels</button>
-      <button type="button" class="tb-btn" data-preset="full">Full</button>
+      <button id="btn-toggle-labels" type="button" class="tb-btn is-active">Labels</button>
+      <button type="button" class="tb-btn" data-preset="fullwall">Full Wall</button>
+      <button type="button" class="tb-btn is-active" data-preset="full">Pump Mount</button>
+      <button type="button" class="tb-btn" data-preset="watertank">Water Tank</button>
+      <button type="button" class="tb-btn" data-preset="hws">Hot Water</button>
+      <button type="button" class="tb-btn" data-preset="nbnac">NBN &amp; AC</button>
+      <button type="button" class="tb-btn" data-preset="conduit">Conduit</button>
       <button type="button" class="tb-btn" data-preset="cabinets">Cabinets</button>
       <button type="button" class="tb-btn" data-preset="pvc">PVC Col</button>
-      <button type="button" class="tb-btn" data-preset="containers">Containers</button>
+      <button type="button" class="tb-btn" data-preset="containers">GRILLSK&Auml;R</button>
       <button type="button" class="tb-btn" data-preset="tubing">Tubing</button>
     </div>
   </nav>
 
-  <!-- Hidden by default for mobile-first viewport -->
+  <!-- Hidden by default for clean viewport -->
   <header id="details-hud" class="cad-hud ext-hidden">
     <div class="hud-metrics-grid">
       <div class="hud-cell">
-        <div class="hud-label">Cabinets</div>
+        <div class="hud-label">Enclosures</div>
         <div class="hud-value yellow">2&times; 500&times;400</div>
-        <div class="hud-sub">Elec above Wet</div>
+        <div class="hud-sub">Dry above Wet + Hood</div>
       </div>
       <div class="hud-cell">
-        <div class="hud-label">41&times;41 SS Strut</div>
+        <div class="hud-label">41&times;41 SS 316 Strut</div>
         <div id="hud-strut-len" class="hud-value cyan">3.00 / 3.00 m</div>
-        <div class="hud-sub">2&times;1.5m (4 bricks)</div>
+        <div class="hud-sub">2&times;1.5m (&plusmn;320mm)</div>
       </div>
       <div class="hud-cell">
         <div class="hud-label">PVC DWV Vol</div>
-        <div id="hud-pvc-spec" class="hud-value emerald">0.0 / 0.0 L</div>
-        <div id="hud-pvc-dim" class="hud-sub">&Oslash;110 &times; 1250</div>
+        <div id="hud-pvc-spec" class="hud-value emerald">15.1 / 30.2 L</div>
+        <div id="hud-pvc-dim" class="hud-sub">&Oslash;150&rarr;25 &times; 1950</div>
       </div>
       <div class="hud-cell">
         <div class="hud-label">Ext. Tubing</div>
@@ -116,43 +249,50 @@
     </div>
   </header>
 
-  <!-- Hidden by default for mobile-first viewport -->
+  <!-- Hidden by default for clean viewport -->
   <aside id="ext-sidebar" class="ext-sidebar ext-hidden">
-    <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin:0 0 10px;">3.00 m Strut &amp; Volume</h2>
+    <div class="ext-env-box">
+      <h2 style="font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;color:#38bdf8;margin:0 0 6px;">Full Wall Environment</h2>
+      <div class="ext-env-grid">
+        <label><input id="chk-fullwall" type="checkbox" checked /> Full 20.6 m Wall</label>
+        <label><input id="chk-daylight" type="checkbox" checked /> Daylight Sky</label>
+        <label><input id="chk-floorcab" type="checkbox" checked /> GRILLSK&Auml;R Cab</label>
+      </div>
+      <div class="ext-env-meta">20.66 m &times; 5.42 m &bull; 63 courses &bull; 4 exp. joints</div>
+    </div>
 
-    <label style="display:block;margin-bottom:10px;">
-      <div style="margin-bottom:4px;">10&times; Chemical Container Volume</div>
-      <select id="sel-cont-preset" style="width:100%;padding:6px;border-radius:6px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;">
-        <option value="30L" selected>10&times; 30 L Barrels (300 L total)</option>
-        <option value="10L">10&times; 10 L Narrow (100 L total)</option>
-        <option value="5L">10&times; 5 L Narrow (50 L total)</option>
-        <option value="3L">10&times; 3 L Narrow (30 L total)</option>
-        <option value="2L">10&times; 2 L Narrow (20 L total)</option>
-        <option value="mixed">Mixed 2–10 L (52 L total)</option>
-      </select>
-    </label>
+    <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin:0 0 8px;">Locked Cabinet &amp; Vessels</h2>
+    <div class="ext-locked-spec">
+      <strong>IKEA GRILLSK&Auml;R Outdoor Cabinet</strong>
+      <span>860 &times; 610 &times; 920 mm &bull; 55 mm rear chase</span>
+      <strong style="margin-top:6px;">5&times; 20 L Buckets + 5&times; 5 L Containers</strong>
+      <span>125 L total &bull; Side-shoulder 90&deg; dry-break QDs</span>
+      <span>2&times; 62 mm HDPE bund trays (28 L gross ea.)</span>
+    </div>
+
+    <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin:0 0 10px;">PVC Column &amp; Display</h2>
 
     <label style="display:block;margin-bottom:10px;">
       <div style="margin-bottom:4px;">PVC DWV Column Diameter</div>
       <select id="sel-pvc-od" style="width:100%;padding:6px;border-radius:6px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;">
-        <option value="110">110 mm DWV Standard</option>
-        <option value="150" selected>150 mm DWV Standard</option>
-        <option value="225">225 mm DWV Standard</option>
+        <option value="110">110 mm DWV (DN100)</option>
+        <option value="150" selected>150 mm DWV (Nominal)</option>
+        <option value="225">225 mm DWV (Nominal)</option>
       </select>
     </label>
 
     <label style="display:block;margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
         <span>PVC Column Height</span>
-        <span id="val-pvc-h" style="color:#34d399;font-family:'JetBrains Mono',monospace;">1250 mm</span>
+        <span id="val-pvc-h" style="color:#34d399;font-family:'JetBrains Mono',monospace;">1950 mm</span>
       </div>
-      <input id="inp-pvc-h" type="range" min="900" max="1500" step="50" value="1250" style="width:100%;" />
+      <input id="inp-pvc-h" type="range" min="900" max="2200" step="50" value="1950" style="width:100%;" />
     </label>
 
     <label style="display:block;margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
         <span>PVC Internal Volume</span>
-        <span id="val-pvc-fill" style="color:#38bdf8;font-family:'JetBrains Mono',monospace;">5.3 / 10.5 L (50%)</span>
+        <span id="val-pvc-fill" style="color:#38bdf8;font-family:'JetBrains Mono',monospace;">15.1 / 30.2 L (50%)</span>
       </div>
       <input id="inp-pvc-fill" type="range" min="0" max="100" step="5" value="50" style="width:100%;" />
     </label>
@@ -160,9 +300,9 @@
     <label style="display:block;margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
         <span>Container Fill Level</span>
-        <span id="val-fill" style="color:#facc15;font-family:'JetBrains Mono',monospace;">55%</span>
+        <span id="val-fill" style="color:#facc15;font-family:'JetBrains Mono',monospace;">65%</span>
       </div>
-      <input id="inp-fill" type="range" min="0" max="100" step="5" value="55" style="width:100%;" />
+      <input id="inp-fill" type="range" min="0" max="100" step="5" value="65" style="width:100%;" />
     </label>
 
     <label style="display:block;margin-bottom:10px;">
@@ -176,7 +316,7 @@
 
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px;">
       <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
-        <input id="chk-dims" type="checkbox" /> 3D Labels
+        <input id="chk-dims" type="checkbox" checked /> 3D Labels
       </label>
       <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
         <input id="chk-tubes" type="checkbox" checked /> 10 IN/OUT Tubes
@@ -190,7 +330,7 @@
       <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin:0;">External Mount BOM</h2>
       <button id="btn-export-bom" type="button" class="tb-btn" style="padding:3px 8px;font-size:11px;">CSV</button>
     </div>
-    <div id="ext-bom-list" style="background:rgba(2,6,23,0.45);border-radius:8px;border:1px solid rgba(148,163,184,0.14);max-height:240px;overflow-y:auto;"></div>
+    <div id="ext-bom-list" style="background:rgba(2,6,23,0.45);border-radius:8px;border:1px solid rgba(148,163,184,0.14);max-height:220px;overflow-y:auto;"></div>
   </aside>
 
   <script type="module" src="./src/extMain.js"></script>

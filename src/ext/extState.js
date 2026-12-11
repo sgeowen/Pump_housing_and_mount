@@ -1,16 +1,20 @@
 export const extState = {
-  verticalPitchX: 364,  // Matches cabinet rear lugs (±182 mm) directly
-  verticalLenMm: 1050,  // 2 x 1050 = 2100 mm
-  hangRailLenMm: 900,   // + 900 mm = 3000 mm (3.00 m total)
-  containerPreset: '30L', // '30L' | '10L' | '5L' | '3L' | '2L' | 'mixed'
-  pvcColOD: 150,        // 110, 150, or 225 mm DWV (steps down 150->100->50->25 mm)
-  pvcColH: 1250,        // ~1.25 m tall
+  pvcColOD: 150,        // 110, 150, or 225 mm DWV (dynamic standoff clears rails for all sizes)
+  pvcColH: 1950,        // 1.95 m tall (~30.2 L geometric / ~27.1 L usable below 200 mm foam headspace)
   brickMode: 'solid',   // 'solid' | 'wireframe' | 'hidden'
-  showDims: false,      // Default hidden for mobile-first clean viewport
+  showFullWall: true,   // Full 20.66 m x 5.42 m side-of-house brick wall & fixtures
+  daylightSky: true,    // Outdoor daylight sky vs dark CAD studio
+  showFloorCab: true,   // Show IKEA GRILLSKÄR 860x610x920 floor chemical cabinet
+  showDims: true,       // Component & landmark labels ON by default
   showUmbilical: true,
   showTubes: true,
   containerFill: 0.65,
   pvcFill: 0.50,
+  cabOffsetX: 0,
+  cabOffsetZ: 0,
+  pvcOffsetX: 0,
+  mountOffsetY: 0,
+  selectedItem: null,   // null | 'cabinet' | 'pvc' | 'mount'
   bomItems: []
 };
 
@@ -26,5 +30,10 @@ export const extCtx = {
   renderer: null,
   controls: null,
   mats: null,
-  groups: {}
+  groups: {},
+  labelGroups: { overview: null, local: null, detail: null },
+  hemiLight: null,
+  keyLight: null,
+  studioFloor: null,
+  selHelper: null
 };
