@@ -1,0 +1,4364 @@
+{
+  "schema_version": "1.1",
+  "upstream_ref": {
+    "project_id": "RLY8-4QUAD-001",
+    "l3_revision": "1.0.0",
+    "l3_file": "8ch_relay_full4quad_spec.md",
+    "l3_frozen_verified": true,
+    "revision": "3.0.0",
+    "status": "frozen",
+    "date": "2026-12-12"
+  },
+  "board_geometry": {
+    "board_type": "fr4_vcut_4quad",
+    "panel_mode": "full_4quad",
+    "finish": "green_hasl",
+    "dimensions_mm": {
+      "width": 89.0,
+      "length": 97.0,
+      "thickness": 1.6,
+      "max_assembled_height_mm": 25.0
+    },
+    "grid": {
+      "pitch_mm": 2.54,
+      "cols": 34,
+      "rows": 36,
+      "origin": "top_left_1_indexed",
+      "double_sided": true
+    },
+    "factory_copper_topology": "fr4_vcut_dogbone_and_rails",
+    "track_cuts": []
+  },
+  "placements": [
+    {
+      "ref": "H1",
+      "part_id": "HDR 1x9 (MCP23017)",
+      "value": "MCP23017 9P",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 3,
+        "row": 3
+      },
+      "body_envelope_mm": {
+        "width": 2.54,
+        "length": 22.86,
+        "height": 8.6
+      },
+      "keepout_box": {
+        "col_min": 2.5,
+        "col_max": 3.5,
+        "row_min": 2.5,
+        "row_max": 11.5
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 3,
+          "row": 3,
+          "net_name": "GPIO_1",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 3,
+          "row": 4,
+          "net_name": "GPIO_2",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "3",
+          "col": 3,
+          "row": 5,
+          "net_name": "GPIO_3",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "4",
+          "col": 3,
+          "row": 6,
+          "net_name": "GPIO_4",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "5",
+          "col": 3,
+          "row": 7,
+          "net_name": "GPIO_5",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "6",
+          "col": 3,
+          "row": 8,
+          "net_name": "GPIO_6",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "7",
+          "col": 3,
+          "row": 9,
+          "net_name": "GPIO_7",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "8",
+          "col": 3,
+          "row": 10,
+          "net_name": "GPIO_8",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "9",
+          "col": 3,
+          "row": 11,
+          "net_name": "LOGIC_GND",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "J1",
+      "part_id": "B8B-XH-A",
+      "value": "JST-1 (MCP\u2192Opto)",
+      "side": "bottom",
+      "orientation_deg": 180,
+      "entry_style": "vertical",
+      "jst_role": "LOGIC_3V3",
+      "anchor": {
+        "col": 2,
+        "row": 10
+      },
+      "body_envelope_mm": {
+        "width": 5.8,
+        "length": 22.78,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 1.074803149606299,
+        "col_max": 3.3582677165354333,
+        "row_min": 2.015748031496063,
+        "row_max": 10.984251968503937
+      },
+      "solder_clearance_pitches": 1,
+      "solder_color": "blue",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 2,
+          "row": 10,
+          "net_name": "GPIO_8",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 2,
+          "row": 9,
+          "net_name": "GPIO_7",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "3",
+          "col": 2,
+          "row": 8,
+          "net_name": "GPIO_6",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "4",
+          "col": 2,
+          "row": 7,
+          "net_name": "GPIO_5",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "5",
+          "col": 2,
+          "row": 6,
+          "net_name": "GPIO_4",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "6",
+          "col": 2,
+          "row": 5,
+          "net_name": "GPIO_3",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "7",
+          "col": 2,
+          "row": 4,
+          "net_name": "GPIO_2",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "8",
+          "col": 2,
+          "row": 3,
+          "net_name": "GPIO_1",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "LED1",
+      "part_id": "2x5mm Green LED",
+      "value": "3.3V GRN CH1",
+      "side": "top",
+      "orientation_deg": 90,
+      "led_color": "green",
+      "anchor": {
+        "col": 4,
+        "row": 3
+      },
+      "body_envelope_mm": {
+        "width": 5.0,
+        "length": 2.5,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 3.6,
+        "col_max": 6.4,
+        "row_min": 2.6,
+        "row_max": 3.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "green",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 4,
+          "row": 3,
+          "net_name": "GPIO_1",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 6,
+          "row": 3,
+          "net_name": "LED3V_K_1",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "LED2",
+      "part_id": "2x5mm Green LED",
+      "value": "3.3V GRN CH2",
+      "side": "top",
+      "orientation_deg": 90,
+      "led_color": "green",
+      "anchor": {
+        "col": 4,
+        "row": 4
+      },
+      "body_envelope_mm": {
+        "width": 5.0,
+        "length": 2.5,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 3.6,
+        "col_max": 6.4,
+        "row_min": 3.6,
+        "row_max": 4.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "green",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 4,
+          "row": 4,
+          "net_name": "GPIO_2",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 6,
+          "row": 4,
+          "net_name": "LED3V_K_2",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "LED3",
+      "part_id": "2x5mm Green LED",
+      "value": "3.3V GRN CH3",
+      "side": "top",
+      "orientation_deg": 90,
+      "led_color": "green",
+      "anchor": {
+        "col": 4,
+        "row": 5
+      },
+      "body_envelope_mm": {
+        "width": 5.0,
+        "length": 2.5,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 3.6,
+        "col_max": 6.4,
+        "row_min": 4.6,
+        "row_max": 5.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "green",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 4,
+          "row": 5,
+          "net_name": "GPIO_3",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 6,
+          "row": 5,
+          "net_name": "LED3V_K_3",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "LED4",
+      "part_id": "2x5mm Green LED",
+      "value": "3.3V GRN CH4",
+      "side": "top",
+      "orientation_deg": 90,
+      "led_color": "green",
+      "anchor": {
+        "col": 4,
+        "row": 6
+      },
+      "body_envelope_mm": {
+        "width": 5.0,
+        "length": 2.5,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 3.6,
+        "col_max": 6.4,
+        "row_min": 5.6,
+        "row_max": 6.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "green",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 4,
+          "row": 6,
+          "net_name": "GPIO_4",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 6,
+          "row": 6,
+          "net_name": "LED3V_K_4",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "LED5",
+      "part_id": "2x5mm Green LED",
+      "value": "3.3V GRN CH5",
+      "side": "top",
+      "orientation_deg": 90,
+      "led_color": "green",
+      "anchor": {
+        "col": 4,
+        "row": 7
+      },
+      "body_envelope_mm": {
+        "width": 5.0,
+        "length": 2.5,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 3.6,
+        "col_max": 6.4,
+        "row_min": 6.6,
+        "row_max": 7.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "green",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 4,
+          "row": 7,
+          "net_name": "GPIO_5",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 6,
+          "row": 7,
+          "net_name": "LED3V_K_5",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "LED6",
+      "part_id": "2x5mm Green LED",
+      "value": "3.3V GRN CH6",
+      "side": "top",
+      "orientation_deg": 90,
+      "led_color": "green",
+      "anchor": {
+        "col": 4,
+        "row": 8
+      },
+      "body_envelope_mm": {
+        "width": 5.0,
+        "length": 2.5,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 3.6,
+        "col_max": 6.4,
+        "row_min": 7.6,
+        "row_max": 8.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "green",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 4,
+          "row": 8,
+          "net_name": "GPIO_6",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 6,
+          "row": 8,
+          "net_name": "LED3V_K_6",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "LED7",
+      "part_id": "2x5mm Green LED",
+      "value": "3.3V GRN CH7",
+      "side": "top",
+      "orientation_deg": 90,
+      "led_color": "green",
+      "anchor": {
+        "col": 4,
+        "row": 9
+      },
+      "body_envelope_mm": {
+        "width": 5.0,
+        "length": 2.5,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 3.6,
+        "col_max": 6.4,
+        "row_min": 8.6,
+        "row_max": 9.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "green",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 4,
+          "row": 9,
+          "net_name": "GPIO_7",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 6,
+          "row": 9,
+          "net_name": "LED3V_K_7",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "LED8",
+      "part_id": "2x5mm Green LED",
+      "value": "3.3V GRN CH8",
+      "side": "top",
+      "orientation_deg": 90,
+      "led_color": "green",
+      "anchor": {
+        "col": 4,
+        "row": 10
+      },
+      "body_envelope_mm": {
+        "width": 5.0,
+        "length": 2.5,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 3.6,
+        "col_max": 6.4,
+        "row_min": 9.6,
+        "row_max": 10.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "green",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 4,
+          "row": 10,
+          "net_name": "GPIO_8",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 6,
+          "row": 10,
+          "net_name": "LED3V_K_8",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "RN2",
+      "part_id": "470R SIP-9",
+      "value": "SIP #2 (330-680R)",
+      "side": "top",
+      "orientation_deg": 180,
+      "coat_color": "ochre",
+      "anchor": {
+        "col": 7,
+        "row": 11
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 22.32,
+        "height": 6.5
+      },
+      "keepout_box": {
+        "col_min": 6.55,
+        "col_max": 7.45,
+        "row_min": 2.55,
+        "row_max": 11.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 7,
+          "row": 11,
+          "net_name": "LOGIC_GND",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 7,
+          "row": 10,
+          "net_name": "LED3V_K_8",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "3",
+          "col": 7,
+          "row": 9,
+          "net_name": "LED3V_K_7",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "4",
+          "col": 7,
+          "row": 8,
+          "net_name": "LED3V_K_6",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "5",
+          "col": 7,
+          "row": 7,
+          "net_name": "LED3V_K_5",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "6",
+          "col": 7,
+          "row": 6,
+          "net_name": "LED3V_K_4",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "7",
+          "col": 7,
+          "row": 5,
+          "net_name": "LED3V_K_3",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "8",
+          "col": 7,
+          "row": 4,
+          "net_name": "LED3V_K_2",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "9",
+          "col": 7,
+          "row": 3,
+          "net_name": "LED3V_K_1",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "RN1",
+      "part_id": "270R SIP-9",
+      "value": "SIP #1 (220-330R)",
+      "side": "top",
+      "orientation_deg": 0,
+      "coat_color": "ochre",
+      "anchor": {
+        "col": 7,
+        "row": 20
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 22.32,
+        "height": 6.5
+      },
+      "keepout_box": {
+        "col_min": 6.55,
+        "col_max": 7.45,
+        "row_min": 19.55,
+        "row_max": 28.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 7,
+          "row": 20,
+          "net_name": "LOGIC_GND",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 7,
+          "row": 21,
+          "net_name": "OPTO_K_1",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "3",
+          "col": 7,
+          "row": 22,
+          "net_name": "OPTO_K_2",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "4",
+          "col": 7,
+          "row": 23,
+          "net_name": "OPTO_K_3",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "5",
+          "col": 7,
+          "row": 24,
+          "net_name": "OPTO_K_4",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "6",
+          "col": 7,
+          "row": 25,
+          "net_name": "OPTO_K_5",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "7",
+          "col": 7,
+          "row": 26,
+          "net_name": "OPTO_K_6",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "8",
+          "col": 7,
+          "row": 27,
+          "net_name": "OPTO_K_7",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "9",
+          "col": 7,
+          "row": 28,
+          "net_name": "OPTO_K_8",
+          "domain": "DOM-01"
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "part_id": "PC847",
+      "value": "PC847 (Ch 1-4)",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 9,
+        "row": 2
+      },
+      "body_envelope_mm": {
+        "width": 7.8,
+        "length": 19.900000000000002,
+        "height": 4.0
+      },
+      "keepout_box": {
+        "col_min": 8.93,
+        "col_max": 12.07,
+        "row_min": 1.55,
+        "row_max": 9.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 9,
+          "row": 2,
+          "net_name": "GPIO_1",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 9,
+          "row": 3,
+          "net_name": "OPTO_K_1",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "3",
+          "col": 9,
+          "row": 4,
+          "net_name": "GPIO_2",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "4",
+          "col": 9,
+          "row": 5,
+          "net_name": "OPTO_K_2",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "5",
+          "col": 9,
+          "row": 6,
+          "net_name": "GPIO_3",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "6",
+          "col": 9,
+          "row": 7,
+          "net_name": "OPTO_K_3",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "7",
+          "col": 9,
+          "row": 8,
+          "net_name": "GPIO_4",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "8",
+          "col": 9,
+          "row": 9,
+          "net_name": "OPTO_K_4",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "16",
+          "col": 12,
+          "row": 2,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "15",
+          "col": 12,
+          "row": 3,
+          "net_name": "OPTO_E_1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "14",
+          "col": 12,
+          "row": 4,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "13",
+          "col": 12,
+          "row": 5,
+          "net_name": "OPTO_E_2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "12",
+          "col": 12,
+          "row": 6,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "11",
+          "col": 12,
+          "row": 7,
+          "net_name": "OPTO_E_3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "10",
+          "col": 12,
+          "row": 8,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "9",
+          "col": 12,
+          "row": 9,
+          "net_name": "OPTO_E_4",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "part_id": "PC847",
+      "value": "PC847 (Ch 5-8)",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 9,
+        "row": 11
+      },
+      "body_envelope_mm": {
+        "width": 7.8,
+        "length": 19.900000000000002,
+        "height": 4.0
+      },
+      "keepout_box": {
+        "col_min": 8.93,
+        "col_max": 12.07,
+        "row_min": 10.55,
+        "row_max": 18.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 9,
+          "row": 11,
+          "net_name": "GPIO_5",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "2",
+          "col": 9,
+          "row": 12,
+          "net_name": "OPTO_K_5",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "3",
+          "col": 9,
+          "row": 13,
+          "net_name": "GPIO_6",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "4",
+          "col": 9,
+          "row": 14,
+          "net_name": "OPTO_K_6",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "5",
+          "col": 9,
+          "row": 15,
+          "net_name": "GPIO_7",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "6",
+          "col": 9,
+          "row": 16,
+          "net_name": "OPTO_K_7",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "7",
+          "col": 9,
+          "row": 17,
+          "net_name": "GPIO_8",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "8",
+          "col": 9,
+          "row": 18,
+          "net_name": "OPTO_K_8",
+          "domain": "DOM-01"
+        },
+        {
+          "pin": "16",
+          "col": 12,
+          "row": 11,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "15",
+          "col": 12,
+          "row": 12,
+          "net_name": "OPTO_E_5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "14",
+          "col": 12,
+          "row": 13,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "13",
+          "col": 12,
+          "row": 14,
+          "net_name": "OPTO_E_6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "12",
+          "col": 12,
+          "row": 15,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "11",
+          "col": 12,
+          "row": 16,
+          "net_name": "OPTO_E_7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "10",
+          "col": 12,
+          "row": 17,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "9",
+          "col": 12,
+          "row": 18,
+          "net_name": "OPTO_E_8",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "U3",
+      "part_id": "TD62083AP",
+      "value": "TD62083AP",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 12,
+        "row": 21
+      },
+      "body_envelope_mm": {
+        "width": 7.8,
+        "length": 22.44,
+        "height": 4.0
+      },
+      "keepout_box": {
+        "col_min": 11.93,
+        "col_max": 15.07,
+        "row_min": 20.55,
+        "row_max": 29.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 12,
+          "row": 21,
+          "net_name": "OPTO_E_1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 12,
+          "row": 22,
+          "net_name": "OPTO_E_2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "3",
+          "col": 12,
+          "row": 23,
+          "net_name": "OPTO_E_3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "4",
+          "col": 12,
+          "row": 24,
+          "net_name": "OPTO_E_4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "5",
+          "col": 12,
+          "row": 25,
+          "net_name": "OPTO_E_5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "6",
+          "col": 12,
+          "row": 26,
+          "net_name": "OPTO_E_6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "7",
+          "col": 12,
+          "row": 27,
+          "net_name": "OPTO_E_7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "8",
+          "col": 12,
+          "row": 28,
+          "net_name": "OPTO_E_8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "9",
+          "col": 12,
+          "row": 29,
+          "net_name": "PWR_GND",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "18",
+          "col": 15,
+          "row": 21,
+          "net_name": "TD_O1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "17",
+          "col": 15,
+          "row": 22,
+          "net_name": "TD_O2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "16",
+          "col": 15,
+          "row": 23,
+          "net_name": "TD_O3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "15",
+          "col": 15,
+          "row": 24,
+          "net_name": "TD_O4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "14",
+          "col": 15,
+          "row": 25,
+          "net_name": "TD_O5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "13",
+          "col": 15,
+          "row": 26,
+          "net_name": "TD_O6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "12",
+          "col": 15,
+          "row": 27,
+          "net_name": "TD_O7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "11",
+          "col": 15,
+          "row": 28,
+          "net_name": "TD_O8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "10",
+          "col": 15,
+          "row": 29,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "J2",
+      "part_id": "B8B-XH-A",
+      "value": "JST-2 (Opto\u2192TD)",
+      "side": "bottom",
+      "orientation_deg": 180,
+      "entry_style": "vertical",
+      "jst_role": "OPTO_DRV",
+      "anchor": {
+        "col": 11,
+        "row": 28
+      },
+      "body_envelope_mm": {
+        "width": 5.8,
+        "length": 22.78,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 10.0748031496063,
+        "col_max": 12.358267716535433,
+        "row_min": 20.015748031496063,
+        "row_max": 28.984251968503937
+      },
+      "solder_clearance_pitches": 1,
+      "solder_color": "yellow",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 11,
+          "row": 28,
+          "net_name": "OPTO_E_8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 11,
+          "row": 27,
+          "net_name": "OPTO_E_7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "3",
+          "col": 11,
+          "row": 26,
+          "net_name": "OPTO_E_6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "4",
+          "col": 11,
+          "row": 25,
+          "net_name": "OPTO_E_5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "5",
+          "col": 11,
+          "row": 24,
+          "net_name": "OPTO_E_4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "6",
+          "col": 11,
+          "row": 23,
+          "net_name": "OPTO_E_3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "7",
+          "col": 11,
+          "row": 22,
+          "net_name": "OPTO_E_2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "8",
+          "col": 11,
+          "row": 21,
+          "net_name": "OPTO_E_1",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "J3",
+      "part_id": "B8B-XH-A",
+      "value": "JST-3 (TD\u2192Coils)",
+      "side": "bottom",
+      "orientation_deg": 0,
+      "entry_style": "vertical",
+      "jst_role": "RELAY_OUT",
+      "anchor": {
+        "col": 16,
+        "row": 21
+      },
+      "body_envelope_mm": {
+        "width": 5.8,
+        "length": 22.78,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 14.641732283464567,
+        "col_max": 16.9251968503937,
+        "row_min": 20.015748031496063,
+        "row_max": 28.984251968503937
+      },
+      "solder_clearance_pitches": 1,
+      "solder_color": "purple",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 16,
+          "row": 21,
+          "net_name": "TD_O1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 16,
+          "row": 22,
+          "net_name": "TD_O2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "3",
+          "col": 16,
+          "row": 23,
+          "net_name": "TD_O3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "4",
+          "col": 16,
+          "row": 24,
+          "net_name": "TD_O4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "5",
+          "col": 16,
+          "row": 25,
+          "net_name": "TD_O5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "6",
+          "col": 16,
+          "row": 26,
+          "net_name": "TD_O6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "7",
+          "col": 16,
+          "row": 27,
+          "net_name": "TD_O7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "8",
+          "col": 16,
+          "row": 28,
+          "net_name": "TD_O8",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB9",
+      "part_id": "KF301-2P",
+      "value": "15V PSU IN",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 15,
+        "row": 32
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 13.779527559055119,
+        "col_max": 16.771653543307085,
+        "row_min": 31.015748031496063,
+        "row_max": 34.98425196850394
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 15,
+          "row": 32,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 15,
+          "row": 34,
+          "net_name": "PWR_GND",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "LED9",
+      "part_id": "2x5mm Red LED",
+      "value": "15V RED CH1",
+      "side": "top",
+      "orientation_deg": 0,
+      "led_color": "red",
+      "anchor": {
+        "col": 20,
+        "row": 2
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 5.0,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 19.6,
+        "col_max": 20.4,
+        "row_min": 1.6,
+        "row_max": 3.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 20,
+          "row": 2,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 20,
+          "row": 3,
+          "net_name": "COIL_P_1",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "K1",
+      "part_id": "HK4100F-DC12V-SHG",
+      "value": "HK4100F-DC12V-SHG",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 20,
+        "row": 4
+      },
+      "body_envelope_mm": {
+        "width": 10.5,
+        "length": 15.5,
+        "height": 11.8
+      },
+      "keepout_box": {
+        "col_min": 19.55,
+        "col_max": 23.45,
+        "row_min": 3.55,
+        "row_max": 9.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "internal_bridges": [
+        [
+          "COM_L",
+          "COM_R"
+        ]
+      ],
+      "pins": [
+        {
+          "pin": "COIL+",
+          "col": 20,
+          "row": 4,
+          "net_name": "COIL_P_1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COIL-",
+          "col": 23,
+          "row": 4,
+          "net_name": "TD_O1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_L",
+          "col": 20,
+          "row": 7,
+          "net_name": "RLY_COM_1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_R",
+          "col": 23,
+          "row": 7,
+          "net_name": "RLY_COM_1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NO",
+          "col": 20,
+          "row": 9,
+          "net_name": "RLY_NO_1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NC",
+          "col": 23,
+          "row": 9,
+          "net_name": "",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB1",
+      "part_id": "KF301-2P",
+      "value": "LOAD CH1 (NO/COM)",
+      "side": "top",
+      "orientation_deg": 180,
+      "anchor": {
+        "col": 33,
+        "row": 4
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 31.228346456692915,
+        "col_max": 34.22047244094488,
+        "row_min": 1.015748031496063,
+        "row_max": 4.984251968503937
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 33,
+          "row": 4,
+          "net_name": "RLY_COM_1",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 33,
+          "row": 2,
+          "net_name": "RLY_NO_1",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "LED10",
+      "part_id": "2x5mm Red LED",
+      "value": "15V RED CH2",
+      "side": "top",
+      "orientation_deg": 0,
+      "led_color": "red",
+      "anchor": {
+        "col": 26,
+        "row": 2
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 5.0,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 25.6,
+        "col_max": 26.4,
+        "row_min": 1.6,
+        "row_max": 3.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 26,
+          "row": 2,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 26,
+          "row": 3,
+          "net_name": "COIL_P_2",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "K2",
+      "part_id": "HK4100F-DC12V-SHG",
+      "value": "HK4100F-DC12V-SHG",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 26,
+        "row": 4
+      },
+      "body_envelope_mm": {
+        "width": 10.5,
+        "length": 15.5,
+        "height": 11.8
+      },
+      "keepout_box": {
+        "col_min": 25.55,
+        "col_max": 29.45,
+        "row_min": 3.55,
+        "row_max": 9.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "internal_bridges": [
+        [
+          "COM_L",
+          "COM_R"
+        ]
+      ],
+      "pins": [
+        {
+          "pin": "COIL+",
+          "col": 26,
+          "row": 4,
+          "net_name": "COIL_P_2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COIL-",
+          "col": 29,
+          "row": 4,
+          "net_name": "TD_O2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_L",
+          "col": 26,
+          "row": 7,
+          "net_name": "RLY_COM_2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_R",
+          "col": 29,
+          "row": 7,
+          "net_name": "RLY_COM_2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NO",
+          "col": 26,
+          "row": 9,
+          "net_name": "RLY_NO_2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NC",
+          "col": 29,
+          "row": 9,
+          "net_name": "",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB2",
+      "part_id": "KF301-2P",
+      "value": "LOAD CH2 (NO/COM)",
+      "side": "top",
+      "orientation_deg": 180,
+      "anchor": {
+        "col": 33,
+        "row": 8
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 31.228346456692915,
+        "col_max": 34.22047244094488,
+        "row_min": 5.015748031496063,
+        "row_max": 8.984251968503937
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 33,
+          "row": 8,
+          "net_name": "RLY_COM_2",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 33,
+          "row": 6,
+          "net_name": "RLY_NO_2",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "LED11",
+      "part_id": "2x5mm Red LED",
+      "value": "15V RED CH3",
+      "side": "top",
+      "orientation_deg": 0,
+      "led_color": "red",
+      "anchor": {
+        "col": 20,
+        "row": 10
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 5.0,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 19.6,
+        "col_max": 20.4,
+        "row_min": 9.6,
+        "row_max": 11.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 20,
+          "row": 10,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 20,
+          "row": 11,
+          "net_name": "COIL_P_3",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "K3",
+      "part_id": "HK4100F-DC12V-SHG",
+      "value": "HK4100F-DC12V-SHG",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 20,
+        "row": 12
+      },
+      "body_envelope_mm": {
+        "width": 10.5,
+        "length": 15.5,
+        "height": 11.8
+      },
+      "keepout_box": {
+        "col_min": 19.55,
+        "col_max": 23.45,
+        "row_min": 11.55,
+        "row_max": 17.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "internal_bridges": [
+        [
+          "COM_L",
+          "COM_R"
+        ]
+      ],
+      "pins": [
+        {
+          "pin": "COIL+",
+          "col": 20,
+          "row": 12,
+          "net_name": "COIL_P_3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COIL-",
+          "col": 23,
+          "row": 12,
+          "net_name": "TD_O3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_L",
+          "col": 20,
+          "row": 15,
+          "net_name": "RLY_COM_3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_R",
+          "col": 23,
+          "row": 15,
+          "net_name": "RLY_COM_3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NO",
+          "col": 20,
+          "row": 17,
+          "net_name": "RLY_NO_3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NC",
+          "col": 23,
+          "row": 17,
+          "net_name": "",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB3",
+      "part_id": "KF301-2P",
+      "value": "LOAD CH3 (NO/COM)",
+      "side": "top",
+      "orientation_deg": 180,
+      "anchor": {
+        "col": 33,
+        "row": 12
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 31.228346456692915,
+        "col_max": 34.22047244094488,
+        "row_min": 9.015748031496063,
+        "row_max": 12.984251968503937
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 33,
+          "row": 12,
+          "net_name": "RLY_COM_3",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 33,
+          "row": 10,
+          "net_name": "RLY_NO_3",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "LED12",
+      "part_id": "2x5mm Red LED",
+      "value": "15V RED CH4",
+      "side": "top",
+      "orientation_deg": 0,
+      "led_color": "red",
+      "anchor": {
+        "col": 26,
+        "row": 10
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 5.0,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 25.6,
+        "col_max": 26.4,
+        "row_min": 9.6,
+        "row_max": 11.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 26,
+          "row": 10,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 26,
+          "row": 11,
+          "net_name": "COIL_P_4",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "K4",
+      "part_id": "HK4100F-DC12V-SHG",
+      "value": "HK4100F-DC12V-SHG",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 26,
+        "row": 12
+      },
+      "body_envelope_mm": {
+        "width": 10.5,
+        "length": 15.5,
+        "height": 11.8
+      },
+      "keepout_box": {
+        "col_min": 25.55,
+        "col_max": 29.45,
+        "row_min": 11.55,
+        "row_max": 17.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "internal_bridges": [
+        [
+          "COM_L",
+          "COM_R"
+        ]
+      ],
+      "pins": [
+        {
+          "pin": "COIL+",
+          "col": 26,
+          "row": 12,
+          "net_name": "COIL_P_4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COIL-",
+          "col": 29,
+          "row": 12,
+          "net_name": "TD_O4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_L",
+          "col": 26,
+          "row": 15,
+          "net_name": "RLY_COM_4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_R",
+          "col": 29,
+          "row": 15,
+          "net_name": "RLY_COM_4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NO",
+          "col": 26,
+          "row": 17,
+          "net_name": "RLY_NO_4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NC",
+          "col": 29,
+          "row": 17,
+          "net_name": "",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB4",
+      "part_id": "KF301-2P",
+      "value": "LOAD CH4 (NO/COM)",
+      "side": "top",
+      "orientation_deg": 180,
+      "anchor": {
+        "col": 33,
+        "row": 16
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 31.228346456692915,
+        "col_max": 34.22047244094488,
+        "row_min": 13.015748031496063,
+        "row_max": 16.984251968503937
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 33,
+          "row": 16,
+          "net_name": "RLY_COM_4",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 33,
+          "row": 14,
+          "net_name": "RLY_NO_4",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "LED13",
+      "part_id": "2x5mm Red LED",
+      "value": "15V RED CH5",
+      "side": "top",
+      "orientation_deg": 0,
+      "led_color": "red",
+      "anchor": {
+        "col": 20,
+        "row": 20
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 5.0,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 19.6,
+        "col_max": 20.4,
+        "row_min": 19.6,
+        "row_max": 21.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 20,
+          "row": 20,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 20,
+          "row": 21,
+          "net_name": "COIL_P_5",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "K5",
+      "part_id": "HK4100F-DC12V-SHG",
+      "value": "HK4100F-DC12V-SHG",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 20,
+        "row": 22
+      },
+      "body_envelope_mm": {
+        "width": 10.5,
+        "length": 15.5,
+        "height": 11.8
+      },
+      "keepout_box": {
+        "col_min": 19.55,
+        "col_max": 23.45,
+        "row_min": 21.55,
+        "row_max": 27.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "internal_bridges": [
+        [
+          "COM_L",
+          "COM_R"
+        ]
+      ],
+      "pins": [
+        {
+          "pin": "COIL+",
+          "col": 20,
+          "row": 22,
+          "net_name": "COIL_P_5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COIL-",
+          "col": 23,
+          "row": 22,
+          "net_name": "TD_O5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_L",
+          "col": 20,
+          "row": 25,
+          "net_name": "RLY_COM_5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_R",
+          "col": 23,
+          "row": 25,
+          "net_name": "RLY_COM_5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NO",
+          "col": 20,
+          "row": 27,
+          "net_name": "RLY_NO_5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NC",
+          "col": 23,
+          "row": 27,
+          "net_name": "",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB5",
+      "part_id": "KF301-2P",
+      "value": "LOAD CH5 (NO/COM)",
+      "side": "top",
+      "orientation_deg": 180,
+      "anchor": {
+        "col": 33,
+        "row": 22
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 31.228346456692915,
+        "col_max": 34.22047244094488,
+        "row_min": 19.015748031496063,
+        "row_max": 22.984251968503937
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 33,
+          "row": 22,
+          "net_name": "RLY_COM_5",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 33,
+          "row": 20,
+          "net_name": "RLY_NO_5",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "LED14",
+      "part_id": "2x5mm Red LED",
+      "value": "15V RED CH6",
+      "side": "top",
+      "orientation_deg": 0,
+      "led_color": "red",
+      "anchor": {
+        "col": 26,
+        "row": 20
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 5.0,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 25.6,
+        "col_max": 26.4,
+        "row_min": 19.6,
+        "row_max": 21.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 26,
+          "row": 20,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 26,
+          "row": 21,
+          "net_name": "COIL_P_6",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "K6",
+      "part_id": "HK4100F-DC12V-SHG",
+      "value": "HK4100F-DC12V-SHG",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 26,
+        "row": 22
+      },
+      "body_envelope_mm": {
+        "width": 10.5,
+        "length": 15.5,
+        "height": 11.8
+      },
+      "keepout_box": {
+        "col_min": 25.55,
+        "col_max": 29.45,
+        "row_min": 21.55,
+        "row_max": 27.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "internal_bridges": [
+        [
+          "COM_L",
+          "COM_R"
+        ]
+      ],
+      "pins": [
+        {
+          "pin": "COIL+",
+          "col": 26,
+          "row": 22,
+          "net_name": "COIL_P_6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COIL-",
+          "col": 29,
+          "row": 22,
+          "net_name": "TD_O6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_L",
+          "col": 26,
+          "row": 25,
+          "net_name": "RLY_COM_6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_R",
+          "col": 29,
+          "row": 25,
+          "net_name": "RLY_COM_6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NO",
+          "col": 26,
+          "row": 27,
+          "net_name": "RLY_NO_6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NC",
+          "col": 29,
+          "row": 27,
+          "net_name": "",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB6",
+      "part_id": "KF301-2P",
+      "value": "LOAD CH6 (NO/COM)",
+      "side": "top",
+      "orientation_deg": 180,
+      "anchor": {
+        "col": 33,
+        "row": 26
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 31.228346456692915,
+        "col_max": 34.22047244094488,
+        "row_min": 23.015748031496063,
+        "row_max": 26.984251968503937
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 33,
+          "row": 26,
+          "net_name": "RLY_COM_6",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 33,
+          "row": 24,
+          "net_name": "RLY_NO_6",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "LED15",
+      "part_id": "2x5mm Red LED",
+      "value": "15V RED CH7",
+      "side": "top",
+      "orientation_deg": 0,
+      "led_color": "red",
+      "anchor": {
+        "col": 20,
+        "row": 28
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 5.0,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 19.6,
+        "col_max": 20.4,
+        "row_min": 27.6,
+        "row_max": 29.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 20,
+          "row": 28,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 20,
+          "row": 29,
+          "net_name": "COIL_P_7",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "K7",
+      "part_id": "HK4100F-DC12V-SHG",
+      "value": "HK4100F-DC12V-SHG",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 20,
+        "row": 30
+      },
+      "body_envelope_mm": {
+        "width": 10.5,
+        "length": 15.5,
+        "height": 11.8
+      },
+      "keepout_box": {
+        "col_min": 19.55,
+        "col_max": 23.45,
+        "row_min": 29.55,
+        "row_max": 35.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "internal_bridges": [
+        [
+          "COM_L",
+          "COM_R"
+        ]
+      ],
+      "pins": [
+        {
+          "pin": "COIL+",
+          "col": 20,
+          "row": 30,
+          "net_name": "COIL_P_7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COIL-",
+          "col": 23,
+          "row": 30,
+          "net_name": "TD_O7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_L",
+          "col": 20,
+          "row": 33,
+          "net_name": "RLY_COM_7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_R",
+          "col": 23,
+          "row": 33,
+          "net_name": "RLY_COM_7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NO",
+          "col": 20,
+          "row": 35,
+          "net_name": "RLY_NO_7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NC",
+          "col": 23,
+          "row": 35,
+          "net_name": "",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB7",
+      "part_id": "KF301-2P",
+      "value": "LOAD CH7 (NO/COM)",
+      "side": "top",
+      "orientation_deg": 180,
+      "anchor": {
+        "col": 33,
+        "row": 30
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 31.228346456692915,
+        "col_max": 34.22047244094488,
+        "row_min": 27.015748031496063,
+        "row_max": 30.984251968503937
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 33,
+          "row": 30,
+          "net_name": "RLY_COM_7",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 33,
+          "row": 28,
+          "net_name": "RLY_NO_7",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "LED16",
+      "part_id": "2x5mm Red LED",
+      "value": "15V RED CH8",
+      "side": "top",
+      "orientation_deg": 0,
+      "led_color": "red",
+      "anchor": {
+        "col": 26,
+        "row": 28
+      },
+      "body_envelope_mm": {
+        "width": 2.5,
+        "length": 5.0,
+        "height": 7.0
+      },
+      "keepout_box": {
+        "col_min": 25.6,
+        "col_max": 26.4,
+        "row_min": 27.6,
+        "row_max": 29.4
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "red",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 26,
+          "row": 28,
+          "net_name": "PWR_15V",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 26,
+          "row": 29,
+          "net_name": "COIL_P_8",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "K8",
+      "part_id": "HK4100F-DC12V-SHG",
+      "value": "HK4100F-DC12V-SHG",
+      "side": "top",
+      "orientation_deg": 0,
+      "anchor": {
+        "col": 26,
+        "row": 30
+      },
+      "body_envelope_mm": {
+        "width": 10.5,
+        "length": 15.5,
+        "height": 11.8
+      },
+      "keepout_box": {
+        "col_min": 25.55,
+        "col_max": 29.45,
+        "row_min": 29.55,
+        "row_max": 35.45
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "internal_bridges": [
+        [
+          "COM_L",
+          "COM_R"
+        ]
+      ],
+      "pins": [
+        {
+          "pin": "COIL+",
+          "col": 26,
+          "row": 30,
+          "net_name": "COIL_P_8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COIL-",
+          "col": 29,
+          "row": 30,
+          "net_name": "TD_O8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_L",
+          "col": 26,
+          "row": 33,
+          "net_name": "RLY_COM_8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "COM_R",
+          "col": 29,
+          "row": 33,
+          "net_name": "RLY_COM_8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NO",
+          "col": 26,
+          "row": 35,
+          "net_name": "RLY_NO_8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "NC",
+          "col": 29,
+          "row": 35,
+          "net_name": "",
+          "domain": "DOM-02"
+        }
+      ]
+    },
+    {
+      "ref": "TB8",
+      "part_id": "KF301-2P",
+      "value": "LOAD CH8 (NO/COM)",
+      "side": "top",
+      "orientation_deg": 180,
+      "anchor": {
+        "col": 33,
+        "row": 34
+      },
+      "body_envelope_mm": {
+        "width": 7.6,
+        "length": 10.08,
+        "height": 10.0
+      },
+      "keepout_box": {
+        "col_min": 31.228346456692915,
+        "col_max": 34.22047244094488,
+        "row_min": 31.015748031496063,
+        "row_max": 34.98425196850394
+      },
+      "solder_clearance_pitches": 0,
+      "solder_color": "silver",
+      "pins": [
+        {
+          "pin": "1",
+          "col": 33,
+          "row": 34,
+          "net_name": "RLY_COM_8",
+          "domain": "DOM-02"
+        },
+        {
+          "pin": "2",
+          "col": 33,
+          "row": 32,
+          "net_name": "RLY_NO_8",
+          "domain": "DOM-02"
+        }
+      ]
+    }
+  ],
+  "isolation_zones": [
+    {
+      "id": "IZ-01",
+      "barrier_id": "ISO-01",
+      "domains_separated": [
+        "DOM-01",
+        "DOM-02"
+      ],
+      "keepout_box": {
+        "col_min": 10.25,
+        "col_max": 10.75,
+        "row_min": 1.0,
+        "row_max": 36.0
+      },
+      "measured_creepage_mm": 7.62,
+      "l0_min_creepage_mm": 5.0,
+      "label": "GALVANIC MOAT (DB2 | DB3)"
+    }
+  ],
+  "routes": [
+    {
+      "id": "RTE-001",
+      "net_name": "LOGIC_GND",
+      "domain": "DOM-01",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "power",
+      "solder_color": "blue",
+      "from_ref_pin": "H1.9",
+      "to_ref_pin": "RN2.1",
+      "waypoints": [
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "RTE-002",
+      "net_name": "LOGIC_GND",
+      "domain": "DOM-01",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "power",
+      "solder_color": "blue",
+      "from_ref_pin": "RN2.1",
+      "to_ref_pin": "RN1.1",
+      "waypoints": [
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "RTE-003",
+      "net_name": "OPTO_K_1",
+      "domain": "DOM-01",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 3.45,
+      "from_ref_pin": "RN1.2",
+      "to_ref_pin": "U1.2",
+      "waypoints": [
+        [
+          5,
+          21
+        ],
+        [
+          8,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "RTE-004",
+      "net_name": "OPTO_K_2",
+      "domain": "DOM-01",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 3.9,
+      "from_ref_pin": "RN1.3",
+      "to_ref_pin": "U1.4",
+      "waypoints": [
+        [
+          5,
+          22
+        ],
+        [
+          8,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "RTE-005",
+      "net_name": "OPTO_K_3",
+      "domain": "DOM-01",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 4.35,
+      "from_ref_pin": "RN1.4",
+      "to_ref_pin": "U1.6",
+      "waypoints": [
+        [
+          5,
+          23
+        ],
+        [
+          8,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "RTE-006",
+      "net_name": "OPTO_K_4",
+      "domain": "DOM-01",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 3.0,
+      "from_ref_pin": "RN1.5",
+      "to_ref_pin": "U1.8",
+      "waypoints": [
+        [
+          5,
+          24
+        ],
+        [
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "RTE-007",
+      "net_name": "OPTO_K_5",
+      "domain": "DOM-01",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 3.45,
+      "from_ref_pin": "RN1.6",
+      "to_ref_pin": "U2.2",
+      "waypoints": [
+        [
+          5,
+          25
+        ],
+        [
+          8,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "RTE-008",
+      "net_name": "OPTO_K_6",
+      "domain": "DOM-01",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 3.9,
+      "from_ref_pin": "RN1.7",
+      "to_ref_pin": "U2.4",
+      "waypoints": [
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "RTE-009",
+      "net_name": "OPTO_K_7",
+      "domain": "DOM-01",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 4.35,
+      "from_ref_pin": "RN1.8",
+      "to_ref_pin": "U2.6",
+      "waypoints": [
+        [
+          5,
+          27
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "RTE-010",
+      "net_name": "OPTO_K_8",
+      "domain": "DOM-01",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 3.0,
+      "from_ref_pin": "RN1.9",
+      "to_ref_pin": "U2.8",
+      "waypoints": [
+        [
+          5,
+          28
+        ],
+        [
+          8,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "RTE-011",
+      "net_name": "GPIO_1",
+      "domain": "DOM-01",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 11032055,
+      "wire_arch_mm": 8.55,
+      "from_ref_pin": "J1.8",
+      "to_ref_pin": "U1.1",
+      "waypoints": [
+        [
+          2,
+          3
+        ],
+        [
+          8,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "RTE-012",
+      "net_name": "GPIO_2",
+      "domain": "DOM-01",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 9.1,
+      "from_ref_pin": "J1.7",
+      "to_ref_pin": "U1.3",
+      "waypoints": [
+        [
+          2,
+          4
+        ],
+        [
+          8,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "RTE-013",
+      "net_name": "GPIO_3",
+      "domain": "DOM-01",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 2278750,
+      "wire_arch_mm": 9.65,
+      "from_ref_pin": "J1.6",
+      "to_ref_pin": "U1.5",
+      "waypoints": [
+        [
+          2,
+          5
+        ],
+        [
+          8,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "RTE-014",
+      "net_name": "GPIO_4",
+      "domain": "DOM-01",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 16436245,
+      "wire_arch_mm": 8.0,
+      "from_ref_pin": "J1.5",
+      "to_ref_pin": "U1.7",
+      "waypoints": [
+        [
+          2,
+          6
+        ],
+        [
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "RTE-015",
+      "net_name": "GPIO_5",
+      "domain": "DOM-01",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 8.55,
+      "from_ref_pin": "J1.4",
+      "to_ref_pin": "U2.1",
+      "waypoints": [
+        [
+          2,
+          7
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "RTE-016",
+      "net_name": "GPIO_6",
+      "domain": "DOM-01",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 9.1,
+      "from_ref_pin": "J1.3",
+      "to_ref_pin": "U2.3",
+      "waypoints": [
+        [
+          2,
+          8
+        ],
+        [
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "RTE-017",
+      "net_name": "GPIO_7",
+      "domain": "DOM-01",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 14870768,
+      "wire_arch_mm": 9.65,
+      "from_ref_pin": "J1.2",
+      "to_ref_pin": "U2.5",
+      "waypoints": [
+        [
+          2,
+          9
+        ],
+        [
+          8,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "RTE-018",
+      "net_name": "GPIO_8",
+      "domain": "DOM-01",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 11032055,
+      "wire_arch_mm": 8.0,
+      "from_ref_pin": "J1.1",
+      "to_ref_pin": "U2.7",
+      "waypoints": [
+        [
+          2,
+          10
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "RTE-019",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "RTE-020",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          13,
+          2
+        ],
+        [
+          14,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "RTE-021",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "RTE-022",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          13,
+          6
+        ],
+        [
+          14,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "RTE-023",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "RTE-024",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "RTE-025",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "RTE-026",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "RTE-027",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          13,
+          17
+        ],
+        [
+          14,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "RTE-028",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          16,
+          4
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          18,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "RTE-029",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 3.5,
+      "waypoints": [
+        [
+          18,
+          16
+        ],
+        [
+          18,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "RTE-030",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "from_ref_pin": "U3.10",
+      "to_ref_pin": "TB9.1",
+      "waypoints": [
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "RTE-031",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          16,
+          32
+        ],
+        [
+          17,
+          32
+        ],
+        [
+          18,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "RTE-032",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          18,
+          3
+        ],
+        [
+          19,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "RTE-033",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          21,
+          2
+        ],
+        [
+          22,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "RTE-034",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          24,
+          2
+        ],
+        [
+          25,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "RTE-035",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          18,
+          10
+        ],
+        [
+          19,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "RTE-036",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          21,
+          10
+        ],
+        [
+          22,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "RTE-037",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          24,
+          10
+        ],
+        [
+          25,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "RTE-038",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          18,
+          21
+        ],
+        [
+          19,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "RTE-039",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          21,
+          20
+        ],
+        [
+          22,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "RTE-040",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          24,
+          20
+        ],
+        [
+          25,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "RTE-041",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "RTE-042",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "RTE-043",
+      "net_name": "PWR_15V",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "yellow",
+      "waypoints": [
+        [
+          24,
+          28
+        ],
+        [
+          25,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "RTE-044",
+      "net_name": "COIL_P_1",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "logic",
+      "solder_color": "red",
+      "from_ref_pin": "LED9.2",
+      "to_ref_pin": "K1.COIL+",
+      "waypoints": [
+        [
+          20,
+          3
+        ],
+        [
+          20,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "RTE-045",
+      "net_name": "COIL_P_2",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "logic",
+      "solder_color": "red",
+      "from_ref_pin": "LED10.2",
+      "to_ref_pin": "K2.COIL+",
+      "waypoints": [
+        [
+          26,
+          3
+        ],
+        [
+          26,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "RTE-046",
+      "net_name": "COIL_P_3",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "logic",
+      "solder_color": "red",
+      "from_ref_pin": "LED11.2",
+      "to_ref_pin": "K3.COIL+",
+      "waypoints": [
+        [
+          20,
+          11
+        ],
+        [
+          20,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "RTE-047",
+      "net_name": "COIL_P_4",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "logic",
+      "solder_color": "red",
+      "from_ref_pin": "LED12.2",
+      "to_ref_pin": "K4.COIL+",
+      "waypoints": [
+        [
+          26,
+          11
+        ],
+        [
+          26,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "RTE-048",
+      "net_name": "COIL_P_5",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "logic",
+      "solder_color": "red",
+      "from_ref_pin": "LED13.2",
+      "to_ref_pin": "K5.COIL+",
+      "waypoints": [
+        [
+          20,
+          21
+        ],
+        [
+          20,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "RTE-049",
+      "net_name": "COIL_P_6",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "logic",
+      "solder_color": "red",
+      "from_ref_pin": "LED14.2",
+      "to_ref_pin": "K6.COIL+",
+      "waypoints": [
+        [
+          26,
+          21
+        ],
+        [
+          26,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "RTE-050",
+      "net_name": "COIL_P_7",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "logic",
+      "solder_color": "red",
+      "from_ref_pin": "LED15.2",
+      "to_ref_pin": "K7.COIL+",
+      "waypoints": [
+        [
+          20,
+          29
+        ],
+        [
+          20,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "RTE-051",
+      "net_name": "COIL_P_8",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "logic",
+      "solder_color": "red",
+      "from_ref_pin": "LED16.2",
+      "to_ref_pin": "K8.COIL+",
+      "waypoints": [
+        [
+          26,
+          29
+        ],
+        [
+          26,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "RTE-052",
+      "net_name": "PWR_GND",
+      "domain": "DOM-02",
+      "medium": "solder_track_bottom",
+      "side": "bottom",
+      "solder_class": "relay12v",
+      "solder_color": "silver",
+      "from_ref_pin": "U3.9",
+      "to_ref_pin": "TB9.2",
+      "waypoints": [
+        [
+          13,
+          29
+        ],
+        [
+          13,
+          34
+        ],
+        [
+          14,
+          34
+        ]
+      ]
+    },
+    {
+      "id": "RTE-053",
+      "net_name": "OPTO_E_1",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 16436245,
+      "wire_arch_mm": 8.1,
+      "from_ref_pin": "U1.15",
+      "to_ref_pin": "J2.8",
+      "waypoints": [
+        [
+          13,
+          3
+        ],
+        [
+          11,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "RTE-054",
+      "net_name": "OPTO_E_2",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 8.6,
+      "from_ref_pin": "U1.13",
+      "to_ref_pin": "J2.7",
+      "waypoints": [
+        [
+          13,
+          5
+        ],
+        [
+          11,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "RTE-055",
+      "net_name": "OPTO_E_3",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 9.1,
+      "from_ref_pin": "U1.11",
+      "to_ref_pin": "J2.6",
+      "waypoints": [
+        [
+          13,
+          7
+        ],
+        [
+          11,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "RTE-056",
+      "net_name": "OPTO_E_4",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 11032055,
+      "wire_arch_mm": 7.6,
+      "from_ref_pin": "U1.9",
+      "to_ref_pin": "J2.5",
+      "waypoints": [
+        [
+          13,
+          9
+        ],
+        [
+          11,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "RTE-057",
+      "net_name": "OPTO_E_5",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 8.1,
+      "from_ref_pin": "U2.15",
+      "to_ref_pin": "J2.4",
+      "waypoints": [
+        [
+          13,
+          12
+        ],
+        [
+          11,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "RTE-058",
+      "net_name": "OPTO_E_6",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 2278750,
+      "wire_arch_mm": 8.6,
+      "from_ref_pin": "U2.13",
+      "to_ref_pin": "J2.3",
+      "waypoints": [
+        [
+          13,
+          14
+        ],
+        [
+          11,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "RTE-059",
+      "net_name": "OPTO_E_7",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 14870768,
+      "wire_arch_mm": 9.1,
+      "from_ref_pin": "U2.11",
+      "to_ref_pin": "J2.2",
+      "waypoints": [
+        [
+          13,
+          16
+        ],
+        [
+          11,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "RTE-060",
+      "net_name": "OPTO_E_8",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 16436245,
+      "wire_arch_mm": 7.6,
+      "from_ref_pin": "U2.9",
+      "to_ref_pin": "J2.1",
+      "waypoints": [
+        [
+          13,
+          18
+        ],
+        [
+          11,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "RTE-061",
+      "net_name": "TD_O1",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 2278750,
+      "wire_arch_mm": 8.9,
+      "from_ref_pin": "J3.1",
+      "to_ref_pin": "K1.COIL-",
+      "waypoints": [
+        [
+          16,
+          21
+        ],
+        [
+          24,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "RTE-062",
+      "net_name": "TD_O2",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 3718648,
+      "wire_arch_mm": 9.4,
+      "from_ref_pin": "J3.2",
+      "to_ref_pin": "K2.COIL-",
+      "waypoints": [
+        [
+          16,
+          22
+        ],
+        [
+          30,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "RTE-063",
+      "net_name": "TD_O3",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 11032055,
+      "wire_arch_mm": 9.9,
+      "from_ref_pin": "J3.3",
+      "to_ref_pin": "K3.COIL-",
+      "waypoints": [
+        [
+          16,
+          23
+        ],
+        [
+          24,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "RTE-064",
+      "net_name": "TD_O4",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 16436245,
+      "wire_arch_mm": 8.4,
+      "from_ref_pin": "J3.4",
+      "to_ref_pin": "K4.COIL-",
+      "waypoints": [
+        [
+          16,
+          24
+        ],
+        [
+          30,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "RTE-065",
+      "net_name": "TD_O5",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 8.9,
+      "from_ref_pin": "J3.5",
+      "to_ref_pin": "K5.COIL-",
+      "waypoints": [
+        [
+          16,
+          25
+        ],
+        [
+          24,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "RTE-066",
+      "net_name": "TD_O6",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 9.4,
+      "from_ref_pin": "J3.6",
+      "to_ref_pin": "K6.COIL-",
+      "waypoints": [
+        [
+          16,
+          26
+        ],
+        [
+          30,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "RTE-067",
+      "net_name": "TD_O7",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 14870768,
+      "wire_arch_mm": 9.9,
+      "from_ref_pin": "J3.7",
+      "to_ref_pin": "K7.COIL-",
+      "waypoints": [
+        [
+          16,
+          27
+        ],
+        [
+          24,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "RTE-068",
+      "net_name": "TD_O8",
+      "domain": "DOM-02",
+      "medium": "jst_xh_harness",
+      "side": "bottom",
+      "wire_color": 2278750,
+      "wire_arch_mm": 8.4,
+      "from_ref_pin": "J3.8",
+      "to_ref_pin": "K8.COIL-",
+      "waypoints": [
+        [
+          16,
+          28
+        ],
+        [
+          30,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "RTE-069",
+      "net_name": "RLY_NO_1",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 4.8,
+      "from_ref_pin": "K1.NO",
+      "to_ref_pin": "TB1.2",
+      "waypoints": [
+        [
+          21,
+          9
+        ],
+        [
+          31,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "RTE-070",
+      "net_name": "RLY_COM_1",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 5.6,
+      "from_ref_pin": "K1.COM_R",
+      "to_ref_pin": "TB1.1",
+      "waypoints": [
+        [
+          24,
+          7
+        ],
+        [
+          31,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "RTE-071",
+      "net_name": "RLY_NO_2",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 2.8,
+      "from_ref_pin": "K2.NO",
+      "to_ref_pin": "TB2.2",
+      "waypoints": [
+        [
+          27,
+          9
+        ],
+        [
+          31,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "RTE-072",
+      "net_name": "RLY_COM_2",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 3.4,
+      "from_ref_pin": "K2.COM_R",
+      "to_ref_pin": "TB2.1",
+      "waypoints": [
+        [
+          30,
+          7
+        ],
+        [
+          31,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "RTE-073",
+      "net_name": "RLY_NO_3",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 4.8,
+      "from_ref_pin": "K3.NO",
+      "to_ref_pin": "TB3.2",
+      "waypoints": [
+        [
+          21,
+          17
+        ],
+        [
+          31,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "RTE-074",
+      "net_name": "RLY_COM_3",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 5.6,
+      "from_ref_pin": "K3.COM_R",
+      "to_ref_pin": "TB3.1",
+      "waypoints": [
+        [
+          24,
+          15
+        ],
+        [
+          31,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "RTE-075",
+      "net_name": "RLY_NO_4",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 2.8,
+      "from_ref_pin": "K4.NO",
+      "to_ref_pin": "TB4.2",
+      "waypoints": [
+        [
+          27,
+          17
+        ],
+        [
+          31,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "RTE-076",
+      "net_name": "RLY_COM_4",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 3.4,
+      "from_ref_pin": "K4.COM_R",
+      "to_ref_pin": "TB4.1",
+      "waypoints": [
+        [
+          30,
+          15
+        ],
+        [
+          31,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "RTE-077",
+      "net_name": "RLY_NO_5",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 4.8,
+      "from_ref_pin": "K5.NO",
+      "to_ref_pin": "TB5.2",
+      "waypoints": [
+        [
+          21,
+          27
+        ],
+        [
+          31,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "RTE-078",
+      "net_name": "RLY_COM_5",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 5.6,
+      "from_ref_pin": "K5.COM_R",
+      "to_ref_pin": "TB5.1",
+      "waypoints": [
+        [
+          24,
+          25
+        ],
+        [
+          31,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "RTE-079",
+      "net_name": "RLY_NO_6",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 2.8,
+      "from_ref_pin": "K6.NO",
+      "to_ref_pin": "TB6.2",
+      "waypoints": [
+        [
+          27,
+          27
+        ],
+        [
+          31,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "RTE-080",
+      "net_name": "RLY_COM_6",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 3.4,
+      "from_ref_pin": "K6.COM_R",
+      "to_ref_pin": "TB6.1",
+      "waypoints": [
+        [
+          30,
+          25
+        ],
+        [
+          31,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "RTE-081",
+      "net_name": "RLY_NO_7",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 4.8,
+      "from_ref_pin": "K7.NO",
+      "to_ref_pin": "TB7.2",
+      "waypoints": [
+        [
+          21,
+          35
+        ],
+        [
+          31,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "RTE-082",
+      "net_name": "RLY_COM_7",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 5.6,
+      "from_ref_pin": "K7.COM_R",
+      "to_ref_pin": "TB7.1",
+      "waypoints": [
+        [
+          24,
+          33
+        ],
+        [
+          31,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "RTE-083",
+      "net_name": "RLY_NO_8",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 15680580,
+      "wire_arch_mm": 2.8,
+      "from_ref_pin": "K8.NO",
+      "to_ref_pin": "TB8.2",
+      "waypoints": [
+        [
+          27,
+          35
+        ],
+        [
+          31,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "RTE-084",
+      "net_name": "RLY_COM_8",
+      "domain": "DOM-02",
+      "medium": "insulated_wire",
+      "side": "bottom",
+      "wire_color": 16347926,
+      "wire_arch_mm": 3.4,
+      "from_ref_pin": "K8.COM_R",
+      "to_ref_pin": "TB8.1",
+      "waypoints": [
+        [
+          30,
+          33
+        ],
+        [
+          31,
+          34
+        ]
+      ]
+    }
+  ]
+}
