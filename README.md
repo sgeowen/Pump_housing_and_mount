@@ -1,20 +1,28 @@
-# Pump Housing & Mount — 10-Unit 3D CAD Pro
+# Pump Housing & Mount — 10-Unit 3D CAD
 
-Interactive 3D CAD viewer, 1D hydraulic simulator, spatial clash analyzer, 2D parametric engineering drawings studio (SVG / DXF / 1:1 PDF / Cut-List CSV), and live BOM tracker for the **ELDON MAS0504021R1021 (RAL 1021 Safety Yellow)** 10-unit peristaltic pump manifold — and its upcoming **41×41 mm Unistrut brick wall mount & chain-suspended barrel assembly**.
+Interactive **mobile-first 3D CAD viewer** and **Ferracut-ready laser-cut DXF pack** for the **ELDON MAS0504021R1021 (RAL 1021 Safety Yellow, 500 × 400 × 210 mm)** 10-unit peristaltic pump & DN25 PVC column rig.
 
-- **[Launch 3D CAD Viewer (`pump-housing-cad.html`)](https://sgeowen.github.io/Pump_housing_and_mount/pump-housing-cad.html)**
-- **Works everywhere:** `pump-housing-cad.html` is bundled as a self-contained single HTML file from the modular `src/` codebase — it opens directly on GitHub Pages **and** via local double-click (`file://`) with no build tools or local server required.
+- **[Launch Core CAD Viewer (`core-cad.html`) — Recommended](https://sgeowen.github.io/Pump_housing_and_mount/core-cad.html)**
+- **[Ferracut Laser-Cut DXFs (`cad/ferracut/`)](cad/ferracut/)** — 1:1 mm, single `CUT` layer, closed R12 polylines, no bends
+- **[Launch Full Legacy CAD Pro (`pump-housing-cad.html`)](https://sgeowen.github.io/Pump_housing_and_mount/pump-housing-cad.html)** — includes 1D hydraulic simulator & 2D SVG drawings studio
 - **Units:** Strict metric (`1 Three.js unit = 1 mm`)
 
 ---
 
-## Key Features
+## Core Design (`core-cad.html`)
 
-- **3D Mechanical CAD Assembly:** ELDON MAS0504021R1021 (`500 × 400 × 210 mm`, IP66 RAL 1021), galvanized backplate (`350 × 470 × 2 mm`), 3× TS35 DIN rails, nested rectangular PVC downpipe decks, 20× Kamoer NKP-DA-S10B peristaltic pumps, 10× DN25 pressure PVC float wells with tool-free M6 calibration stacks, 90× Rail 3 lever clips, bottom gland bulkhead, rear 3-sub-loom wire harness, and wall-mounted 90° mini ratchet.
-- **4 Parametric Barb Piping Architectures:** `Up Left / Down Right`, `Rear Chase`, `Thru-Deck`, and `5L / 5R Side Risers`, switchable between `3×5 mm Silicone` and `4×2.5 mm PU` tubing with real-time spatial-hash clash & clearance checking.
-- **1D Hydraulic Flow Simulator:** Darcy–Weisbach + barb K-loss solver with animated DN25 water levels, float switch trips, flow-sensor LEDs, fault injection, and pressure/velocity heatmaps.
-- **Parametric 2D Engineering Drawings Studio:** Live-synced SVG, DXF, Cut-List CSV, and 1:1 printable PDF templates across 4 sheets (General Assembly, 1:1 Backplate Drill, 1:1 Decks & Gland, Barb Cut-List & Schematic).
-- **Interactive BOM Tracker:** Live 26-line Bill of Materials with local checklist persistence, search, CSV export, and click-to-focus 3D camera beacon.
+- **Independent Flat Laser-Cut Plates (No Bends, No Pump/PVC DIN Rails):**
+  - **Lower Pump Deck (`×1`):** `320 × 150 × 3 mm` flat plate mounted on 3× direct backplate L-brackets (`20×` Kamoer NKP-DA-S10B pumps, `M3×16` bolts & Nylocs). No tie-rod holes.
+  - **Upper PVC Double-Collar Stack (`×2`):** Two identical `320 × 150 × 3 mm` flat plates joined **only to each other** by 4× short M6 threaded tie-rods (`16×` washers & Nyloc nuts) to keep all 10× DN25 PVC wells rigid.
+  - **Top Rail 3 Only:** Single `TS35×7.5` DIN rail kept for wiring terminal lever clips (90 conductors).
+- **Mobile-First UX:** Thumb-zone bottom dock (`Controls`, `Parts`, `Views`, `DXF`, `BOM`), slide-up sheets, one-tap **`Yellow Box`** & **`Backplate`** quick-hide toggles, **25 individual component Hide/X-Ray toggles**, and **0–100% exploded view** slider.
+- **3D Tubing Routing & Clash Checker:** 4 architectures (`Up L / Down R`, `Rear Chase`, `5L / 5R Risers`, `Thru-Plate`), `3×5 Silicone` / `4×2.5 PU`, unit isolation (`U1–U10`), and live clearance/clash HUD.
+- **Ferracut-Ready DXF Pack ([`cad/ferracut/`](cad/ferracut/)):**
+  - `pump_plate_320x150.dxf` (`qty 1` — 60 holes)
+  - `pvc_column_plate_320x150.dxf` (`qty 2` — 24 holes, includes 4× Ø6.5 M6 tie-rod holes)
+  - `gland_bulkhead_294x86.dxf` (`qty 1`, optional)
+  - `float_u_plate_45x25.dxf` (`qty 10`, optional — fixed CW U-slot arc)
+  - Regenerate anytime with `node scripts/export-ferracut-dxf.mjs`.
 
 ---
 
