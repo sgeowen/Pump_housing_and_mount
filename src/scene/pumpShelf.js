@@ -10,46 +10,39 @@ import {
 } from '../three/geometry.js';
 import { makeGreenClipAndBracket } from './enclosure.js';
 
+export function getTieRodPositions() {
+  const zRear = getPlateRearZ();
+  return [
+    { id: 'TR1', x: -M.tieRodX, z: zRear + M.tieRodZRear,  lz: M.tieRodZRear },
+    { id: 'TR2', x:  M.tieRodX, z: zRear + M.tieRodZRear,  lz: M.tieRodZRear },
+    { id: 'TR3', x: -M.tieRodX, z: zRear + M.tieRodZFront, lz: M.tieRodZFront },
+    { id: 'TR4', x:  M.tieRodX, z: zRear + M.tieRodZFront, lz: M.tieRodZFront }
+  ];
+}
+
 export function makeNestedDownpipeDeck(widthX, yBottom, zRear) {
   const grp = new THREE.Group();
-  const h = M.downpipeH, t = 2.0;
+  const t = M.plateT;
 
-  const mat = ctx.mats.pvcDownpipe.clone();
+  const mat = ctx.mats.stainless.clone();
   mat.clippingPlanes = ctx.clipPlanes;
   if (state.deckXray) {
     mat.transparent = true; mat.opacity = 0.28; mat.depthWrite = false;
   }
 
-  const rTop = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.downpipeRearZ), mat);
-  rTop.position.set(0, yBottom + h - t / 2, zRear + M.downpipeRearZ / 2);
-  const rBot = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.downpipeRearZ), mat);
-  rBot.position.set(0, yBottom + t / 2, zRear + M.downpipeRearZ / 2);
-  const rBack = new THREE.Mesh(new THREE.BoxGeometry(widthX, h, t), mat);
-  rBack.position.set(0, yBottom + h / 2, zRear + t / 2);
-  const rMid = new THREE.Mesh(new THREE.BoxGeometry(widthX, h - 2 * t, t), mat);
-  rMid.position.set(0, yBottom + h / 2, zRear + M.downpipeRearZ - t / 2);
-  grp.add(rTop, rBot, rBack, rMid);
+  // Flat laser-cut plate (no bends — Ferracut-ready 5005 Aluminium or Mild Steel)
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.plateD), mat);
+  plate.position.set(0, yBottom + t / 2, zRear + M.plateD / 2);
+  addEdges(plate, 0x334155, 0.45);
+  grp.add(plate);
 
-  const zFrontStart = zRear + M.downpipeRearZ - M.downpipeOverlap;
-  const zFrontEnd = zRear + M.downpipeTotalZ;
-  const fTop = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.downpipeFrontCutZ), mat);
-  fTop.position.set(0, yBottom + h + t * 0.55, zFrontStart + M.downpipeFrontCutZ / 2);
-  const fBot = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.downpipeFrontCutZ), mat);
-  fBot.position.set(0, yBottom - t * 0.55, zFrontStart + M.downpipeFrontCutZ / 2);
-  const fFace = new THREE.Mesh(new THREE.BoxGeometry(widthX, h + 2.2 * t, t), mat);
-  fFace.position.set(0, yBottom + h / 2, zFrontEnd - t / 2);
-  addEdges(fFace, 0x64748b, 0.35);
-  grp.add(fTop, fBot, fFace);
-
-  const seam = new THREE.Mesh(new THREE.BoxGeometry(widthX, 1.2, 2.5), ctx.mats.pvcBlueWeld);
-  seam.position.set(0, yBottom + h + t * 1.15, zFrontStart + 1.0);
-  grp.add(seam);
-
-  const boltGeo = new THREE.CylinderGeometry(2.2, 2.2, 2.5, 10);
-  [-widthX * 0.38, -widthX * 0.13, widthX * 0.13, widthX * 0.38].forEach((bx) => {
-    const b = new THREE.Mesh(boltGeo, ctx.mats.chrome);
-    b.position.set(bx, yBottom + h + t * 1.5, zFrontStart + M.downpipeOverlap / 2);
-    grp.add(b);
+  // Visual markers for the 4x Ø6.5 mm M6 tie-rod holes
+  const holeRingGeo = new THREE.RingGeometry(M.tieRodHoleD / 2, M.tieRodHoleD / 2 + 1.2, 20);
+  holeRingGeo.rotateX(-Math.PI / 2);
+  getTieRodPositions().forEach((tr) => {
+    const rTop = new THREE.Mesh(holeRingGeo, ctx.mats.darkSteel);
+    rTop.position.set(tr.x, yBottom + t + 0.08, tr.z);
+    grp.add(rTop);
   });
 
   setShadowFlags(grp, !state.deckXray, true);
@@ -147,7 +140,7 @@ export function buildPumpShelf() {
   flangeGeo.rotateX(-Math.PI / 2);
 
   const mapping = getPumpUnitMapping();
-  const boltGeo = new THREE.CylinderGeometry(1.5, 1.5, 65.0, 10);
+  const boltGeo = new THREE.CylinderGeometry(1.5, 1.5, 16.0, 10);
   const nylocGeo = createHexGeometry(5.5, 3.2, 1.5);
   const motorGeo = new THREE.CylinderGeometry(M.motorDia / 2, M.motorDia / 2, M.motorH, 24);
   const labelGeo = new THREE.CylinderGeometry(M.motorDia / 2 + 0.16, M.motorDia / 2 + 0.16, 22.0, 24, 1, true);
@@ -218,16 +211,16 @@ export function buildPumpShelf() {
     unitGrp.add(rotor);
     ctx.pumpRotors.push({ mesh: rotor, unitIdx: p.unitIdx, role: p.role });
 
-    // Through-bolts + Washers + Nylocs (threaded bump texture!)
+    // Short M3×16 through-bolts + Washers + Nylocs on flat 3 mm plate
     [-24.25, 24.25].forEach((bx) => {
       const bolt = new THREE.Mesh(boltGeo, ctx.mats.threadedSteel);
-      bolt.position.set(bx, 27.0, 0);
+      bolt.position.set(bx, 1.5, 0);
       const wash = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 0.8, 12), ctx.mats.stainless);
-      wash.position.set(bx, M.downpipeH + 1.8, 0);
+      wash.position.set(bx, M.plateT + 0.4, 0);
       const nut = new THREE.Mesh(nylocGeo, ctx.mats.chrome);
-      nut.position.set(bx, M.downpipeH + 2.2, 0);
+      nut.position.set(bx, M.plateT + 0.8, 0);
       const ring = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 1.3, 12), ctx.mats.nylocBlue);
-      ring.position.set(bx, M.downpipeH + 5.8, 0);
+      ring.position.set(bx, M.plateT + 4.4, 0);
       unitGrp.add(bolt, wash, nut, ring);
     });
 

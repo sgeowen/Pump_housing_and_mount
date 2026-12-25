@@ -9,7 +9,14 @@ export const BEACON_DUR = 2.0;
 export const M = {
   units: 10,
   pumpCols: 5, pumpRows: 4, pumpPitchX: 58.0, pumpPitchZ: 34.0,
-  pumpDeckW: 298.0,
+  pumpDeckW: 320.0,
+  plateW: 320.0,
+  plateD: 150.0,
+  plateT: 3.0,
+  tieRodX: 148.0,
+  tieRodZRear: 12.0,
+  tieRodZFront: 138.0,
+  tieRodHoleD: 6.5,
   pvcCols: 4, pvcRows: 3, pvcPitchX: 64.0, pvcPitchZ: 48.0,
   encW: 400.0, encH: 500.0, encD: 210.0, wallT: 1.5,
   galvW: 350.0, galvH: 470.0, galvT: 2.0, galvFrontZ: 17.0,
@@ -26,7 +33,7 @@ export const M = {
   glandW: 294.0, glandD: 86.0, glandCenterZ: 106.0,
   toolWallX: 189.0, toolWallY: 305.0, toolWallZ: 176.0
 };
-M.downpipeTotalZ = M.downpipeRearZ + M.downpipeFrontCutZ - M.downpipeOverlap; // 150.0 mm
+M.downpipeTotalZ = M.plateD; // 150.0 mm (flat laser-cut plate depth)
 
 export const UNIT_COLORS = [
   0x06b6d4, 0x10b981, 0xf59e0b, 0xec4899, 0x3b82f6,

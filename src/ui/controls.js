@@ -20,6 +20,7 @@ import {
 import {
   buildDrawingSvg,
   generateDxfForSheet,
+  generateLaserDxf,
   generateCutListCsv,
   downloadFile,
   renderActiveDrawing
@@ -219,6 +220,12 @@ export function bindUI() {
   document.getElementById('btn-drw-zout').addEventListener('click', () => { state.drwZoom = Math.max(0.5, state.drwZoom - 0.2); renderActiveDrawing(); });
   document.getElementById('btn-drw-zrst').addEventListener('click', () => { state.drwZoom = 1.0; renderActiveDrawing(); });
 
+  document.getElementById('btn-dl-dxf-pump').addEventListener('click', () => {
+    downloadFile('ferracut_pump_plate_320x150.dxf', generateLaserDxf('pump_plate'), 'application/dxf');
+  });
+  document.getElementById('btn-dl-dxf-pvc').addEventListener('click', () => {
+    downloadFile('ferracut_pvc_column_plate_320x150.dxf', generateLaserDxf('pvc_plate'), 'application/dxf');
+  });
   document.getElementById('btn-dl-svg').addEventListener('click', () => {
     downloadFile(`ELDON_10Unit_Sheet_${state.activeSheet}_${state.routeArch}.svg`, buildDrawingSvg(state.activeSheet), 'image/svg+xml');
   });

@@ -1488,8 +1488,10 @@ input[type="range"].cad-slider-rose::-webkit-slider-thumb    { background: var(-
         <p class="drawer-sub">Live-synced to Rail Y, Float Cal &amp; Active Barb Routing &bull; True Millimeter Vector Output</p>
       </div>
       <div class="drawings-group">
+        <button id="btn-dl-dxf-pump" type="button" class="tb-btn">DXF: Pump Plate</button>
+        <button id="btn-dl-dxf-pvc" type="button" class="tb-btn">DXF: PVC Plate</button>
         <button id="btn-dl-svg" type="button" class="tb-btn">Download SVG</button>
-        <button id="btn-dl-dxf" type="button" class="tb-btn">Export DXF (CAD)</button>
+        <button id="btn-dl-dxf" type="button" class="tb-btn">Export DXF (Sheet)</button>
         <button id="btn-dl-csv" type="button" class="tb-btn">Cut-List CSV</button>
         <button id="btn-print-pdf" type="button" class="tb-btn">Print / 1:1 PDF</button>
         <button id="btn-close-drawings" type="button" class="tb-btn is-active">Close</button>
@@ -1565,7 +1567,14 @@ const BEACON_DUR = 2.0;
 const M = {
   units: 10,
   pumpCols: 5, pumpRows: 4, pumpPitchX: 58.0, pumpPitchZ: 34.0,
-  pumpDeckW: 298.0,
+  pumpDeckW: 320.0,
+  plateW: 320.0,
+  plateD: 150.0,
+  plateT: 3.0,
+  tieRodX: 148.0,
+  tieRodZRear: 12.0,
+  tieRodZFront: 138.0,
+  tieRodHoleD: 6.5,
   pvcCols: 4, pvcRows: 3, pvcPitchX: 64.0, pvcPitchZ: 48.0,
   encW: 400.0, encH: 500.0, encD: 210.0, wallT: 1.5,
   galvW: 350.0, galvH: 470.0, galvT: 2.0, galvFrontZ: 17.0,
@@ -1582,7 +1591,7 @@ const M = {
   glandW: 294.0, glandD: 86.0, glandCenterZ: 106.0,
   toolWallX: 189.0, toolWallY: 305.0, toolWallZ: 176.0
 };
-M.downpipeTotalZ = M.downpipeRearZ + M.downpipeFrontCutZ - M.downpipeOverlap; // 150.0 mm
+M.downpipeTotalZ = M.plateD; // 150.0 mm (flat laser-cut plate depth)
 
 const UNIT_COLORS = [
   0x06b6d4, 0x10b981, 0xf59e0b, 0xec4899, 0x3b82f6,
@@ -2481,46 +2490,39 @@ function makeGreenClipAndBracket(xWorld, railY, armLocalY, includeHeel = true) {
 }
 
 // --- Module: src/scene/pumpShelf.js ---
+function getTieRodPositions() {
+  const zRear = getPlateRearZ();
+  return [
+    { id: 'TR1', x: -M.tieRodX, z: zRear + M.tieRodZRear,  lz: M.tieRodZRear },
+    { id: 'TR2', x:  M.tieRodX, z: zRear + M.tieRodZRear,  lz: M.tieRodZRear },
+    { id: 'TR3', x: -M.tieRodX, z: zRear + M.tieRodZFront, lz: M.tieRodZFront },
+    { id: 'TR4', x:  M.tieRodX, z: zRear + M.tieRodZFront, lz: M.tieRodZFront }
+  ];
+}
+
 function makeNestedDownpipeDeck(widthX, yBottom, zRear) {
   const grp = new THREE.Group();
-  const h = M.downpipeH, t = 2.0;
+  const t = M.plateT;
 
-  const mat = ctx.mats.pvcDownpipe.clone();
+  const mat = ctx.mats.stainless.clone();
   mat.clippingPlanes = ctx.clipPlanes;
   if (state.deckXray) {
     mat.transparent = true; mat.opacity = 0.28; mat.depthWrite = false;
   }
 
-  const rTop = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.downpipeRearZ), mat);
-  rTop.position.set(0, yBottom + h - t / 2, zRear + M.downpipeRearZ / 2);
-  const rBot = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.downpipeRearZ), mat);
-  rBot.position.set(0, yBottom + t / 2, zRear + M.downpipeRearZ / 2);
-  const rBack = new THREE.Mesh(new THREE.BoxGeometry(widthX, h, t), mat);
-  rBack.position.set(0, yBottom + h / 2, zRear + t / 2);
-  const rMid = new THREE.Mesh(new THREE.BoxGeometry(widthX, h - 2 * t, t), mat);
-  rMid.position.set(0, yBottom + h / 2, zRear + M.downpipeRearZ - t / 2);
-  grp.add(rTop, rBot, rBack, rMid);
+  // Flat laser-cut plate (no bends — Ferracut-ready 5005 Aluminium or Mild Steel)
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.plateD), mat);
+  plate.position.set(0, yBottom + t / 2, zRear + M.plateD / 2);
+  addEdges(plate, 0x334155, 0.45);
+  grp.add(plate);
 
-  const zFrontStart = zRear + M.downpipeRearZ - M.downpipeOverlap;
-  const zFrontEnd = zRear + M.downpipeTotalZ;
-  const fTop = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.downpipeFrontCutZ), mat);
-  fTop.position.set(0, yBottom + h + t * 0.55, zFrontStart + M.downpipeFrontCutZ / 2);
-  const fBot = new THREE.Mesh(new THREE.BoxGeometry(widthX, t, M.downpipeFrontCutZ), mat);
-  fBot.position.set(0, yBottom - t * 0.55, zFrontStart + M.downpipeFrontCutZ / 2);
-  const fFace = new THREE.Mesh(new THREE.BoxGeometry(widthX, h + 2.2 * t, t), mat);
-  fFace.position.set(0, yBottom + h / 2, zFrontEnd - t / 2);
-  addEdges(fFace, 0x64748b, 0.35);
-  grp.add(fTop, fBot, fFace);
-
-  const seam = new THREE.Mesh(new THREE.BoxGeometry(widthX, 1.2, 2.5), ctx.mats.pvcBlueWeld);
-  seam.position.set(0, yBottom + h + t * 1.15, zFrontStart + 1.0);
-  grp.add(seam);
-
-  const boltGeo = new THREE.CylinderGeometry(2.2, 2.2, 2.5, 10);
-  [-widthX * 0.38, -widthX * 0.13, widthX * 0.13, widthX * 0.38].forEach((bx) => {
-    const b = new THREE.Mesh(boltGeo, ctx.mats.chrome);
-    b.position.set(bx, yBottom + h + t * 1.5, zFrontStart + M.downpipeOverlap / 2);
-    grp.add(b);
+  // Visual markers for the 4x Ø6.5 mm M6 tie-rod holes
+  const holeRingGeo = new THREE.RingGeometry(M.tieRodHoleD / 2, M.tieRodHoleD / 2 + 1.2, 20);
+  holeRingGeo.rotateX(-Math.PI / 2);
+  getTieRodPositions().forEach((tr) => {
+    const rTop = new THREE.Mesh(holeRingGeo, ctx.mats.darkSteel);
+    rTop.position.set(tr.x, yBottom + t + 0.08, tr.z);
+    grp.add(rTop);
   });
 
   setShadowFlags(grp, !state.deckXray, true);
@@ -2618,7 +2620,7 @@ function buildPumpShelf() {
   flangeGeo.rotateX(-Math.PI / 2);
 
   const mapping = getPumpUnitMapping();
-  const boltGeo = new THREE.CylinderGeometry(1.5, 1.5, 65.0, 10);
+  const boltGeo = new THREE.CylinderGeometry(1.5, 1.5, 16.0, 10);
   const nylocGeo = createHexGeometry(5.5, 3.2, 1.5);
   const motorGeo = new THREE.CylinderGeometry(M.motorDia / 2, M.motorDia / 2, M.motorH, 24);
   const labelGeo = new THREE.CylinderGeometry(M.motorDia / 2 + 0.16, M.motorDia / 2 + 0.16, 22.0, 24, 1, true);
@@ -2689,16 +2691,16 @@ function buildPumpShelf() {
     unitGrp.add(rotor);
     ctx.pumpRotors.push({ mesh: rotor, unitIdx: p.unitIdx, role: p.role });
 
-    // Through-bolts + Washers + Nylocs (threaded bump texture!)
+    // Short M3×16 through-bolts + Washers + Nylocs on flat 3 mm plate
     [-24.25, 24.25].forEach((bx) => {
       const bolt = new THREE.Mesh(boltGeo, ctx.mats.threadedSteel);
-      bolt.position.set(bx, 27.0, 0);
+      bolt.position.set(bx, 1.5, 0);
       const wash = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 0.8, 12), ctx.mats.stainless);
-      wash.position.set(bx, M.downpipeH + 1.8, 0);
+      wash.position.set(bx, M.plateT + 0.4, 0);
       const nut = new THREE.Mesh(nylocGeo, ctx.mats.chrome);
-      nut.position.set(bx, M.downpipeH + 2.2, 0);
+      nut.position.set(bx, M.plateT + 0.8, 0);
       const ring = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 1.3, 12), ctx.mats.nylocBlue);
-      ring.position.set(bx, M.downpipeH + 5.8, 0);
+      ring.position.set(bx, M.plateT + 4.4, 0);
       unitGrp.add(bolt, wash, nut, ring);
     });
 
@@ -2726,7 +2728,7 @@ function getPvcWellsLayout() {
   });
   // Preserve row-by-row rear-to-front slot ordering (matches row-matched pumps!)
   wells.forEach((w, idx) => { w.allLeftSlotIdx = idx; });
-  return { wells, widthX: 286.0 };
+  return { wells, widthX: M.plateW };
 }
 
 function getWellBarbInfo(well) {
@@ -2761,6 +2763,37 @@ function buildPvcStack() {
     ctx.groups.pvcStack.add(makeGreenClipAndBracket(bx, state.rail2Y, deckBotY + 5.0, true));
   });
   ctx.groups.pvcStack.add(makeNestedDownpipeDeck(widthX, deckBotY, zRear));
+
+  // 4x Vertical M6 Threaded Tie-Rods + Washers + Nyloc Nuts joining Pump Plate (R1) & PVC Column Plate (R2)
+  const pumpPlateBotY = state.rail1Y - 12.0;
+  const rodBottomY = pumpPlateBotY - 12.0;
+  const rodTopY = deckBotY + M.plateT + 14.0;
+  const rodLen = rodTopY - rodBottomY;
+  const tieRodGeo = new THREE.CylinderGeometry(3.0, 3.0, rodLen, 12);
+  const m6WashGeo = new THREE.CylinderGeometry(6.0, 6.0, 1.2, 16);
+  const m6NylocGeo = createHexGeometry(10.0, 6.0, 3.0);
+  const m6RingGeo = new THREE.CylinderGeometry(3.4, 3.4, 1.6, 12);
+
+  getTieRodPositions().forEach((tr) => {
+    const trGrp = new THREE.Group();
+    trGrp.position.set(tr.x, 0, tr.z);
+    const rodMesh = new THREE.Mesh(tieRodGeo, ctx.mats.threadedSteel);
+    rodMesh.position.y = rodBottomY + rodLen / 2;
+    rodMesh.castShadow = true;
+    trGrp.add(rodMesh);
+
+    // Clamp both faces of Pump Plate & PVC Column Plate with M6 washers + Nyloc nuts
+    [pumpPlateBotY, deckBotY].forEach((py) => {
+      const wBot = new THREE.Mesh(m6WashGeo, ctx.mats.stainless); wBot.position.y = py - 0.6;
+      const nBot = new THREE.Mesh(m6NylocGeo, ctx.mats.chrome);   nBot.position.y = py - 4.2;
+      const rBot = new THREE.Mesh(m6RingGeo, ctx.mats.nylocBlue); rBot.position.y = py - 7.8;
+      const wTop = new THREE.Mesh(m6WashGeo, ctx.mats.stainless); wTop.position.y = py + M.plateT + 0.6;
+      const nTop = new THREE.Mesh(m6NylocGeo, ctx.mats.chrome);   nTop.position.y = py + M.plateT + 4.2;
+      const rTop = new THREE.Mesh(m6RingGeo, ctx.mats.nylocBlue); rTop.position.y = py + M.plateT + 7.8;
+      trGrp.add(wBot, nBot, rBot, wTop, nTop, rTop);
+    });
+    ctx.groups.pvcStack.add(trGrp);
+  });
 
   const hollowPipeGeo = createHollowDn25PipeGeo(M.pvcH);
   const reducerGeo = createReducer25to15Geo();
@@ -2855,9 +2888,9 @@ function buildPvcStack() {
 
     const fenderW = new THREE.CylinderGeometry(8.5, 8.5, 1.2, 16);
     const fwBot = new THREE.Mesh(fenderW, ctx.mats.stainless); fwBot.position.set(21.0, deckBotY - 1.5, 0);
-    const fwTop = new THREE.Mesh(fenderW, ctx.mats.stainless); fwTop.position.set(21.0, deckBotY + M.downpipeH + 2.4, 0);
+    const fwTop = new THREE.Mesh(fenderW, ctx.mats.stainless); fwTop.position.set(21.0, deckBotY + M.plateT + 0.6, 0);
     const botLock = new THREE.Mesh(m6NutGeo, ctx.mats.chrome); botLock.position.set(21.0, deckBotY - 7.0, 0);
-    const topLock = new THREE.Mesh(m6NutGeo, ctx.mats.chrome); topLock.position.set(21.0, deckBotY + M.downpipeH + 3.0, 0);
+    const topLock = new THREE.Mesh(m6NutGeo, ctx.mats.chrome); topLock.position.set(21.0, deckBotY + M.plateT + 1.2, 0);
     colGrp.add(fwBot, fwTop, botLock, topLock);
 
     // Moving Float Calibration Stack
@@ -4281,9 +4314,10 @@ function getBomItems() {
     { id: 'din-rails', cat: 'Structure', name: 'TS35×7.5 Slotted Steel DIN Rails (380 mm)', spec: `Rail 1 (${state.rail1Y}), Rail 2 (${state.rail2Y}), Rail 3 (${state.rail3Y} mm)`, qty: 3, unit: 'pcs', focus: () => ({ t: [0, state.rail2Y, 25], c: [210, state.rail2Y + 25, 390] }) },
     { id: 'green-clips', cat: 'Structure', name: 'Green 43×10×20 mm DIN Clips + 6× M5 Heels', spec: isLR ? '8/10 pack used (3 R1 + 3 R2 + 2 R3, 2 spares)' : '10/10 pack used', qty: isLR ? 8 : 10, unit: 'pcs', focus: () => ({ t: [126, state.rail1Y, 27], c: [255, state.rail1Y + 20, 145] }) },
     { id: 'brackets', cat: 'Structure', name: 'Slotted 304 Stainless L-Brackets (80×19×80×3 mm)', spec: '6× structural brackets (R1 Pumps + R2 PVC)', qty: isLR ? 6 : 8, unit: 'pcs', focus: () => ({ t: [-126, state.rail1Y, 55], c: [-255, state.rail1Y + 25, 185] }) },
-    { id: 'downpipe', cat: 'Structure', name: 'Icon Plastics 100×50 mm Rectangular PVC Downpipe', spec: 'Nested C-channel 100+68 mm (-18 overlap = 150 mm Z)', qty: 1, unit: '×3m', focus: () => ({ t: [0, state.rail1Y + 12, 110], c: [210, state.rail1Y + 60, 310] }) },
-    { id: 'pumps', cat: 'Fluid', name: 'Kamoer NKP-DA-S10B Peristaltic Pumps (24V DC)', spec: 'Row-matched 4×5 grid (298 mm deck), 85 mL/min', qty: 20, unit: 'pcs', focus: () => ({ t: [0, state.rail1Y - 12, 100], c: [170, state.rail1Y - 25, 310] }) },
-    { id: 'm3-nylocs', cat: 'Hardware', name: 'M3×65 mm Stainless Bolts + Washers + Nylocs', spec: '2 per pump (5.5 mm AF blue Nyloc lock nuts)', qty: 40, unit: 'sets', focus: () => ({ t: [-30, state.rail1Y + 38, 80], c: [95, state.rail1Y + 85, 210] }) },
+    { id: 'downpipe', cat: 'Structure', name: 'Laser-Cut Flat Mount Plates (Ferracut, No Bends)', spec: '2× 320×150×3 mm (5005H34 Al or Mild Steel) — Pump + PVC Column plates', qty: 2, unit: 'pcs', focus: () => ({ t: [0, state.rail1Y + 12, 110], c: [210, state.rail1Y + 60, 310] }) },
+    { id: 'm6-tie-rods', cat: 'Hardware', name: 'M6 Threaded Tie-Rods + Washers + Nyloc Nuts', spec: '4× vertical rods at X=±148, Z=12/138 joining both flat plates (16× nuts/washers)', qty: 4, unit: 'sets', focus: () => ({ t: [148, (state.rail1Y + state.rail2Y) / 2, 175], c: [265, (state.rail1Y + state.rail2Y) / 2 + 20, 290] }) },
+    { id: 'pumps', cat: 'Fluid', name: 'Kamoer NKP-DA-S10B Peristaltic Pumps (24V DC)', spec: 'Row-matched 4×5 grid (320×150 mm flat plate), 85 mL/min', qty: 20, unit: 'pcs', focus: () => ({ t: [0, state.rail1Y - 12, 100], c: [170, state.rail1Y - 25, 310] }) },
+    { id: 'm3-nylocs', cat: 'Hardware', name: 'M3×16 mm Stainless Bolts + Washers + Nylocs', spec: '2 per pump (5.5 mm AF blue Nyloc lock nuts) on 3 mm flat plate', qty: 40, unit: 'sets', focus: () => ({ t: [-30, state.rail1Y + 18, 80], c: [95, state.rail1Y + 55, 210] }) },
     { id: 'dn25-pipes', cat: 'Sensing', name: 'DN25 Pressure PVC Pipe (Ø33.5 OD × 105 mm)', spec: 'Hollow wells solvent-welded through Rail 2 deck', qty: 10, unit: 'pcs', focus: () => ({ t: [0, state.rail2Y + 30, 100], c: [185, state.rail2Y + 60, 290] }) },
     { id: 'reducers-15', cat: 'Sensing', name: '25×15 mm Pressure PVC Reducing Couplings', spec: 'Glues directly to DN25 pipe & 15 mm iron adaptor', qty: 10, unit: 'pcs', focus: () => ({ t: [0, state.rail2Y - 40, 100], c: [145, state.rail2Y - 42, 235] }) },
     { id: 'iron-adapt', cat: 'Sensing', name: '15 mm Spigot × Female BSP PVC Iron Adaptors', spec: 'Mates with 25×15 reducer & 4-G1/2-4 barb tee + PTFE', qty: 10, unit: 'pcs', focus: () => ({ t: [0, state.rail2Y - 58, 100], c: [145, state.rail2Y - 60, 230] }) },
@@ -4622,20 +4656,19 @@ function buildDrawingSvg(sheetId) {
   }
 
   if (sheetId === 'decks') {
-    // Sheet 3: TRUE 1:1 Fabrication Templates (Pump Deck 298x150, PVC Deck 286x150, Gland 294x86, U-Plate 45x25)
-    const W = 660, H = 400;
+    // Sheet 3: TRUE 1:1 Fabrication Templates (Pump Plate 320x150, PVC Plate 320x150, Gland 294x86, U-Plate 45x25)
+    const W = 710, H = 400;
     let body = '';
+    const tieRods = getTieRodPositions();
 
-    // 1. PUMP DECK (298 x 150 mm) at (24, 28)
+    // 1. PUMP PLATE (320 x 150 mm) at (24, 28)
     const pdX = 24, pdY = 28;
-    body += `<rect x="${pdX}" y="${pdY}" width="${M.pumpDeckW}" height="${M.downpipeTotalZ}" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8"/>`;
-    body += `<line x1="${pdX}" y1="${pdY + 82}" x2="${pdX + M.pumpDeckW}" y2="${pdY + 82}" stroke="#0284c7" stroke-width="0.5" stroke-dasharray="4,2"/>`;
-    body += `<line x1="${pdX}" y1="${pdY + 100}" x2="${pdX + M.pumpDeckW}" y2="${pdY + 100}" stroke="#0284c7" stroke-width="0.5" stroke-dasharray="4,2"/>`;
-    body += `<text x="${pdX + 4}" y="${pdY - 4}" font-size="5.5" font-weight="700" font-family="Inter, sans-serif" fill="#0f172a">1. RAIL 1 PUMP DECK (298 × 150 mm) — 20× Ø30 MOTOR + 40× Ø3.5 M3</text>`;
+    body += `<rect x="${pdX}" y="${pdY}" width="${M.plateW}" height="${M.plateD}" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8"/>`;
+    body += `<text x="${pdX + 4}" y="${pdY - 4}" font-size="5.2" font-weight="700" font-family="Inter, sans-serif" fill="#0f172a">1. RAIL 1 PUMP PLATE (320 × 150 × 3 mm FLAT) — 20× Ø30 + 40× Ø3.5 + 4× Ø6.5 M6 RODS</text>`;
     for (let r = 0; r < M.pumpRows; r++) {
       for (let c = 0; c < M.pumpCols; c++) {
         const p = getPumpWorldPos(c, r);
-        const cx = pdX + M.pumpDeckW / 2 + p.x;
+        const cx = pdX + M.plateW / 2 + p.x;
         const cy = pdY + (p.z - zRear);
         body += `<circle cx="${cx}" cy="${cy}" r="15.0" fill="none" stroke="#1d4ed8" stroke-width="0.6"/>`;
         [-24.25, 24.25].forEach((dx) => {
@@ -4647,17 +4680,21 @@ function buildDrawingSvg(sheetId) {
         }
       }
     }
+    tieRods.forEach((tr) => {
+      const cx = pdX + M.plateW / 2 + tr.x, cy = pdY + tr.lz;
+      body += `<circle cx="${cx}" cy="${cy}" r="${M.tieRodHoleD / 2}" fill="#dcfce7" stroke="#15803d" stroke-width="0.65"/>`;
+    });
     if (showD) {
-      body += svgDimH(pdX, pdX + M.pumpDeckW, pdY + M.downpipeTotalZ, '298.0', 11);
-      body += svgDimV(pdX, pdY, pdY + M.downpipeTotalZ, '150.0', -11);
+      body += svgDimH(pdX, pdX + M.plateW, pdY + M.plateD, '320.0', 11);
+      body += svgDimV(pdX, pdY, pdY + M.plateD, '150.0', -11);
     }
 
-    // 2. PVC WELL DECK (286 x 150 mm) at (352, 28)
-    const vdX = 352, vdY = 28;
-    body += `<rect x="${vdX}" y="${vdY}" width="286" height="${M.downpipeTotalZ}" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8"/>`;
-    body += `<text x="${vdX + 4}" y="${vdY - 4}" font-size="5.5" font-weight="700" font-family="Inter, sans-serif" fill="#0f172a">2. RAIL 2 PVC WELL DECK (286 × 150 mm) — 10× Ø34 DN25 + 10× Ø6.5 M6</text>`;
+    // 2. PVC COLUMN PLATE (320 x 150 mm) at (366, 28)
+    const vdX = 366, vdY = 28;
+    body += `<rect x="${vdX}" y="${vdY}" width="${M.plateW}" height="${M.plateD}" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8"/>`;
+    body += `<text x="${vdX + 4}" y="${vdY - 4}" font-size="5.2" font-weight="700" font-family="Inter, sans-serif" fill="#0f172a">2. RAIL 2 PVC COLUMN PLATE (320 × 150 × 3 mm FLAT) — 10× Ø34 + 10× Ø6.5 + 4× Ø6.5 M6 RODS</text>`;
     wells.forEach((w) => {
-      const cx = vdX + 143 + w.x;
+      const cx = vdX + M.plateW / 2 + w.x;
       const cy = vdY + (w.z - zRear);
       body += `<circle cx="${cx}" cy="${cy}" r="17.0" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.7"/>`;
       body += `<circle cx="${cx + 21}" cy="${cy}" r="3.25" fill="none" stroke="#b45309" stroke-width="0.6"/>`;
@@ -4667,9 +4704,13 @@ function buildDrawingSvg(sheetId) {
         body += `<line x1="${cx}" y1="${cy - 20}" x2="${cx}" y2="${cy + 20}" stroke="#ef4444" stroke-width="0.25"/>`;
       }
     });
+    tieRods.forEach((tr) => {
+      const cx = vdX + M.plateW / 2 + tr.x, cy = vdY + tr.lz;
+      body += `<circle cx="${cx}" cy="${cy}" r="${M.tieRodHoleD / 2}" fill="#dcfce7" stroke="#15803d" stroke-width="0.65"/>`;
+    });
     if (showD) {
-      body += svgDimH(vdX, vdX + 286, vdY + M.downpipeTotalZ, '286.0', 11);
-      body += svgDimV(vdX + 286, vdY, vdY + M.downpipeTotalZ, '150.0', 11);
+      body += svgDimH(vdX, vdX + M.plateW, vdY + M.plateD, '320.0', 11);
+      body += svgDimV(vdX + M.plateW, vdY, vdY + M.plateD, '150.0', 11);
     }
 
     // 3. BOTTOM GLAND BULKHEAD PLATE (294 x 86 mm) at (24, 224)
@@ -4768,86 +4809,182 @@ function buildDrawingSvg(sheetId) {
 }
 
 // Pure Client-Side AutoCAD R12 DXF Generator (exact millimeter coordinates)
-function generateDxfForSheet(sheetId) {
-  const out = ['0', 'SECTION', '2', 'HEADER', '9', '$INSUNITS', '70', '4', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES'];
+function makeDxfWriter(singleLayer = null) {
+  const out = [
+    '0', 'SECTION', '2', 'HEADER',
+    '9', '$ACADVER', '1', 'AC1009',
+    '9', '$INSUNITS', '70', '4',
+    '0', 'ENDSEC',
+    '0', 'SECTION', '2', 'ENTITIES'
+  ];
+  const lyr = (layer) => singleLayer || layer;
   const addLine = (layer, x1, y1, x2, y2) => {
-    out.push('0', 'LINE', '8', layer, '10', x1.toFixed(3), '20', y1.toFixed(3), '30', '0', '11', x2.toFixed(3), '21', y2.toFixed(3), '31', '0');
+    out.push('0', 'LINE', '8', lyr(layer), '10', x1.toFixed(3), '20', y1.toFixed(3), '30', '0', '11', x2.toFixed(3), '21', y2.toFixed(3), '31', '0');
+  };
+  const addClosedPoly = (layer, pts) => {
+    const L = lyr(layer);
+    out.push('0', 'POLYLINE', '8', L, '66', '1', '70', '1', '10', '0', '20', '0', '30', '0');
+    pts.forEach((p) => {
+      out.push('0', 'VERTEX', '8', L, '10', p.x.toFixed(3), '20', p.y.toFixed(3), '30', '0');
+      if (p.b) out.push('42', p.b.toFixed(6));
+    });
+    out.push('0', 'SEQEND', '8', L);
   };
   const addRect = (layer, x, y, w, h) => {
-    addLine(layer, x, y, x + w, y); addLine(layer, x + w, y, x + w, y + h);
-    addLine(layer, x + w, y + h, x, y + h); addLine(layer, x, y + h, x, y);
+    addClosedPoly(layer, [
+      { x, y },
+      { x: x + w, y },
+      { x: x + w, y: y + h },
+      { x, y: y + h }
+    ]);
   };
   const addCircle = (layer, cx, cy, r) => {
-    out.push('0', 'CIRCLE', '8', layer, '10', cx.toFixed(3), '20', cy.toFixed(3), '30', '0', '40', r.toFixed(3));
+    out.push('0', 'CIRCLE', '8', lyr(layer), '10', cx.toFixed(3), '20', cy.toFixed(3), '30', '0', '40', r.toFixed(3));
   };
   const addText = (layer, x, y, h, txt) => {
-    out.push('0', 'TEXT', '8', layer, '10', x.toFixed(3), '20', y.toFixed(3), '30', '0', '40', h.toFixed(2), '1', txt);
+    if (singleLayer) return; // Laser-cut DXFs exclude all text/annotations
+    out.push('0', 'TEXT', '8', lyr(layer), '10', x.toFixed(3), '20', y.toFixed(3), '30', '0', '40', h.toFixed(2), '1', txt);
   };
+  const finish = () => {
+    out.push('0', 'ENDSEC', '0', 'EOF');
+    return out.join('\n');
+  };
+  return { addLine, addClosedPoly, addRect, addCircle, addText, finish };
+}
 
+function addUPlateContour(d, ox, oy) {
+  // 45 x 25 mm U-slotted float plate matching SVG profile (M10 slot centered at 12.5, 12.5, R=5.25)
+  // Slot throat width = 6.4 mm (y = 9.3 .. 15.7) joining circle at x = 8.3
+  const dx = 12.5 - 8.3;
+  const dy = 12.5 - 9.3;
+  const halfAng = Math.PI - Math.atan2(dy, dx);
+  const bulge = Math.tan(halfAng / 2); // > 0 CCW arc around the right side of the M10 circle
+  d.addClosedPoly('OUTLINE', [
+    { x: ox, y: oy + 9.3 },
+    { x: ox, y: oy },
+    { x: ox + 45.0, y: oy },
+    { x: ox + 45.0, y: oy + 25.0 },
+    { x: ox, y: oy + 25.0 },
+    { x: ox, y: oy + 15.7 },
+    { x: ox + 8.3, y: oy + 15.7, b: bulge },
+    { x: ox + 8.3, y: oy + 9.3 }
+  ]);
+  d.addCircle('HOLES', ox + 33.5, oy + 12.5, 3.25);
+}
+
+// Single-part, Ferracut/laser-ready DXF (1:1 mm, single CUT layer, closed contours, zero text/centerlines)
+function generateLaserDxf(partId) {
+  const d = makeDxfWriter('CUT');
   const { wells } = getPvcWellsLayout();
   const zRear = getPlateRearZ();
+  const tieRods = getTieRodPositions();
 
-  if (sheetId === 'backplate') {
-    addRect('OUTLINE', 0, 0, M.galvW, M.galvH);
-    addText('TEXT', 5, M.galvH + 8, 6, `ELDON BACKPLATE 350x470mm (R1=${state.rail1Y}, R2=${state.rail2Y}, R3=${state.rail3Y})`);
-    getBackplateHoles().forEach((h) => {
-      addCircle('HOLES', h.x, h.y, h.d / 2);
-      addLine('CENTERLINES', h.x - h.d, h.y, h.x + h.d, h.y);
-      addLine('CENTERLINES', h.x, h.y - h.d, h.x, h.y + h.d);
-      addText('TEXT', h.x + h.d / 2 + 2, h.y + 1, 3.5, `${h.id} D${h.d}`);
-    });
-  } else if (sheetId === 'decks') {
-    // Pump deck at (0, 200)
-    addRect('OUTLINE', 0, 200, M.pumpDeckW, M.downpipeTotalZ);
-    addText('TEXT', 0, 356, 6, 'PUMP DECK 298x150mm');
+  if (partId === 'pump_plate') {
+    d.addRect('CUT', 0, 0, M.plateW, M.plateD);
     for (let r = 0; r < M.pumpRows; r++) {
       for (let c = 0; c < M.pumpCols; c++) {
         const p = getPumpWorldPos(c, r);
-        const cx = M.pumpDeckW / 2 + p.x, cy = 200 + (p.z - zRear);
-        addCircle('HOLES', cx, cy, 15.0);
-        addCircle('HOLES', cx - 24.25, cy, 1.75);
-        addCircle('HOLES', cx + 24.25, cy, 1.75);
+        const cx = M.plateW / 2 + p.x, cy = p.z - zRear;
+        d.addCircle('CUT', cx, cy, 15.0);
+        d.addCircle('CUT', cx - 24.25, cy, 1.75);
+        d.addCircle('CUT', cx + 24.25, cy, 1.75);
       }
     }
-    // PVC well deck at (340, 200)
-    addRect('OUTLINE', 340, 200, 286, M.downpipeTotalZ);
-    addText('TEXT', 340, 356, 6, 'PVC WELL DECK 286x150mm');
+    tieRods.forEach((tr) => d.addCircle('CUT', M.plateW / 2 + tr.x, tr.lz, M.tieRodHoleD / 2));
+  } else if (partId === 'pvc_plate') {
+    d.addRect('CUT', 0, 0, M.plateW, M.plateD);
     wells.forEach((w) => {
-      const cx = 340 + 143 + w.x, cy = 200 + (w.z - zRear);
-      addCircle('HOLES', cx, cy, 17.0);
-      addCircle('HOLES', cx + 21.0, cy, 3.25);
-      addText('TEXT', cx - 4, cy - 2, 4, `U${w.unitIdx + 1}`);
+      const cx = M.plateW / 2 + w.x, cy = w.z - zRear;
+      d.addCircle('CUT', cx, cy, 17.0);
+      d.addCircle('CUT', cx + 21.0, cy, 3.25);
     });
-    // Gland bulkhead at (0, 40)
-    addRect('OUTLINE', 0, 40, M.glandW, M.glandD);
-    addText('TEXT', 0, 132, 6, 'GLAND BULKHEAD 294x86mm');
+    tieRods.forEach((tr) => d.addCircle('CUT', M.plateW / 2 + tr.x, tr.lz, M.tieRodHoleD / 2));
+  } else if (partId === 'gland_plate') {
+    d.addRect('CUT', 0, 0, M.glandW, M.glandD);
     for (let i = 0; i < M.units; i++) {
       const pIn = getGlandPortPos(i, 'IN'), pOut = getGlandPortPos(i, 'OUT');
-      addCircle('HOLES', M.glandW / 2 + pIn.x, 40 + M.glandD / 2 + (pIn.z - M.glandCenterZ), 4.25);
-      addCircle('HOLES', M.glandW / 2 + pOut.x, 40 + M.glandD / 2 + (pOut.z - M.glandCenterZ), 4.25);
+      d.addCircle('CUT', M.glandW / 2 + pIn.x, M.glandD / 2 + (pIn.z - M.glandCenterZ), 4.25);
+      d.addCircle('CUT', M.glandW / 2 + pOut.x, M.glandD / 2 + (pOut.z - M.glandCenterZ), 4.25);
     }
-    [-14, 0, 14].forEach((ux) => addCircle('HOLES', M.glandW / 2 + ux, 40 + M.glandD / 2 - 32, 6.5));
-    // U-Plate at (340, 40)
-    addRect('OUTLINE', 340, 40, 45, 25);
-    addCircle('HOLES', 340 + 12.5, 40 + 12.5, 5.25);
-    addCircle('HOLES', 340 + 33.5, 40 + 12.5, 3.25);
-    addText('TEXT', 340, 70, 5, 'U-PVC FLOAT PLATE 45x25mm');
+    [-14, 0, 14].forEach((ux) => d.addCircle('CUT', M.glandW / 2 + ux, M.glandD / 2 - 32, 6.5));
+  } else if (partId === 'float_u_plate') {
+    addUPlateContour(d, 0, 0);
+  } else if (partId === 'backplate') {
+    d.addRect('CUT', 0, 0, M.galvW, M.galvH);
+    getBackplateHoles().forEach((h) => d.addCircle('CUT', h.x, h.y, h.d / 2));
+  }
+  return d.finish();
+}
+
+function generateDxfForSheet(sheetId) {
+  const d = makeDxfWriter(null);
+  const { wells } = getPvcWellsLayout();
+  const zRear = getPlateRearZ();
+  const tieRods = getTieRodPositions();
+
+  if (sheetId === 'backplate') {
+    d.addRect('OUTLINE', 0, 0, M.galvW, M.galvH);
+    d.addText('TEXT', 5, M.galvH + 8, 6, `ELDON BACKPLATE 350x470mm (R1=${state.rail1Y}, R2=${state.rail2Y}, R3=${state.rail3Y})`);
+    getBackplateHoles().forEach((h) => {
+      d.addCircle('HOLES', h.x, h.y, h.d / 2);
+      d.addLine('CENTERLINES', h.x - h.d, h.y, h.x + h.d, h.y);
+      d.addLine('CENTERLINES', h.x, h.y - h.d, h.x, h.y + h.d);
+      d.addText('TEXT', h.x + h.d / 2 + 2, h.y + 1, 3.5, `${h.id} D${h.d}`);
+    });
+  } else if (sheetId === 'decks') {
+    // Pump Plate (320 x 150 mm) at (0, 200)
+    d.addRect('OUTLINE', 0, 200, M.plateW, M.plateD);
+    d.addText('TEXT', 0, 356, 6, 'PUMP PLATE 320x150x3mm FLAT');
+    for (let r = 0; r < M.pumpRows; r++) {
+      for (let c = 0; c < M.pumpCols; c++) {
+        const p = getPumpWorldPos(c, r);
+        const cx = M.plateW / 2 + p.x, cy = 200 + (p.z - zRear);
+        d.addCircle('HOLES', cx, cy, 15.0);
+        d.addCircle('HOLES', cx - 24.25, cy, 1.75);
+        d.addCircle('HOLES', cx + 24.25, cy, 1.75);
+      }
+    }
+    tieRods.forEach((tr) => d.addCircle('HOLES', M.plateW / 2 + tr.x, 200 + tr.lz, M.tieRodHoleD / 2));
+
+    // PVC Column Plate (320 x 150 mm) at (360, 200)
+    d.addRect('OUTLINE', 360, 200, M.plateW, M.plateD);
+    d.addText('TEXT', 360, 356, 6, 'PVC COLUMN PLATE 320x150x3mm FLAT');
+    wells.forEach((w) => {
+      const cx = 360 + M.plateW / 2 + w.x, cy = 200 + (w.z - zRear);
+      d.addCircle('HOLES', cx, cy, 17.0);
+      d.addCircle('HOLES', cx + 21.0, cy, 3.25);
+      d.addText('TEXT', cx - 4, cy - 2, 4, `U${w.unitIdx + 1}`);
+    });
+    tieRods.forEach((tr) => d.addCircle('HOLES', 360 + M.plateW / 2 + tr.x, 200 + tr.lz, M.tieRodHoleD / 2));
+
+    // Gland bulkhead at (0, 40)
+    d.addRect('OUTLINE', 0, 40, M.glandW, M.glandD);
+    d.addText('TEXT', 0, 132, 6, 'GLAND BULKHEAD 294x86mm');
+    for (let i = 0; i < M.units; i++) {
+      const pIn = getGlandPortPos(i, 'IN'), pOut = getGlandPortPos(i, 'OUT');
+      d.addCircle('HOLES', M.glandW / 2 + pIn.x, 40 + M.glandD / 2 + (pIn.z - M.glandCenterZ), 4.25);
+      d.addCircle('HOLES', M.glandW / 2 + pOut.x, 40 + M.glandD / 2 + (pOut.z - M.glandCenterZ), 4.25);
+    }
+    [-14, 0, 14].forEach((ux) => d.addCircle('HOLES', M.glandW / 2 + ux, 40 + M.glandD / 2 - 32, 6.5));
+
+    // U-Plate at (360, 40) — exact U-slot closed contour!
+    addUPlateContour(d, 360, 40);
+    d.addText('TEXT', 360, 70, 5, 'U-FLOAT PLATE 45x25mm');
   } else {
     // GA Front + Side exact 1:1 millimeter elevation
-    addRect('OUTLINE', 0, 0, M.encW, M.encH);
-    addRect('OUTLINE', 460, 0, M.encD, M.encH);
+    d.addRect('OUTLINE', 0, 0, M.encW, M.encH);
+    d.addRect('OUTLINE', 460, 0, M.encD, M.encH);
     [state.rail1Y, state.rail2Y, state.rail3Y].forEach((ry) => {
-      addRect('RAILS', 10, ry - 17.5, M.railLen, 35);
+      d.addRect('RAILS', 10, ry - 17.5, M.railLen, 35);
     });
-    addRect('DECKS', (M.encW - M.pumpDeckW) / 2, state.rail1Y - 12, M.pumpDeckW, M.downpipeH);
-    addRect('DECKS', (M.encW - 286) / 2, state.rail2Y - 22, 286, M.downpipeH);
-    addRect('DECKS', 460 + zRear, state.rail1Y - 12, M.downpipeTotalZ, M.downpipeH);
-    addRect('DECKS', 460 + zRear, state.rail2Y - 22, M.downpipeTotalZ, M.downpipeH);
-    addText('TEXT', 0, M.encH + 12, 8, `ELDON MAS0504021R1021 GA (${state.routeArch.toUpperCase()})`);
+    d.addRect('DECKS', (M.encW - M.plateW) / 2, state.rail1Y - 12, M.plateW, M.plateT);
+    d.addRect('DECKS', (M.encW - M.plateW) / 2, state.rail2Y - 22, M.plateW, M.plateT);
+    d.addRect('DECKS', 460 + zRear, state.rail1Y - 12, M.plateD, M.plateT);
+    d.addRect('DECKS', 460 + zRear, state.rail2Y - 22, M.plateD, M.plateT);
+    d.addText('TEXT', 0, M.encH + 12, 8, `ELDON MAS0504021R1021 GA (${state.routeArch.toUpperCase()})`);
   }
 
-  out.push('0', 'ENDSEC', '0', 'EOF');
-  return out.join('\n');
+  return d.finish();
 }
 
 function generateCutListCsv() {
@@ -5146,6 +5283,12 @@ function bindUI() {
   document.getElementById('btn-drw-zout').addEventListener('click', () => { state.drwZoom = Math.max(0.5, state.drwZoom - 0.2); renderActiveDrawing(); });
   document.getElementById('btn-drw-zrst').addEventListener('click', () => { state.drwZoom = 1.0; renderActiveDrawing(); });
 
+  document.getElementById('btn-dl-dxf-pump').addEventListener('click', () => {
+    downloadFile('ferracut_pump_plate_320x150.dxf', generateLaserDxf('pump_plate'), 'application/dxf');
+  });
+  document.getElementById('btn-dl-dxf-pvc').addEventListener('click', () => {
+    downloadFile('ferracut_pvc_column_plate_320x150.dxf', generateLaserDxf('pvc_plate'), 'application/dxf');
+  });
   document.getElementById('btn-dl-svg').addEventListener('click', () => {
     downloadFile(`ELDON_10Unit_Sheet_${state.activeSheet}_${state.routeArch}.svg`, buildDrawingSvg(state.activeSheet), 'image/svg+xml');
   });

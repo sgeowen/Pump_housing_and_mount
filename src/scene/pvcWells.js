@@ -11,7 +11,7 @@ import {
   makeStainlessWingNut
 } from '../three/geometry.js';
 import { makeGreenClipAndBracket } from './enclosure.js';
-import { makeNestedDownpipeDeck } from './pumpShelf.js';
+import { makeNestedDownpipeDeck, getTieRodPositions } from './pumpShelf.js';
 
 export function getPvcWellsLayout() {
   const zRear = getPlateRearZ();
@@ -30,7 +30,7 @@ export function getPvcWellsLayout() {
   });
   // Preserve row-by-row rear-to-front slot ordering (matches row-matched pumps!)
   wells.forEach((w, idx) => { w.allLeftSlotIdx = idx; });
-  return { wells, widthX: 286.0 };
+  return { wells, widthX: M.plateW };
 }
 
 export function getWellBarbInfo(well) {
@@ -65,6 +65,37 @@ export function buildPvcStack() {
     ctx.groups.pvcStack.add(makeGreenClipAndBracket(bx, state.rail2Y, deckBotY + 5.0, true));
   });
   ctx.groups.pvcStack.add(makeNestedDownpipeDeck(widthX, deckBotY, zRear));
+
+  // 4x Vertical M6 Threaded Tie-Rods + Washers + Nyloc Nuts joining Pump Plate (R1) & PVC Column Plate (R2)
+  const pumpPlateBotY = state.rail1Y - 12.0;
+  const rodBottomY = pumpPlateBotY - 12.0;
+  const rodTopY = deckBotY + M.plateT + 14.0;
+  const rodLen = rodTopY - rodBottomY;
+  const tieRodGeo = new THREE.CylinderGeometry(3.0, 3.0, rodLen, 12);
+  const m6WashGeo = new THREE.CylinderGeometry(6.0, 6.0, 1.2, 16);
+  const m6NylocGeo = createHexGeometry(10.0, 6.0, 3.0);
+  const m6RingGeo = new THREE.CylinderGeometry(3.4, 3.4, 1.6, 12);
+
+  getTieRodPositions().forEach((tr) => {
+    const trGrp = new THREE.Group();
+    trGrp.position.set(tr.x, 0, tr.z);
+    const rodMesh = new THREE.Mesh(tieRodGeo, ctx.mats.threadedSteel);
+    rodMesh.position.y = rodBottomY + rodLen / 2;
+    rodMesh.castShadow = true;
+    trGrp.add(rodMesh);
+
+    // Clamp both faces of Pump Plate & PVC Column Plate with M6 washers + Nyloc nuts
+    [pumpPlateBotY, deckBotY].forEach((py) => {
+      const wBot = new THREE.Mesh(m6WashGeo, ctx.mats.stainless); wBot.position.y = py - 0.6;
+      const nBot = new THREE.Mesh(m6NylocGeo, ctx.mats.chrome);   nBot.position.y = py - 4.2;
+      const rBot = new THREE.Mesh(m6RingGeo, ctx.mats.nylocBlue); rBot.position.y = py - 7.8;
+      const wTop = new THREE.Mesh(m6WashGeo, ctx.mats.stainless); wTop.position.y = py + M.plateT + 0.6;
+      const nTop = new THREE.Mesh(m6NylocGeo, ctx.mats.chrome);   nTop.position.y = py + M.plateT + 4.2;
+      const rTop = new THREE.Mesh(m6RingGeo, ctx.mats.nylocBlue); rTop.position.y = py + M.plateT + 7.8;
+      trGrp.add(wBot, nBot, rBot, wTop, nTop, rTop);
+    });
+    ctx.groups.pvcStack.add(trGrp);
+  });
 
   const hollowPipeGeo = createHollowDn25PipeGeo(M.pvcH);
   const reducerGeo = createReducer25to15Geo();
@@ -159,9 +190,9 @@ export function buildPvcStack() {
 
     const fenderW = new THREE.CylinderGeometry(8.5, 8.5, 1.2, 16);
     const fwBot = new THREE.Mesh(fenderW, ctx.mats.stainless); fwBot.position.set(21.0, deckBotY - 1.5, 0);
-    const fwTop = new THREE.Mesh(fenderW, ctx.mats.stainless); fwTop.position.set(21.0, deckBotY + M.downpipeH + 2.4, 0);
+    const fwTop = new THREE.Mesh(fenderW, ctx.mats.stainless); fwTop.position.set(21.0, deckBotY + M.plateT + 0.6, 0);
     const botLock = new THREE.Mesh(m6NutGeo, ctx.mats.chrome); botLock.position.set(21.0, deckBotY - 7.0, 0);
-    const topLock = new THREE.Mesh(m6NutGeo, ctx.mats.chrome); topLock.position.set(21.0, deckBotY + M.downpipeH + 3.0, 0);
+    const topLock = new THREE.Mesh(m6NutGeo, ctx.mats.chrome); topLock.position.set(21.0, deckBotY + M.plateT + 1.2, 0);
     colGrp.add(fwBot, fwTop, botLock, topLock);
 
     // Moving Float Calibration Stack

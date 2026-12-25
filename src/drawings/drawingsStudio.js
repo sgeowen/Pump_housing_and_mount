@@ -1,6 +1,6 @@
 import { M, UNIT_COLORS, getPlateRearZ } from '../config/constants.js';
 import { state, sim, routingData } from '../state/appState.js';
-import { getPumpWorldPos, getPumpUnitMapping } from '../scene/pumpShelf.js';
+import { getPumpWorldPos, getPumpUnitMapping, getTieRodPositions } from '../scene/pumpShelf.js';
 import { getPvcWellsLayout } from '../scene/pvcWells.js';
 import { getGlandPortPos } from '../scene/hardware.js';
 import { getBomItems } from '../bom/bomTracker.js';
@@ -269,20 +269,19 @@ export function buildDrawingSvg(sheetId) {
   }
 
   if (sheetId === 'decks') {
-    // Sheet 3: TRUE 1:1 Fabrication Templates (Pump Deck 298x150, PVC Deck 286x150, Gland 294x86, U-Plate 45x25)
-    const W = 660, H = 400;
+    // Sheet 3: TRUE 1:1 Fabrication Templates (Pump Plate 320x150, PVC Plate 320x150, Gland 294x86, U-Plate 45x25)
+    const W = 710, H = 400;
     let body = '';
+    const tieRods = getTieRodPositions();
 
-    // 1. PUMP DECK (298 x 150 mm) at (24, 28)
+    // 1. PUMP PLATE (320 x 150 mm) at (24, 28)
     const pdX = 24, pdY = 28;
-    body += `<rect x="${pdX}" y="${pdY}" width="${M.pumpDeckW}" height="${M.downpipeTotalZ}" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8"/>`;
-    body += `<line x1="${pdX}" y1="${pdY + 82}" x2="${pdX + M.pumpDeckW}" y2="${pdY + 82}" stroke="#0284c7" stroke-width="0.5" stroke-dasharray="4,2"/>`;
-    body += `<line x1="${pdX}" y1="${pdY + 100}" x2="${pdX + M.pumpDeckW}" y2="${pdY + 100}" stroke="#0284c7" stroke-width="0.5" stroke-dasharray="4,2"/>`;
-    body += `<text x="${pdX + 4}" y="${pdY - 4}" font-size="5.5" font-weight="700" font-family="Inter, sans-serif" fill="#0f172a">1. RAIL 1 PUMP DECK (298 × 150 mm) — 20× Ø30 MOTOR + 40× Ø3.5 M3</text>`;
+    body += `<rect x="${pdX}" y="${pdY}" width="${M.plateW}" height="${M.plateD}" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8"/>`;
+    body += `<text x="${pdX + 4}" y="${pdY - 4}" font-size="5.2" font-weight="700" font-family="Inter, sans-serif" fill="#0f172a">1. RAIL 1 PUMP PLATE (320 × 150 × 3 mm FLAT) — 20× Ø30 + 40× Ø3.5 + 4× Ø6.5 M6 RODS</text>`;
     for (let r = 0; r < M.pumpRows; r++) {
       for (let c = 0; c < M.pumpCols; c++) {
         const p = getPumpWorldPos(c, r);
-        const cx = pdX + M.pumpDeckW / 2 + p.x;
+        const cx = pdX + M.plateW / 2 + p.x;
         const cy = pdY + (p.z - zRear);
         body += `<circle cx="${cx}" cy="${cy}" r="15.0" fill="none" stroke="#1d4ed8" stroke-width="0.6"/>`;
         [-24.25, 24.25].forEach((dx) => {
@@ -294,17 +293,21 @@ export function buildDrawingSvg(sheetId) {
         }
       }
     }
+    tieRods.forEach((tr) => {
+      const cx = pdX + M.plateW / 2 + tr.x, cy = pdY + tr.lz;
+      body += `<circle cx="${cx}" cy="${cy}" r="${M.tieRodHoleD / 2}" fill="#dcfce7" stroke="#15803d" stroke-width="0.65"/>`;
+    });
     if (showD) {
-      body += svgDimH(pdX, pdX + M.pumpDeckW, pdY + M.downpipeTotalZ, '298.0', 11);
-      body += svgDimV(pdX, pdY, pdY + M.downpipeTotalZ, '150.0', -11);
+      body += svgDimH(pdX, pdX + M.plateW, pdY + M.plateD, '320.0', 11);
+      body += svgDimV(pdX, pdY, pdY + M.plateD, '150.0', -11);
     }
 
-    // 2. PVC WELL DECK (286 x 150 mm) at (352, 28)
-    const vdX = 352, vdY = 28;
-    body += `<rect x="${vdX}" y="${vdY}" width="286" height="${M.downpipeTotalZ}" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8"/>`;
-    body += `<text x="${vdX + 4}" y="${vdY - 4}" font-size="5.5" font-weight="700" font-family="Inter, sans-serif" fill="#0f172a">2. RAIL 2 PVC WELL DECK (286 × 150 mm) — 10× Ø34 DN25 + 10× Ø6.5 M6</text>`;
+    // 2. PVC COLUMN PLATE (320 x 150 mm) at (366, 28)
+    const vdX = 366, vdY = 28;
+    body += `<rect x="${vdX}" y="${vdY}" width="${M.plateW}" height="${M.plateD}" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8"/>`;
+    body += `<text x="${vdX + 4}" y="${vdY - 4}" font-size="5.2" font-weight="700" font-family="Inter, sans-serif" fill="#0f172a">2. RAIL 2 PVC COLUMN PLATE (320 × 150 × 3 mm FLAT) — 10× Ø34 + 10× Ø6.5 + 4× Ø6.5 M6 RODS</text>`;
     wells.forEach((w) => {
-      const cx = vdX + 143 + w.x;
+      const cx = vdX + M.plateW / 2 + w.x;
       const cy = vdY + (w.z - zRear);
       body += `<circle cx="${cx}" cy="${cy}" r="17.0" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.7"/>`;
       body += `<circle cx="${cx + 21}" cy="${cy}" r="3.25" fill="none" stroke="#b45309" stroke-width="0.6"/>`;
@@ -314,9 +317,13 @@ export function buildDrawingSvg(sheetId) {
         body += `<line x1="${cx}" y1="${cy - 20}" x2="${cx}" y2="${cy + 20}" stroke="#ef4444" stroke-width="0.25"/>`;
       }
     });
+    tieRods.forEach((tr) => {
+      const cx = vdX + M.plateW / 2 + tr.x, cy = vdY + tr.lz;
+      body += `<circle cx="${cx}" cy="${cy}" r="${M.tieRodHoleD / 2}" fill="#dcfce7" stroke="#15803d" stroke-width="0.65"/>`;
+    });
     if (showD) {
-      body += svgDimH(vdX, vdX + 286, vdY + M.downpipeTotalZ, '286.0', 11);
-      body += svgDimV(vdX + 286, vdY, vdY + M.downpipeTotalZ, '150.0', 11);
+      body += svgDimH(vdX, vdX + M.plateW, vdY + M.plateD, '320.0', 11);
+      body += svgDimV(vdX + M.plateW, vdY, vdY + M.plateD, '150.0', 11);
     }
 
     // 3. BOTTOM GLAND BULKHEAD PLATE (294 x 86 mm) at (24, 224)
@@ -415,86 +422,182 @@ export function buildDrawingSvg(sheetId) {
 }
 
 // Pure Client-Side AutoCAD R12 DXF Generator (exact millimeter coordinates)
-export function generateDxfForSheet(sheetId) {
-  const out = ['0', 'SECTION', '2', 'HEADER', '9', '$INSUNITS', '70', '4', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES'];
+function makeDxfWriter(singleLayer = null) {
+  const out = [
+    '0', 'SECTION', '2', 'HEADER',
+    '9', '$ACADVER', '1', 'AC1009',
+    '9', '$INSUNITS', '70', '4',
+    '0', 'ENDSEC',
+    '0', 'SECTION', '2', 'ENTITIES'
+  ];
+  const lyr = (layer) => singleLayer || layer;
   const addLine = (layer, x1, y1, x2, y2) => {
-    out.push('0', 'LINE', '8', layer, '10', x1.toFixed(3), '20', y1.toFixed(3), '30', '0', '11', x2.toFixed(3), '21', y2.toFixed(3), '31', '0');
+    out.push('0', 'LINE', '8', lyr(layer), '10', x1.toFixed(3), '20', y1.toFixed(3), '30', '0', '11', x2.toFixed(3), '21', y2.toFixed(3), '31', '0');
+  };
+  const addClosedPoly = (layer, pts) => {
+    const L = lyr(layer);
+    out.push('0', 'POLYLINE', '8', L, '66', '1', '70', '1', '10', '0', '20', '0', '30', '0');
+    pts.forEach((p) => {
+      out.push('0', 'VERTEX', '8', L, '10', p.x.toFixed(3), '20', p.y.toFixed(3), '30', '0');
+      if (p.b) out.push('42', p.b.toFixed(6));
+    });
+    out.push('0', 'SEQEND', '8', L);
   };
   const addRect = (layer, x, y, w, h) => {
-    addLine(layer, x, y, x + w, y); addLine(layer, x + w, y, x + w, y + h);
-    addLine(layer, x + w, y + h, x, y + h); addLine(layer, x, y + h, x, y);
+    addClosedPoly(layer, [
+      { x, y },
+      { x: x + w, y },
+      { x: x + w, y: y + h },
+      { x, y: y + h }
+    ]);
   };
   const addCircle = (layer, cx, cy, r) => {
-    out.push('0', 'CIRCLE', '8', layer, '10', cx.toFixed(3), '20', cy.toFixed(3), '30', '0', '40', r.toFixed(3));
+    out.push('0', 'CIRCLE', '8', lyr(layer), '10', cx.toFixed(3), '20', cy.toFixed(3), '30', '0', '40', r.toFixed(3));
   };
   const addText = (layer, x, y, h, txt) => {
-    out.push('0', 'TEXT', '8', layer, '10', x.toFixed(3), '20', y.toFixed(3), '30', '0', '40', h.toFixed(2), '1', txt);
+    if (singleLayer) return; // Laser-cut DXFs exclude all text/annotations
+    out.push('0', 'TEXT', '8', lyr(layer), '10', x.toFixed(3), '20', y.toFixed(3), '30', '0', '40', h.toFixed(2), '1', txt);
   };
+  const finish = () => {
+    out.push('0', 'ENDSEC', '0', 'EOF');
+    return out.join('\n');
+  };
+  return { addLine, addClosedPoly, addRect, addCircle, addText, finish };
+}
 
+function addUPlateContour(d, ox, oy) {
+  // 45 x 25 mm U-slotted float plate matching SVG profile (M10 slot centered at 12.5, 12.5, R=5.25)
+  // Slot throat width = 6.4 mm (y = 9.3 .. 15.7) joining circle at x = 8.3
+  const dx = 12.5 - 8.3;
+  const dy = 12.5 - 9.3;
+  const halfAng = Math.PI - Math.atan2(dy, dx);
+  const bulge = Math.tan(halfAng / 2); // > 0 CCW arc around the right side of the M10 circle
+  d.addClosedPoly('OUTLINE', [
+    { x: ox, y: oy + 9.3 },
+    { x: ox, y: oy },
+    { x: ox + 45.0, y: oy },
+    { x: ox + 45.0, y: oy + 25.0 },
+    { x: ox, y: oy + 25.0 },
+    { x: ox, y: oy + 15.7 },
+    { x: ox + 8.3, y: oy + 15.7, b: bulge },
+    { x: ox + 8.3, y: oy + 9.3 }
+  ]);
+  d.addCircle('HOLES', ox + 33.5, oy + 12.5, 3.25);
+}
+
+// Single-part, Ferracut/laser-ready DXF (1:1 mm, single CUT layer, closed contours, zero text/centerlines)
+export function generateLaserDxf(partId) {
+  const d = makeDxfWriter('CUT');
   const { wells } = getPvcWellsLayout();
   const zRear = getPlateRearZ();
+  const tieRods = getTieRodPositions();
 
-  if (sheetId === 'backplate') {
-    addRect('OUTLINE', 0, 0, M.galvW, M.galvH);
-    addText('TEXT', 5, M.galvH + 8, 6, `ELDON BACKPLATE 350x470mm (R1=${state.rail1Y}, R2=${state.rail2Y}, R3=${state.rail3Y})`);
-    getBackplateHoles().forEach((h) => {
-      addCircle('HOLES', h.x, h.y, h.d / 2);
-      addLine('CENTERLINES', h.x - h.d, h.y, h.x + h.d, h.y);
-      addLine('CENTERLINES', h.x, h.y - h.d, h.x, h.y + h.d);
-      addText('TEXT', h.x + h.d / 2 + 2, h.y + 1, 3.5, `${h.id} D${h.d}`);
-    });
-  } else if (sheetId === 'decks') {
-    // Pump deck at (0, 200)
-    addRect('OUTLINE', 0, 200, M.pumpDeckW, M.downpipeTotalZ);
-    addText('TEXT', 0, 356, 6, 'PUMP DECK 298x150mm');
+  if (partId === 'pump_plate') {
+    d.addRect('CUT', 0, 0, M.plateW, M.plateD);
     for (let r = 0; r < M.pumpRows; r++) {
       for (let c = 0; c < M.pumpCols; c++) {
         const p = getPumpWorldPos(c, r);
-        const cx = M.pumpDeckW / 2 + p.x, cy = 200 + (p.z - zRear);
-        addCircle('HOLES', cx, cy, 15.0);
-        addCircle('HOLES', cx - 24.25, cy, 1.75);
-        addCircle('HOLES', cx + 24.25, cy, 1.75);
+        const cx = M.plateW / 2 + p.x, cy = p.z - zRear;
+        d.addCircle('CUT', cx, cy, 15.0);
+        d.addCircle('CUT', cx - 24.25, cy, 1.75);
+        d.addCircle('CUT', cx + 24.25, cy, 1.75);
       }
     }
-    // PVC well deck at (340, 200)
-    addRect('OUTLINE', 340, 200, 286, M.downpipeTotalZ);
-    addText('TEXT', 340, 356, 6, 'PVC WELL DECK 286x150mm');
+    tieRods.forEach((tr) => d.addCircle('CUT', M.plateW / 2 + tr.x, tr.lz, M.tieRodHoleD / 2));
+  } else if (partId === 'pvc_plate') {
+    d.addRect('CUT', 0, 0, M.plateW, M.plateD);
     wells.forEach((w) => {
-      const cx = 340 + 143 + w.x, cy = 200 + (w.z - zRear);
-      addCircle('HOLES', cx, cy, 17.0);
-      addCircle('HOLES', cx + 21.0, cy, 3.25);
-      addText('TEXT', cx - 4, cy - 2, 4, `U${w.unitIdx + 1}`);
+      const cx = M.plateW / 2 + w.x, cy = w.z - zRear;
+      d.addCircle('CUT', cx, cy, 17.0);
+      d.addCircle('CUT', cx + 21.0, cy, 3.25);
     });
-    // Gland bulkhead at (0, 40)
-    addRect('OUTLINE', 0, 40, M.glandW, M.glandD);
-    addText('TEXT', 0, 132, 6, 'GLAND BULKHEAD 294x86mm');
+    tieRods.forEach((tr) => d.addCircle('CUT', M.plateW / 2 + tr.x, tr.lz, M.tieRodHoleD / 2));
+  } else if (partId === 'gland_plate') {
+    d.addRect('CUT', 0, 0, M.glandW, M.glandD);
     for (let i = 0; i < M.units; i++) {
       const pIn = getGlandPortPos(i, 'IN'), pOut = getGlandPortPos(i, 'OUT');
-      addCircle('HOLES', M.glandW / 2 + pIn.x, 40 + M.glandD / 2 + (pIn.z - M.glandCenterZ), 4.25);
-      addCircle('HOLES', M.glandW / 2 + pOut.x, 40 + M.glandD / 2 + (pOut.z - M.glandCenterZ), 4.25);
+      d.addCircle('CUT', M.glandW / 2 + pIn.x, M.glandD / 2 + (pIn.z - M.glandCenterZ), 4.25);
+      d.addCircle('CUT', M.glandW / 2 + pOut.x, M.glandD / 2 + (pOut.z - M.glandCenterZ), 4.25);
     }
-    [-14, 0, 14].forEach((ux) => addCircle('HOLES', M.glandW / 2 + ux, 40 + M.glandD / 2 - 32, 6.5));
-    // U-Plate at (340, 40)
-    addRect('OUTLINE', 340, 40, 45, 25);
-    addCircle('HOLES', 340 + 12.5, 40 + 12.5, 5.25);
-    addCircle('HOLES', 340 + 33.5, 40 + 12.5, 3.25);
-    addText('TEXT', 340, 70, 5, 'U-PVC FLOAT PLATE 45x25mm');
+    [-14, 0, 14].forEach((ux) => d.addCircle('CUT', M.glandW / 2 + ux, M.glandD / 2 - 32, 6.5));
+  } else if (partId === 'float_u_plate') {
+    addUPlateContour(d, 0, 0);
+  } else if (partId === 'backplate') {
+    d.addRect('CUT', 0, 0, M.galvW, M.galvH);
+    getBackplateHoles().forEach((h) => d.addCircle('CUT', h.x, h.y, h.d / 2));
+  }
+  return d.finish();
+}
+
+export function generateDxfForSheet(sheetId) {
+  const d = makeDxfWriter(null);
+  const { wells } = getPvcWellsLayout();
+  const zRear = getPlateRearZ();
+  const tieRods = getTieRodPositions();
+
+  if (sheetId === 'backplate') {
+    d.addRect('OUTLINE', 0, 0, M.galvW, M.galvH);
+    d.addText('TEXT', 5, M.galvH + 8, 6, `ELDON BACKPLATE 350x470mm (R1=${state.rail1Y}, R2=${state.rail2Y}, R3=${state.rail3Y})`);
+    getBackplateHoles().forEach((h) => {
+      d.addCircle('HOLES', h.x, h.y, h.d / 2);
+      d.addLine('CENTERLINES', h.x - h.d, h.y, h.x + h.d, h.y);
+      d.addLine('CENTERLINES', h.x, h.y - h.d, h.x, h.y + h.d);
+      d.addText('TEXT', h.x + h.d / 2 + 2, h.y + 1, 3.5, `${h.id} D${h.d}`);
+    });
+  } else if (sheetId === 'decks') {
+    // Pump Plate (320 x 150 mm) at (0, 200)
+    d.addRect('OUTLINE', 0, 200, M.plateW, M.plateD);
+    d.addText('TEXT', 0, 356, 6, 'PUMP PLATE 320x150x3mm FLAT');
+    for (let r = 0; r < M.pumpRows; r++) {
+      for (let c = 0; c < M.pumpCols; c++) {
+        const p = getPumpWorldPos(c, r);
+        const cx = M.plateW / 2 + p.x, cy = 200 + (p.z - zRear);
+        d.addCircle('HOLES', cx, cy, 15.0);
+        d.addCircle('HOLES', cx - 24.25, cy, 1.75);
+        d.addCircle('HOLES', cx + 24.25, cy, 1.75);
+      }
+    }
+    tieRods.forEach((tr) => d.addCircle('HOLES', M.plateW / 2 + tr.x, 200 + tr.lz, M.tieRodHoleD / 2));
+
+    // PVC Column Plate (320 x 150 mm) at (360, 200)
+    d.addRect('OUTLINE', 360, 200, M.plateW, M.plateD);
+    d.addText('TEXT', 360, 356, 6, 'PVC COLUMN PLATE 320x150x3mm FLAT');
+    wells.forEach((w) => {
+      const cx = 360 + M.plateW / 2 + w.x, cy = 200 + (w.z - zRear);
+      d.addCircle('HOLES', cx, cy, 17.0);
+      d.addCircle('HOLES', cx + 21.0, cy, 3.25);
+      d.addText('TEXT', cx - 4, cy - 2, 4, `U${w.unitIdx + 1}`);
+    });
+    tieRods.forEach((tr) => d.addCircle('HOLES', 360 + M.plateW / 2 + tr.x, 200 + tr.lz, M.tieRodHoleD / 2));
+
+    // Gland bulkhead at (0, 40)
+    d.addRect('OUTLINE', 0, 40, M.glandW, M.glandD);
+    d.addText('TEXT', 0, 132, 6, 'GLAND BULKHEAD 294x86mm');
+    for (let i = 0; i < M.units; i++) {
+      const pIn = getGlandPortPos(i, 'IN'), pOut = getGlandPortPos(i, 'OUT');
+      d.addCircle('HOLES', M.glandW / 2 + pIn.x, 40 + M.glandD / 2 + (pIn.z - M.glandCenterZ), 4.25);
+      d.addCircle('HOLES', M.glandW / 2 + pOut.x, 40 + M.glandD / 2 + (pOut.z - M.glandCenterZ), 4.25);
+    }
+    [-14, 0, 14].forEach((ux) => d.addCircle('HOLES', M.glandW / 2 + ux, 40 + M.glandD / 2 - 32, 6.5));
+
+    // U-Plate at (360, 40) — exact U-slot closed contour!
+    addUPlateContour(d, 360, 40);
+    d.addText('TEXT', 360, 70, 5, 'U-FLOAT PLATE 45x25mm');
   } else {
     // GA Front + Side exact 1:1 millimeter elevation
-    addRect('OUTLINE', 0, 0, M.encW, M.encH);
-    addRect('OUTLINE', 460, 0, M.encD, M.encH);
+    d.addRect('OUTLINE', 0, 0, M.encW, M.encH);
+    d.addRect('OUTLINE', 460, 0, M.encD, M.encH);
     [state.rail1Y, state.rail2Y, state.rail3Y].forEach((ry) => {
-      addRect('RAILS', 10, ry - 17.5, M.railLen, 35);
+      d.addRect('RAILS', 10, ry - 17.5, M.railLen, 35);
     });
-    addRect('DECKS', (M.encW - M.pumpDeckW) / 2, state.rail1Y - 12, M.pumpDeckW, M.downpipeH);
-    addRect('DECKS', (M.encW - 286) / 2, state.rail2Y - 22, 286, M.downpipeH);
-    addRect('DECKS', 460 + zRear, state.rail1Y - 12, M.downpipeTotalZ, M.downpipeH);
-    addRect('DECKS', 460 + zRear, state.rail2Y - 22, M.downpipeTotalZ, M.downpipeH);
-    addText('TEXT', 0, M.encH + 12, 8, `ELDON MAS0504021R1021 GA (${state.routeArch.toUpperCase()})`);
+    d.addRect('DECKS', (M.encW - M.plateW) / 2, state.rail1Y - 12, M.plateW, M.plateT);
+    d.addRect('DECKS', (M.encW - M.plateW) / 2, state.rail2Y - 22, M.plateW, M.plateT);
+    d.addRect('DECKS', 460 + zRear, state.rail1Y - 12, M.plateD, M.plateT);
+    d.addRect('DECKS', 460 + zRear, state.rail2Y - 22, M.plateD, M.plateT);
+    d.addText('TEXT', 0, M.encH + 12, 8, `ELDON MAS0504021R1021 GA (${state.routeArch.toUpperCase()})`);
   }
 
-  out.push('0', 'ENDSEC', '0', 'EOF');
-  return out.join('\n');
+  return d.finish();
 }
 
 export function generateCutListCsv() {
