@@ -57,7 +57,7 @@ const tieRods = [
   { x:  M.tieRodX, y: M.tieRodZFront }
 ];
 
-// 1. Pump Plate (320 x 150 mm) — qty 1
+// 1. Pump Plate (320 x 150 mm) — qty 1 (independent lower deck, no tie-rod holes)
 {
   const d = makeDxf();
   d.addRect(M.plateW, M.plateD);
@@ -69,9 +69,6 @@ const tieRods = [
       d.addCircle(cx - 24.25, cy, 1.75);
       d.addCircle(cx + 24.25, cy, 1.75);
     }
-  }
-  for (const tr of tieRods) {
-    d.addCircle(M.plateW / 2 + tr.x, tr.y, M.tieRodHoleD / 2);
   }
   fs.writeFileSync(path.join(outDir, 'pump_plate_320x150.dxf'), d.finish());
 }
