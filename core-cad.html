@@ -1498,8 +1498,32 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    // One-tap quick toggles for Yellow Box (shell + door) & Backing Plate
+    const btnQuickBox = document.getElementById('btn-quick-box');
+    const btnQuickPlate = document.getElementById('btn-quick-plate');
+    function syncQuickToggles() {
+      const boxOn = state.vis.encShell || state.vis.encDoor;
+      btnQuickBox.textContent = `Yellow Box: ${boxOn ? 'ON' : 'OFF'}`;
+      btnQuickBox.style.opacity = boxOn ? '1' : '0.5';
+      const bpOn = state.vis.backplate;
+      btnQuickPlate.textContent = `Backplate: ${bpOn ? 'ON' : 'OFF'}`;
+      btnQuickPlate.style.opacity = bpOn ? '1' : '0.5';
+    }
+    btnQuickBox.addEventListener('click', () => {
+      const next = !(state.vis.encShell || state.vis.encDoor);
+      state.vis.encShell = next;
+      state.vis.encDoor = next;
+      applyComponentStates(); renderPartsList(); syncQuickToggles();
+    });
+    btnQuickPlate.addEventListener('click', () => {
+      state.vis.backplate = !state.vis.backplate;
+      applyComponentStates(); renderPartsList(); syncQuickToggles();
+    });
+    document.addEventListener('click', () => setTimeout(syncQuickToggles, 0));
+
     renderPartsList();
     rebuildAll();
+    syncQuickToggles();
 
     let prev = performance.now();
     (function animate(now) {
