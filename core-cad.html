@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1120" />
-  <title>Core CAD — Separate Pump Plate &amp; PVC Collar Pair</title>
+  <title>Core CAD — High-Fidelity Independent Decks</title>
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,10 +19,10 @@
   </script>
   <style>
     :root {
-      --bg: #0b1120;
+      --bg: #090f1d;
       --panel: rgba(15, 23, 42, 0.94);
       --panel-soft: rgba(30, 41, 59, 0.72);
-      --border: rgba(148, 163, 184, 0.24);
+      --border: rgba(148, 163, 184, 0.22);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
@@ -63,41 +63,41 @@
     .status-pill.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.45); }
     .status-pill.bad { color: var(--bad); border-color: rgba(251, 113, 133, 0.55); }
 
-    /* Compact Live Mini-HUD Strip (Mobile-First, right under topbar) */
+    /* Live Mini-HUD Strip */
     .mini-hud {
       position: fixed; top: calc(58px + var(--safe-t)); left: 8px; right: 8px; z-index: 16;
       display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
-      pointer-events: auto;
     }
     .mini-hud::-webkit-scrollbar { display: none; }
     .chip {
       flex: 0 0 auto; padding: 5px 9px; border-radius: 8px;
-      background: rgba(15, 23, 42, 0.82); border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.84); border: 1px solid var(--border);
       font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.25;
       backdrop-filter: blur(8px);
     }
     .chip span { color: var(--muted); margin-right: 4px; text-transform: uppercase; font-size: 9px; }
     .chip strong { font-weight: 700; }
 
-    /* Shared Buttons (Thumb-friendly >= 40px) */
+    /* Shared Buttons */
     .btn {
       appearance: none; border: 1px solid var(--border); background: var(--panel-soft);
-      color: var(--text); font-size: 12px; font-weight: 600; min-height: 40px; padding: 8px 12px;
+      color: var(--text); font-size: 12px; font-weight: 600; min-height: 40px; padding: 7px 10px;
       border-radius: 9px; cursor: pointer; touch-action: manipulation;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       transition: background 0.12s ease, border-color 0.12s ease;
     }
     .btn:active { transform: scale(0.98); }
     .btn.is-active { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); color: #7dd3fc; }
     .btn-dxf { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .btn-sm { min-height: 32px; padding: 4px 8px; font-size: 11px; border-radius: 7px; }
 
-    /* Mobile-First Slide-Up Bottom Sheet */
+    /* Mobile-First Slide-Up Sheet */
     .sheet {
       position: fixed; left: 0; right: 0; bottom: calc(var(--dock-h) + var(--safe-b)); z-index: 25;
-      max-height: 58vh; background: var(--panel); border-top: 1px solid var(--border);
+      max-height: 60vh; background: var(--panel); border-top: 1px solid var(--border);
       border-radius: 16px 16px 0 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       display: none; flex-direction: column; overflow: hidden;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.48);
     }
     .sheet.is-open { display: flex; }
     .sheet-handle {
@@ -116,34 +116,56 @@
     }
     .sheet-body {
       padding: 12px 14px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      display: flex; flex-direction: column; gap: 14px;
+      display: flex; flex-direction: column; gap: 12px;
     }
 
-    /* Sheet Contents */
+    /* Controls & Lists */
     .sec h3 {
       font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--muted); margin-bottom: 8px;
+      color: var(--muted); margin-bottom: 7px;
     }
-    .ctrl { margin-bottom: 12px; }
+    .ctrl { margin-bottom: 10px; }
     .ctrl:last-child { margin-bottom: 0; }
-    .ctrl-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+    .ctrl-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
     .ctrl-val { font-family: "JetBrains Mono", monospace; color: var(--accent); font-weight: 700; }
-    input[type="range"] {
-      width: 100%; height: 28px; background: transparent; cursor: pointer; accent-color: var(--accent);
-    }
-    input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    input[type="range"] { width: 100%; height: 26px; background: transparent; cursor: pointer; accent-color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .unit-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .chk {
-      display: flex; align-items: center; gap: 8px; font-size: 12px; min-height: 40px;
-      padding: 0 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel-soft);
-      cursor: pointer;
+    .search-input {
+      width: 100%; min-height: 36px; padding: 6px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.9); color: var(--text);
+      font-size: 12px; outline: none;
     }
-    .chk input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Individual Component Tree Rows */
+    .part-cat {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin: 6px 0 3px;
+    }
+    .part-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.45);
+    }
+    .part-row.is-hidden-part { opacity: 0.48; }
+    .part-meta { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+    .part-swatch { width: 9px; height: 9px; border-radius: 3px; flex: 0 0 auto; }
+    .part-name { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .part-actions { display: flex; gap: 4px; flex: 0 0 auto; }
+    .icon-btn {
+      appearance: none; min-width: 34px; height: 30px; padding: 0 7px; border-radius: 6px;
+      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.85); color: var(--muted);
+      font-size: 10px; font-weight: 700; cursor: pointer; touch-action: manipulation;
+    }
+    .icon-btn.is-on { color: #e2e8f0; border-color: rgba(52, 211, 153, 0.5); background: rgba(16, 185, 129, 0.16); }
+    .icon-btn.is-xray { color: #7dd3fc; border-color: var(--accent); background: rgba(56, 189, 248, 0.22); }
+    .icon-btn.is-off { color: var(--bad); border-color: rgba(251, 113, 133, 0.35); background: rgba(251, 113, 133, 0.08); }
+
+    /* BOM & Notes */
     .bom-item {
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 11px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px;
       background: rgba(30, 41, 59, 0.52); display: flex; flex-direction: column; gap: 3px;
     }
     .bom-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -159,38 +181,38 @@
     .warn { color: var(--warn); }
     .bad { color: var(--bad); }
 
-    /* Bottom Thumb Navigation Dock */
+    /* Thumb-Zone Bottom Dock (5 Tabs) */
     .dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       height: calc(var(--dock-h) + var(--safe-b));
-      padding: 6px 8px calc(6px + var(--safe-b));
-      background: rgba(11, 17, 32, 0.96); border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + var(--safe-b));
+      background: rgba(9, 15, 29, 0.96); border-top: 1px solid var(--border);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
     }
     .dock-btn {
       appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
-      border-radius: 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+      border-radius: 10px; font-size: 10px; font-weight: 600; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       touch-action: manipulation;
     }
-    .dock-btn .ico { font-size: 16px; line-height: 1; }
+    .dock-btn .ico { display: flex; align-items: center; justify-content: center; }
     .dock-btn.is-active {
       color: var(--accent); background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35);
     }
 
-    /* Desktop Upgrade (>= 900px): Classic Side Sheet Layout */
+    /* Desktop Upgrade (>= 900px) */
     @media (min-width: 900px) {
       .topbar { top: 12px; left: 12px; right: 12px; padding: 9px 14px; }
       .brand h1 { font-size: 14px; }
       .brand span { font-size: 11px; }
-      .mini-hud { top: 68px; left: 12px; right: auto; max-width: calc(100vw - 380px); }
+      .mini-hud { top: 68px; left: 12px; right: auto; max-width: calc(100vw - 400px); }
       .dock {
-        left: 12px; right: auto; bottom: 12px; width: 340px; height: 56px;
+        left: 12px; right: auto; bottom: 12px; width: 372px; height: 56px;
         padding: 6px; border: 1px solid var(--border); border-radius: 12px;
       }
       .sheet {
-        left: 12px; right: auto; bottom: 78px; top: 114px; width: 340px; max-height: none;
+        left: 12px; right: auto; bottom: 78px; top: 114px; width: 372px; max-height: none;
         border: 1px solid var(--border); border-radius: 12px;
       }
       .sheet-handle { display: none; }
@@ -205,7 +227,7 @@
       <div class="dot"></div>
       <div class="brand-text">
         <h1>Core CAD — Independent Decks</h1>
-        <span>1× Pump Plate &bull; 2× PVC Collar (M6 Joined) &bull; Rail 3 Only</span>
+        <span>1× Pump Plate &bull; 2× PVC Collar (M6) &bull; Rail 3 Wiring Only</span>
       </div>
     </div>
     <div id="top-clash-pill" class="status-pill ok">0 Clashes</div>
@@ -213,10 +235,11 @@
 
   <div class="mini-hud">
     <div class="chip"><span>Collar</span><strong id="hud-collar" class="ok">49 mm</strong></div>
-    <div class="chip"><span>PVC M6 Rod</span><strong id="hud-rod">85 mm</strong></div>
+    <div class="chip"><span>PVC Rod</span><strong id="hud-rod">85 mm</strong></div>
     <div class="chip"><span>Pump→Tee</span><strong id="hud-gap" class="ok">51 mm</strong></div>
     <div class="chip"><span>Door</span><strong id="hud-door" class="ok">+21.5 mm</strong></div>
-    <div class="chip"><span>Min Clear</span><strong id="hud-clear" class="ok">—</strong></div>
+    <div class="chip"><span>Explode</span><strong id="hud-explode">0%</strong></div>
+    <div class="chip"><span>Clear</span><strong id="hud-clear" class="ok">—</strong></div>
   </div>
 
   <!-- Slide-Up Sheet (Mobile) / Floating Left Drawer (Desktop) -->
@@ -230,9 +253,21 @@
     <!-- Tab: Controls -->
     <div id="tab-controls" class="sheet-body">
       <div class="sec">
+        <h3>Exploded Assembly &amp; Door</h3>
+        <div class="ctrl">
+          <div class="ctrl-top"><span>Explode View</span><span id="val-explode" class="ctrl-val">0%</span></div>
+          <input id="sl-explode" type="range" min="0" max="100" step="1" value="0" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><span>Door Open Angle</span><span id="val-door" class="ctrl-val">112°</span></div>
+          <input id="sl-door" type="range" min="0" max="135" step="1" value="112" />
+        </div>
+      </div>
+
+      <div class="sec">
         <h3>Independent Deck Heights</h3>
         <div class="ctrl">
-          <div class="ctrl-top"><span>Pump Plate Y (Lower, Separate)</span><span id="val-pumpY" class="ctrl-val">112 mm</span></div>
+          <div class="ctrl-top"><span>Pump Plate Y (Separate Lower)</span><span id="val-pumpY" class="ctrl-val">112 mm</span></div>
           <input id="sl-pumpY" type="range" min="70" max="165" step="2" value="112" />
         </div>
         <div class="ctrl">
@@ -244,12 +279,12 @@
           <input id="sl-pvcHighY" type="range" min="250" max="380" step="2" value="314" />
         </div>
         <div class="ctrl">
-          <div class="ctrl-top"><span>Rail 3 (Wiring Clips) Y</span><span id="val-rail3Y" class="ctrl-val">446 mm</span></div>
+          <div class="ctrl-top"><span>Rail 3 (Wiring Only) Y</span><span id="val-rail3Y" class="ctrl-val">446 mm</span></div>
           <input id="sl-rail3Y" type="range" min="415" max="470" step="1" value="446" />
         </div>
         <div class="ctrl">
-          <div class="ctrl-top"><span>Door Open Angle</span><span id="val-door" class="ctrl-val">112°</span></div>
-          <input id="sl-door" type="range" min="0" max="135" step="1" value="112" />
+          <div class="ctrl-top"><span>Float Calibration Offset</span><span id="val-floatCal" class="ctrl-val">0 mm</span></div>
+          <input id="sl-floatCal" type="range" min="-15" max="25" step="1" value="0" />
         </div>
       </div>
 
@@ -261,16 +296,27 @@
           <button data-arch="side_risers" class="btn arch-btn" type="button">5L / 5R Risers</button>
           <button data-arch="thru_deck" class="btn arch-btn" type="button">Thru-Plate</button>
         </div>
-        <div class="grid-2" style="margin-top:8px;">
+        <div class="grid-2" style="margin-top:7px;">
           <button data-tube="silicone" class="btn tube-btn is-active" type="button">3×5 Silicone</button>
           <button data-tube="pu" class="btn tube-btn" type="button">4×2.5 PU</button>
         </div>
       </div>
 
       <div class="sec">
-        <h3>Isolate Unit</h3>
+        <h3>Isolate Unit (U1–U10)</h3>
         <div id="unit-pills" class="unit-pills"></div>
       </div>
+    </div>
+
+    <!-- Tab: Individual Parts Toggle (Hide / X-Ray) -->
+    <div id="tab-parts" class="sheet-body" style="display:none;">
+      <div class="grid-3">
+        <button id="btn-parts-showall" class="btn btn-sm" type="button">Show All</button>
+        <button id="btn-parts-xrayall" class="btn btn-sm" type="button">X-Ray Shell</button>
+        <button id="btn-parts-reset" class="btn btn-sm" type="button">Reset</button>
+      </div>
+      <input id="parts-search" class="search-input" type="search" placeholder="Filter 25 components..." />
+      <div id="parts-list" style="display:flex; flex-direction:column; gap:5px;"></div>
     </div>
 
     <!-- Tab: Views -->
@@ -285,17 +331,19 @@
         </div>
       </div>
       <div class="sec">
-        <h3>Visibility &amp; X-Ray</h3>
-        <div class="checks">
-          <label class="chk"><input id="chk-tubes" type="checkbox" checked />Tubing</label>
-          <label class="chk"><input id="chk-pvc-xray" type="checkbox" />X-Ray PVC</label>
-          <label class="chk"><input id="chk-plate-xray" type="checkbox" />X-Ray Plates</label>
-          <label class="chk"><input id="chk-rail3" type="checkbox" checked />Rail 3 Clips</label>
-          <label class="chk"><input id="chk-gland" type="checkbox" checked />Gland Plate</label>
-          <label class="chk"><input id="chk-backplate" type="checkbox" checked />Backplate</label>
+        <h3>Quick Cut Views</h3>
+        <div class="grid-2">
+          <button id="btn-qv-internals" class="btn" type="button">Internals Only</button>
+          <button id="btn-qv-plates" class="btn" type="button">Plates &amp; Brackets</button>
+          <button id="btn-qv-pumps" class="btn" type="button">Pump Deck</button>
+          <button id="btn-qv-pvc" class="btn" type="button">PVC Collar Stack</button>
         </div>
       </div>
-      <p class="hint">One-finger drag: Orbit &bull; Two-finger pinch/drag: Zoom &amp; Pan &bull; 1 unit = 1 mm</p>
+      <div class="sec">
+        <h3>Animation</h3>
+        <button id="btn-toggle-spin" class="btn is-active" type="button" style="width:100%;">Spin Pump Rotors: ON</button>
+      </div>
+      <p class="hint">One-finger drag: Orbit &bull; Pinch / two-finger drag: Zoom &amp; Pan &bull; 1 unit = 1 mm</p>
     </div>
 
     <!-- Tab: Ferracut DXF -->
@@ -308,22 +356,23 @@
         <button id="dxf-uplate" class="btn btn-dxf" type="button">U-Plate (×10)</button>
       </div>
       <div class="note">
-        <strong>Upper &amp; lower decks are separate:</strong> The 4× M6 tie-rod holes are only on the <strong>PVC Collar Plate (×2)</strong>. The lower <strong>Pump Plate (×1)</strong> mounts independently on its own L-brackets.
+        <strong>Independent decks:</strong> The 4× M6 tie-rod holes are only on <strong>PVC Collar Plate (×2)</strong>. The lower <strong>Pump Plate (×1)</strong> mounts independently on its own 3× L-brackets.
       </div>
       <div class="note">
-        <strong>DFM check:</strong> On the PVC collar DXF, the Ø34 well and Ø6.5 M6 float hole are spaced at 21.0 mm (0.75 mm web). If Ferracut flags it, widen to 24.5 mm (4.25 mm web) and match the U-plate.
+        <strong>DFM note:</strong> On the PVC collar DXF, Ø34 well and Ø6.5 M6 float hole are at 21.0 mm pitch (0.75 mm web). Widen to 24.5 mm (4.25 mm web) if Ferracut flags it.
       </div>
     </div>
 
     <!-- Tab: BOM -->
     <div id="tab-bom" class="sheet-body" style="display:none;">
-      <div id="bom-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div id="bom-list" style="display:flex; flex-direction:column; gap:7px;"></div>
     </div>
   </section>
 
-  <!-- Thumb-Zone Bottom Dock -->
+  <!-- Thumb-Zone Bottom Dock (5 Tabs) -->
   <nav class="dock" aria-label="Primary Controls">
     <button class="dock-btn" data-tab="controls" type="button"><span class="ico">sliders</span><span>Controls</span></button>
+    <button class="dock-btn" data-tab="parts" type="button"><span class="ico">layers</span><span>Parts</span></button>
     <button class="dock-btn" data-tab="views" type="button"><span class="ico">eye</span><span>Views</span></button>
     <button class="dock-btn" data-tab="dxf" type="button"><span class="ico">download</span><span>DXF</span></button>
     <button class="dock-btn" data-tab="bom" type="button"><span class="ico">list</span><span>BOM</span></button>
@@ -333,17 +382,18 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    // Replace text icons with crisp minimal SVGs
+    // Crisp minimal SVG icons
     const ICONS = {
-      sliders: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2"/></svg>',
-      eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
-      download: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>',
-      list: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>'
+      sliders: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2"/></svg>',
+      layers: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      eye: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+      download: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>',
+      list: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>'
     };
     document.querySelectorAll('.dock-btn .ico').forEach((el) => { el.innerHTML = ICONS[el.textContent.trim()] || ''; });
 
     // =========================================================================
-    // 1. Core Locked Metric Constants (1 Three.js unit = 1 mm)
+    // 1. Constants, Component Registry & Reactive State
     // =========================================================================
     const M = {
       units: 10,
@@ -365,35 +415,72 @@
       0x84cc16, 0xf97316, 0xa855f7, 0x14b8a6, 0xf43f5e
     ];
 
+    // Every single individual component is toggleable (Visible + X-Ray + Explode offset)
+    const COMPONENT_DEFS = [
+      { id: 'encShell',      cat: 'Enclosure',  label: 'Cabinet Shell (RAL 1021)',        swatch: '#eab308', exp: [0, 0, -65] },
+      { id: 'encDoor',       cat: 'Enclosure',  label: 'Hinged Door, Gasket & Locks',     swatch: '#facc15', exp: [0, 0, 145] },
+      { id: 'backplate',     cat: 'Enclosure',  label: 'Galvanized Backplate & Studs',    swatch: '#94a3b8', exp: [0, 0, -25] },
+
+      { id: 'pumpPlate',     cat: 'Pump Deck',  label: 'Pump Plate (320×150×3 mm)',       swatch: '#cbd5e1', exp: [0, -28, 12] },
+      { id: 'pumpBrackets',  cat: 'Pump Deck',  label: 'Pump L-Brackets (×3)',            swatch: '#64748b', exp: [0, -28, -28] },
+      { id: 'pumpMotors',    cat: 'Pump Deck',  label: 'Motors, Labels & Flanges (×20)',  swatch: '#d1d5db', exp: [0, 22, 12] },
+      { id: 'pumpHeads',     cat: 'Pump Deck',  label: 'Blue Heads, Rotors & Barbs (×20)',swatch: '#0284c7', exp: [0, -64, 12] },
+      { id: 'pumpHardware',  cat: 'Pump Deck',  label: 'M3×16 Bolts & Nylocs (×40)',      swatch: '#2563eb', exp: [0, -4, 12] },
+
+      { id: 'pvcLowPlate',   cat: 'PVC Stack',  label: 'PVC Lower Collar (320×150)',      swatch: '#e2e8f0', exp: [0, -6, 18] },
+      { id: 'pvcHighPlate',  cat: 'PVC Stack',  label: 'PVC Upper Collar (320×150)',      swatch: '#e2e8f0', exp: [0, 44, 18] },
+      { id: 'pvcBrackets',   cat: 'PVC Stack',  label: 'PVC L-Brackets (×4)',             swatch: '#64748b', exp: [0, 18, -26] },
+      { id: 'pvcTieRods',    cat: 'PVC Stack',  label: 'M6 Tie-Rods & Nylocs (×4)',       swatch: '#3b82f6', exp: [0, 74, 18] },
+      { id: 'pvcPipes',      cat: 'PVC Stack',  label: 'Hollow DN25 PVC Wells (×10)',     swatch: '#f8fafc', exp: [0, 88, 18] },
+      { id: 'pvcWater',      cat: 'PVC Stack',  label: 'Water Columns & Meniscus (×10)',  swatch: '#0ea5e9', exp: [0, 88, 18] },
+      { id: 'pvcFittings',   cat: 'PVC Stack',  label: 'Reducers, Adaptors & Tees (×10)', swatch: '#bfdbfe', exp: [0, -46, 18] },
+      { id: 'pvcFloats',     cat: 'PVC Stack',  label: 'Float Switches & U-Plates (×10)', swatch: '#fde68a', exp: [0, 148, 18] },
+      { id: 'pvcCalRods',    cat: 'PVC Stack',  label: 'M6 Cal Rods & Brass Nuts (×10)',  swatch: '#d97706', exp: [0, 122, 18] },
+
+      { id: 'rail3Din',      cat: 'Electrical', label: 'Rail 3 TS35 DIN Rail',            swatch: '#94a3b8', exp: [0, 76, -12] },
+      { id: 'rail3Clips',    cat: 'Electrical', label: 'Lever Terminal Clips (WAGO)',     swatch: '#f97316', exp: [0, 76, 42] },
+
+      { id: 'glandPlate',    cat: 'Plumbing',   label: 'Bottom Gland Bulkhead Plate',     swatch: '#fef3c7', exp: [0, -76, 10] },
+      { id: 'glandBarbs',    cat: 'Plumbing',   label: 'Bulkhead Barbs & O-Rings (×20)',  swatch: '#e2e8f0', exp: [0, -96, 10] },
+      { id: 'wallClips',     cat: 'Plumbing',   label: 'Wall 5-Slot Silicone Clips',      swatch: '#64748b', exp: [0, 0, 0] },
+      { id: 'flowSensors',   cat: 'Plumbing',   label: 'Inline EPT Flow Sensors (×10)',   swatch: '#10b981', exp: [0, 0, 26] },
+      { id: 'tubing',        cat: 'Plumbing',   label: 'Tubing Loops (×20)',              swatch: '#06b6d4', exp: [0, 0, 28] },
+      { id: 'clashes',       cat: 'Plumbing',   label: 'Clash / Clearance Markers',       swatch: '#f43f5e', exp: [0, 0, 28] }
+    ];
+
     const state = {
       pumpY: 112,
       pvcLowY: 262,
       pvcHighY: 314,
       rail3Y: 446,
+      floatCal: 0,
       doorDeg: 112,
+      explode: 0,
       routeArch: 'left_right',
       tubingType: 'silicone',
-      showTubes: true,
-      pvcXray: false,
-      plateXray: false,
-      showRail3: true,
-      showGland: true,
-      showBackplate: true,
-      isolateUnit: -1
+      isolateUnit: -1,
+      spinRotors: true,
+      partsFilter: '',
+      vis: {},
+      xray: {}
     };
+    COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = true; state.xray[d.id] = false; });
 
     let routing = { totalInternalMm: 0, clashes: [], minClearMm: 0, elbows: 0, joiners: 0 };
+    const pumpRotors = [];
+    const compGroups = {};
+    let doorPivot = null;
 
     // =========================================================================
-    // 2. Three.js Scene & Lighting
+    // 2. Three.js Scene, Renderer & Shared PBR Materials
     // =========================================================================
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1120);
+    scene.background = new THREE.Color(0x090f1d);
 
-    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 2, 4000);
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 2, 4200);
     const isDesktop = () => window.innerWidth >= 900;
-    camera.position.set(isDesktop() ? 380 : 440, isDesktop() ? 330 : 350, isDesktop() ? 660 : 880);
+    camera.position.set(isDesktop() ? 400 : 460, isDesktop() ? 330 : 350, isDesktop() ? 670 : 900);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -409,91 +496,155 @@
     controls.update();
 
     scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.95));
-    const dir = new THREE.DirectionalLight(0xffffff, 1.35);
-    dir.position.set(320, 560, 520);
-    dir.castShadow = true;
-    dir.shadow.mapSize.set(1024, 1024);
-    scene.add(dir);
-    const fill = new THREE.DirectionalLight(0x93c5fd, 0.45);
-    fill.position.set(-340, 220, -260);
-    scene.add(fill);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    keyLight.position.set(340, 580, 540);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -380; keyLight.shadow.camera.right = 380;
+    keyLight.shadow.camera.top = 560; keyLight.shadow.camera.bottom = -160;
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.5);
+    rimLight.position.set(-360, 240, -280);
+    scene.add(rimLight);
 
-    const grid = new THREE.GridHelper(1200, 24, 0x1e293b, 0x111827);
+    const grid = new THREE.GridHelper(1400, 28, 0x1e293b, 0x111827);
     grid.position.y = -2;
     scene.add(grid);
 
     const mats = {
-      eldon: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.42, metalness: 0.12 }),
-      eldonDoor: new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.38, metalness: 0.10, side: THREE.DoubleSide }),
-      galv: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.38, metalness: 0.72 }),
-      plate: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.78 }),
-      bracket: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35, metalness: 0.80 }),
-      din: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.32, metalness: 0.82 }),
-      chrome: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.18, metalness: 0.92 }),
+      eldon: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.42, metalness: 0.14 }),
+      eldonDoor: new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.36, metalness: 0.12 }),
+      galv: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.36, metalness: 0.76 }),
+      plate: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.80 }),
+      bracket: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.34, metalness: 0.82 }),
+      din: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.30, metalness: 0.84 }),
+      chrome: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.16, metalness: 0.94 }),
       rod: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.42, metalness: 0.85 }),
-      nylocBlue: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4 }),
-      dark: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.2 }),
-      pvc: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.36, metalness: 0.04 }),
-      pvcFit: new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.38, metalness: 0.05 }),
+      nylocBlue: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.38 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.22 }),
+      gasket: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 }),
+      pvc: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.36, metalness: 0.04, side: THREE.DoubleSide }),
+      pvcFit: new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.36, metalness: 0.05 }),
+      pvcWeld: new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.35 }),
+      ptfe: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }),
       whiteBarb: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 }),
-      motor: new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.26, metalness: 0.85 }),
-      headBlue: new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.32, metalness: 0.08 }),
+      siliconeClear: new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.55, roughness: 0.2 }),
+      water: new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.62, roughness: 0.12 }),
+      meniscus: new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0284c7, emissiveIntensity: 0.35 }),
+      motor: new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.24, metalness: 0.88 }),
+      motorLabel: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 }),
+      headBlue: new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.30, metalness: 0.10 }),
       flange: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.55 }),
-      brass: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.28, metalness: 0.85 }),
+      wireRed: new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.5 }),
+      wireBlk: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.26, metalness: 0.86 }),
       uPlate: new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.45 }),
       wagoBody: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5 }),
       wagoOrange: new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.35 }),
+      clipSil: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7 }),
+      flowDome: new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.48, roughness: 0.15 }),
+      pcb: new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.45 }),
+      ledOn: new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 1.5 }),
       dimmed: new THREE.MeshStandardMaterial({ color: 0x475569, transparent: true, opacity: 0.14, depthWrite: false }),
       clash: new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.9 })
     };
 
-    const groups = {
-      enclosure: new THREE.Group(),
-      backplate: new THREE.Group(),
-      pumpDeck: new THREE.Group(),
-      pvcDeck: new THREE.Group(),
-      rail3: new THREE.Group(),
-      gland: new THREE.Group(),
-      tubing: new THREE.Group(),
-      clashes: new THREE.Group()
-    };
-    Object.values(groups).forEach((g) => scene.add(g));
-    let doorPivot = null;
+    // Create dedicated Group per individual component
+    COMPONENT_DEFS.forEach((d) => {
+      const g = new THREE.Group();
+      g.name = d.id;
+      compGroups[d.id] = g;
+      scene.add(g);
+    });
 
-    function disposeGroup(grp) {
+    function clearGroup(grp) {
       while (grp.children.length) {
         const c = grp.children.pop();
         grp.remove(c);
-        c.traverse?.((obj) => { if (obj.geometry) obj.geometry.dispose?.(); });
+        c.traverse?.((obj) => {
+          if (obj.geometry) obj.geometry.dispose?.();
+        });
       }
     }
-    function addEdges(mesh, color = 0x334155, opacity = 0.45) {
+    function addEdges(mesh, color = 0x334155, opacity = 0.42) {
       mesh.add(new THREE.LineSegments(
         new THREE.EdgesGeometry(mesh.geometry),
         new THREE.LineBasicMaterial({ color, transparent: true, opacity })
       ));
     }
-    function hexGeo(af, h) {
-      return new THREE.CylinderGeometry(af / Math.sqrt(3), af / Math.sqrt(3), h, 6);
+    function tagOrigMat(root) {
+      root.traverse((o) => {
+        if (o.isMesh && !o.userData.origMat) o.userData.origMat = o.material;
+      });
     }
 
     // =========================================================================
-    // 3. Coordinate Helpers
+    // 3. Shared Parametric Geometry Helpers
     // =========================================================================
-    function getTieRods() {
-      return [
-        { x: -M.tieRodX, z: M.plateRearZ + M.tieRodZRear,  lz: M.tieRodZRear },
-        { x:  M.tieRodX, z: M.plateRearZ + M.tieRodZRear,  lz: M.tieRodZRear },
-        { x: -M.tieRodX, z: M.plateRearZ + M.tieRodZFront, lz: M.tieRodZFront },
-        { x:  M.tieRodX, z: M.plateRearZ + M.tieRodZFront, lz: M.tieRodZFront }
-      ];
+    const hexGeo = (af, h) => new THREE.CylinderGeometry(af / Math.sqrt(3), af / Math.sqrt(3), h, 6);
+
+    function createOctFlangeGeo() {
+      const s = new THREE.Shape();
+      s.moveTo(-27.2, -3.6); s.lineTo(-10.5, -16.0); s.lineTo(10.5, -16.0); s.lineTo(27.2, -3.6);
+      s.lineTo(27.2, 3.6); s.lineTo(10.5, 16.0); s.lineTo(-10.5, 16.0); s.lineTo(-27.2, 3.6);
+      s.closePath();
+      const g = new THREE.ExtrudeGeometry(s, { depth: 3.0, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 1 });
+      g.rotateX(-Math.PI / 2);
+      return g;
     }
-    function getPumpPos(c, r) {
-      return {
-        x: (c - (M.pumpCols - 1) / 2) * M.pumpPitchX,
-        z: M.plateRearZ + 22.0 + r * M.pumpPitchZ
-      };
+
+    function createHollowPipeGeo(od, id, h) {
+      const s = new THREE.Shape();
+      s.absarc(0, 0, od / 2, 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, id / 2, 0, Math.PI * 2, true);
+      s.holes.push(hole);
+      const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 24 });
+      g.rotateX(-Math.PI / 2);
+      return g;
     }
+
+    function createUPlateGeo() {
+      const s = new THREE.Shape();
+      // Matches exact 45x25 mm Ferracut DXF profile centered with M10 at (0,0) and M6 at (+21,0)
+      const cx = -12.5, cy = -12.5;
+      s.moveTo(cx, cy + 9.3); s.lineTo(cx, cy); s.lineTo(cx + 45, cy);
+      s.lineTo(cx + 45, cy + 25); s.lineTo(cx, cy + 25); s.lineTo(cx, cy + 15.7);
+      s.lineTo(cx + 8.3, cy + 15.7);
+      s.absarc(0, 0, 5.25, Math.atan2(3.2, -4.2), Math.atan2(-3.2, -4.2), true);
+      s.closePath();
+      const m6 = new THREE.Path();
+      m6.absarc(21.0, 0, 3.25, 0, Math.PI * 2, true);
+      s.holes.push(m6);
+      const g = new THREE.ExtrudeGeometry(s, { depth: 4.5, bevelEnabled: false, curveSegments: 18 });
+      g.rotateX(-Math.PI / 2);
+      return g;
+    }
+
+    function createTs35RailGeo(len) {
+      const s = new THREE.Shape(), t = 1.0;
+      s.moveTo(7.5, 17.5); s.lineTo(7.5, 12); s.lineTo(t, 12); s.lineTo(t, -12);
+      s.lineTo(7.5, -12); s.lineTo(7.5, -17.5); s.lineTo(7.5 - t, -17.5);
+      s.lineTo(7.5 - t, -13); s.lineTo(0, -13); s.lineTo(0, 13);
+      s.lineTo(7.5 - t, 13); s.lineTo(7.5 - t, 17.5); s.closePath();
+      const g = new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: false });
+      g.rotateY(-Math.PI / 2); g.translate(len / 2, 0, 0);
+      return g;
+    }
+
+    // =========================================================================
+    // 4. Coordinate Helpers
+    // =========================================================================
+    const getTieRods = () => [
+      { x: -M.tieRodX, z: M.plateRearZ + M.tieRodZRear,  lz: M.tieRodZRear },
+      { x:  M.tieRodX, z: M.plateRearZ + M.tieRodZRear,  lz: M.tieRodZRear },
+      { x: -M.tieRodX, z: M.plateRearZ + M.tieRodZFront, lz: M.tieRodZFront },
+      { x:  M.tieRodX, z: M.plateRearZ + M.tieRodZFront, lz: M.tieRodZFront }
+    ];
+    const getPumpPos = (c, r) => ({
+      x: (c - (M.pumpCols - 1) / 2) * M.pumpPitchX,
+      z: M.plateRearZ + 22.0 + r * M.pumpPitchZ
+    });
     function getWells() {
       const rowDefs = [
         { row: 0, xs: [-96, -32, 32, 96], z: M.plateRearZ + 27.0 },
@@ -518,16 +669,12 @@
         inS.sort((a, b) => a.r - b.r || a.c - b.c);
         outS.sort((a, b) => a.r - b.r || a.c - b.c);
         for (let u = 0; u < M.units; u++) {
-          const pIn = getPumpPos(inS[u].c, inS[u].r);
-          const pOut = getPumpPos(outS[u].c, outS[u].r);
+          const pIn = getPumpPos(inS[u].c, inS[u].r), pOut = getPumpPos(outS[u].c, outS[u].r);
           list.push({ unitIdx: u, role: 'IN', x: pIn.x, z: pIn.z });
           list.push({ unitIdx: u, role: 'OUT', x: pOut.x, z: pOut.z });
         }
       } else {
-        const pairs = [
-          [0,0,1],[0,2,3],[1,0,1],[1,2,3],[2,0,1],
-          [2,2,3],[3,0,1],[3,2,3],[4,0,1],[4,2,3]
-        ];
+        const pairs = [[0,0,1],[0,2,3],[1,0,1],[1,2,3],[2,0,1],[2,2,3],[3,0,1],[3,2,3],[4,0,1],[4,2,3]];
         pairs.forEach(([c, rIn, rOut], u) => {
           const pIn = getPumpPos(c, rIn), pOut = getPumpPos(c, rOut);
           list.push({ unitIdx: u, role: 'IN', x: pIn.x, z: pIn.z });
@@ -536,226 +683,387 @@
       }
       return list;
     }
-    function getGlandPort(u, role) {
-      const col = u % 5, row = Math.floor(u / 5);
-      return {
-        x: role === 'IN' ? (-132 + col * 22) : (44 + col * 22),
-        z: M.glandCenterZ - 16 + row * 28
-      };
-    }
-    function getWellTeeY() { return state.pvcLowY - 52.0; }
+    const getGlandPort = (u, role) => ({
+      x: role === 'IN' ? (-132 + (u % 5) * 22) : (44 + (u % 5) * 22),
+      z: M.glandCenterZ - 16 + Math.floor(u / 5) * 28
+    });
+    const getWellTeeY = () => state.pvcLowY - 52.0;
 
     // =========================================================================
-    // 4. Enclosure, Backplate & Direct L-Brackets
+    // 5. High-Fidelity Sub-Assembly Builders
     // =========================================================================
     function buildEnclosure() {
-      disposeGroup(groups.enclosure);
+      const shell = compGroups.encShell, doorGrp = compGroups.encDoor, bpGrp = compGroups.backplate;
+      clearGroup(shell); clearGroup(doorGrp); clearGroup(bpGrp);
+
       const { encW: w, encH: h, encD: d, wallT: t } = M;
-      const wall = (sx, sy, sz, x, y, z) => {
+      const addWall = (sx, sy, sz, x, y, z) => {
         const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mats.eldon);
         m.position.set(x, y, z); m.receiveShadow = true;
-        addEdges(m, 0xa16207, 0.4); groups.enclosure.add(m);
+        addEdges(m, 0xa16207, 0.42); shell.add(m);
       };
-      wall(w, h, t, 0, h / 2, t / 2);
-      wall(t, h, d, -w / 2 + t / 2, h / 2, d / 2);
-      wall(t, h, d,  w / 2 - t / 2, h / 2, d / 2);
-      wall(w, t, d, 0, h - t / 2, d / 2);
-      wall(w, t, d, 0, t / 2, d / 2);
+      addWall(w, h, t, 0, h / 2, t / 2);
+      addWall(t, h, d, -w / 2 + t / 2, h / 2, d / 2);
+      addWall(t, h, d,  w / 2 - t / 2, h / 2, d / 2);
+      addWall(w, t, d, 0, h - t / 2, d / 2);
+      addWall(w, t, d, 0, t / 2, d / 2);
 
+      // Rain-gutter front lip + 4x rear wall-mount lugs + left chrome pin hinges
+      const lipT = new THREE.Mesh(new THREE.BoxGeometry(w + 3, 5, 8), mats.eldon); lipT.position.set(0, h - 2.5, d + 2);
+      const lipB = new THREE.Mesh(new THREE.BoxGeometry(w + 3, 5, 6), mats.eldon); lipB.position.set(0, 2.5, d + 1);
+      shell.add(lipT, lipB);
+      [-w / 2 + 18, w / 2 - 18].forEach((mx) => [24, h - 24].forEach((my) => {
+        const lug = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 4), mats.dark);
+        lug.position.set(mx, my, -2.5); shell.add(lug);
+      }));
+      [95, 405].forEach((hy) => {
+        const pin = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 26, 16), mats.chrome);
+        pin.position.set(-w / 2 - 2.5, hy, d); shell.add(pin);
+      });
+
+      // Hinged door with stiffening lips, IP66 foam gasket & twin quarter-turn cam locks
       doorPivot = new THREE.Group();
       doorPivot.position.set(-w / 2, 0, d);
-      const door = new THREE.Mesh(new THREE.BoxGeometry(w, h, 2.4), mats.eldonDoor);
-      door.position.set(w / 2, h / 2, 1.2);
-      addEdges(door, 0xca8a04, 0.5);
-      doorPivot.add(door);
+      const dm = new THREE.Mesh(new THREE.BoxGeometry(w, h, 2.4), mats.eldonDoor);
+      dm.position.set(w / 2, h / 2, 1.2); addEdges(dm, 0xca8a04, 0.5);
+      doorPivot.add(dm);
+      [8, w - 8].forEach((lx) => {
+        const lip = new THREE.Mesh(new THREE.BoxGeometry(2, h - 10, 14), mats.eldonDoor);
+        lip.position.set(lx, h / 2, -6.5); doorPivot.add(lip);
+      });
+      [[w / 2, h - 14, w - 24, 5], [w / 2, 14, w - 24, 5], [14, h / 2, 5, h - 24], [w - 14, h / 2, 5, h - 24]]
+        .forEach(([gx, gy, gw, gh]) => {
+          const gm = new THREE.Mesh(new THREE.BoxGeometry(gw, gh, 3), mats.gasket);
+          gm.position.set(gx, gy, -1.5); doorPivot.add(gm);
+        });
+      [140, 360].forEach((ly) => {
+        const bz = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 11.2, 2.2, 20), mats.dark);
+        bz.rotation.x = Math.PI / 2; bz.position.set(w - 22, ly, 3.0);
+        const lk = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 6.5, 20), mats.chrome);
+        lk.rotation.x = Math.PI / 2; lk.position.set(w - 22, ly, 4.4);
+        const sl = new THREE.Mesh(new THREE.BoxGeometry(2.4, 9, 1.5), mats.gasket);
+        sl.position.set(w - 22, ly, 7.8);
+        doorPivot.add(bz, lk, sl);
+      });
       doorPivot.rotation.y = -THREE.MathUtils.degToRad(state.doorDeg);
-      groups.enclosure.add(doorPivot);
+      doorGrp.add(doorPivot);
 
-      disposeGroup(groups.backplate);
+      // Galvanized backplate + 4x mounting studs & M8 hex nuts
       const bp = new THREE.Mesh(new THREE.BoxGeometry(M.galvW, M.galvH, M.galvT), mats.galv);
       bp.position.set(0, M.encH / 2, M.galvFrontZ - M.galvT / 2);
-      bp.receiveShadow = true;
-      addEdges(bp, 0x475569, 0.45);
-      groups.backplate.add(bp);
-      groups.backplate.visible = state.showBackplate;
+      bp.receiveShadow = true; addEdges(bp, 0x475569, 0.45);
+      bpGrp.add(bp);
+      const studGeo = new THREE.CylinderGeometry(4, 4, 15, 12); studGeo.rotateX(Math.PI / 2);
+      const m8Geo = hexGeo(13, 5); m8Geo.rotateX(Math.PI / 2);
+      [-158, 158].forEach((sx) => [32, 468].forEach((sy) => {
+        const st = new THREE.Mesh(studGeo, mats.dark); st.position.set(sx, sy, 8.5);
+        const nt = new THREE.Mesh(m8Geo, mats.chrome); nt.position.set(sx, sy, M.galvFrontZ + 0.5);
+        bpGrp.add(st, nt);
+      }));
+      tagOrigMat(shell); tagOrigMat(doorGrp); tagOrigMat(bpGrp);
     }
 
     function makeBackplateBracket(x, plateY) {
       const g = new THREE.Group();
-      const vLeg = new THREE.Mesh(new THREE.BoxGeometry(22, 54, 3), mats.bracket);
+      const vLeg = new THREE.Mesh(new THREE.BoxGeometry(22, 56, 3), mats.bracket);
       vLeg.position.set(x, plateY - 12, M.galvFrontZ + 1.7);
-      const hArm = new THREE.Mesh(new THREE.BoxGeometry(22, 3, 72), mats.bracket);
-      hArm.position.set(x, plateY - 1.5, M.galvFrontZ + 36.2);
-      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 5, 12), mats.chrome);
-      bolt.rotation.x = Math.PI / 2; bolt.position.set(x, plateY - 28, M.galvFrontZ + 2.5);
-      const spacer = new THREE.Mesh(new THREE.BoxGeometry(22, 12, 20), mats.dark);
-      spacer.position.set(x, plateY - 14, M.galvFrontZ + 10);
+      const hArm = new THREE.Mesh(new THREE.BoxGeometry(22, 3, 76), mats.bracket);
+      hArm.position.set(x, plateY - 1.5, M.galvFrontZ + 38.2);
+      // Stiffening side gusset visual
+      const gus = new THREE.Mesh(new THREE.BoxGeometry(3, 22, 22), mats.bracket);
+      gus.position.set(x, plateY - 11, M.galvFrontZ + 12);
+      const rearSpacer = new THREE.Mesh(new THREE.BoxGeometry(22, 12, 20), mats.dark);
+      rearSpacer.position.set(x, plateY - 14, M.galvFrontZ + 10);
+      const anchorBolt = new THREE.Mesh(hexGeo(9, 4), mats.chrome);
+      anchorBolt.rotation.x = Math.PI / 2; anchorBolt.position.set(x, plateY - 28, M.galvFrontZ + 4);
+      const clampBolt = new THREE.Mesh(hexGeo(8, 3.5), mats.chrome);
+      clampBolt.position.set(x, plateY - 4.2, M.plateRearZ + 20);
       addEdges(vLeg, 0x1e293b, 0.4); addEdges(hArm, 0x1e293b, 0.4);
-      g.add(vLeg, hArm, bolt, spacer);
+      g.add(vLeg, hArm, gus, rearSpacer, anchorBolt, clampBolt);
       return g;
     }
 
     function makeFlatPlate(yBot) {
-      const mat = mats.plate.clone();
-      if (state.plateXray) { mat.transparent = true; mat.opacity = 0.28; mat.depthWrite = false; }
-      const p = new THREE.Mesh(new THREE.BoxGeometry(M.plateW, M.plateT, M.plateD), mat);
+      const p = new THREE.Mesh(new THREE.BoxGeometry(M.plateW, M.plateT, M.plateD), mats.plate);
       p.position.set(0, yBot + M.plateT / 2, M.plateRearZ + M.plateD / 2);
-      p.castShadow = !state.plateXray; p.receiveShadow = true;
+      p.castShadow = true; p.receiveShadow = true;
       addEdges(p, 0x334155, 0.55);
       return p;
     }
 
-    // =========================================================================
-    // 5A. Independent Lower Deck: Pump Plate (NO tie-rods to upper PVC deck)
-    // =========================================================================
     function buildPumpDeck() {
-      disposeGroup(groups.pumpDeck);
-      [-126, 0, 126].forEach((bx) => groups.pumpDeck.add(makeBackplateBracket(bx, state.pumpY)));
-      groups.pumpDeck.add(makeFlatPlate(state.pumpY));
+      const pPlate = compGroups.pumpPlate, pBrk = compGroups.pumpBrackets;
+      const pMot = compGroups.pumpMotors, pHead = compGroups.pumpHeads, pHw = compGroups.pumpHardware;
+      [pPlate, pBrk, pMot, pHead, pHw].forEach(clearGroup);
+      pumpRotors.length = 0;
 
-      const motorGeo = new THREE.CylinderGeometry(M.motorDia / 2, M.motorDia / 2, M.motorH, 20);
-      const headGeo = new THREE.CylinderGeometry(16, 16, 21, 20);
-      const flGeo = new THREE.BoxGeometry(54, 3.2, 26);
+      pPlate.add(makeFlatPlate(state.pumpY));
+      [-126, 0, 126].forEach((bx) => pBrk.add(makeBackplateBracket(bx, state.pumpY)));
+
+      const motorGeo = new THREE.CylinderGeometry(M.motorDia / 2, M.motorDia / 2, M.motorH, 22);
+      const lblGeo = new THREE.CylinderGeometry(M.motorDia / 2 + 0.15, M.motorDia / 2 + 0.15, 20, 22, 1, true);
+      const flGeo = createOctFlangeGeo();
+      const headGeo = new THREE.CylinderGeometry(16, 16, 21, 24);
+      const barbGeo = new THREE.CylinderGeometry(2.2, 2.8, 7.5, 10);
+      const cuffGeo = new THREE.CylinderGeometry(2.8, 2.8, 6.0, 10);
       const m3Geo = new THREE.CylinderGeometry(1.5, 1.5, 16, 8);
+      const m3Wash = new THREE.CylinderGeometry(3.8, 3.8, 0.8, 12);
       const m3Nut = hexGeo(5.5, 3.0);
+      const m3Ring = new THREE.CylinderGeometry(2.3, 2.3, 1.2, 10);
 
       getPumpMapping().forEach((p) => {
         const dim = state.isolateUnit >= 0 && state.isolateUnit !== p.unitIdx;
-        const ug = new THREE.Group();
-        ug.position.set(p.x, state.pumpY, p.z);
-        const motor = new THREE.Mesh(motorGeo, dim ? mats.dimmed : mats.motor);
-        motor.position.y = M.motorH / 2 + M.plateT;
-        const fl = new THREE.Mesh(flGeo, dim ? mats.dimmed : mats.flange); fl.position.y = -2.2;
+
+        // Motors, labels, insulated spade boots & octagonal flange
+        const mg = new THREE.Group(); mg.position.set(p.x, state.pumpY, p.z);
+        const motor = new THREE.Mesh(motorGeo, dim ? mats.dimmed : mats.motor); motor.position.y = M.motorH / 2 + M.plateT;
+        const lbl = new THREE.Mesh(lblGeo, dim ? mats.dimmed : mats.motorLabel); lbl.position.y = M.motorH / 2 + M.plateT;
+        const bRed = new THREE.Mesh(new THREE.BoxGeometry(2.8, 7.5, 4.2), dim ? mats.dimmed : mats.wireRed); bRed.position.set(-5.5, M.motorH + M.plateT + 3.5, 0);
+        const bBlk = new THREE.Mesh(new THREE.BoxGeometry(2.8, 7.5, 4.2), dim ? mats.dimmed : mats.wireBlk); bBlk.position.set(5.5, M.motorH + M.plateT + 3.5, 0);
+        const fl = new THREE.Mesh(flGeo, dim ? mats.dimmed : mats.flange); fl.position.y = -3.8;
+        mg.add(motor, lbl, bRed, bBlk, fl);
+        pMot.add(mg);
+
+        // Blue head, snap tabs, internal 3-roller rotor & downward barbed port stubs
+        const hg = new THREE.Group(); hg.position.set(p.x, state.pumpY, p.z);
         const head = new THREE.Mesh(headGeo, dim ? mats.dimmed : mats.headBlue); head.position.y = -14.2;
-        ug.add(motor, fl, head);
+        hg.add(head);
+        [-16.4, 16.4].forEach((tx) => {
+          const tab = new THREE.Mesh(new THREE.BoxGeometry(2.4, 14, 7), dim ? mats.dimmed : mats.headBlue);
+          tab.position.set(tx, -14.2, 0); hg.add(tab);
+        });
+        const rotor = new THREE.Group(); rotor.position.y = -15.2;
+        rotor.add(new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 9.5, 12), mats.chrome));
+        for (let k = 0; k < 3; k++) {
+          const a = (k / 3) * Math.PI * 2;
+          const rol = new THREE.Mesh(new THREE.CylinderGeometry(3.3, 3.3, 8, 10), mats.whiteBarb);
+          rol.position.set(Math.cos(a) * 6.8, 0, Math.sin(a) * 6.8);
+          rotor.add(rol);
+        }
+        hg.add(rotor);
+        if (!dim) pumpRotors.push({ mesh: rotor, unitIdx: p.unitIdx, role: p.role });
+
+        [-5.5, 5.5].forEach((sx) => {
+          const br = new THREE.Mesh(barbGeo, dim ? mats.dimmed : mats.whiteBarb); br.rotation.x = Math.PI; br.position.set(sx, -24, 0);
+          const cf = new THREE.Mesh(cuffGeo, dim ? mats.dimmed : mats.siliconeClear); cf.position.set(sx, -26.8, 0);
+          hg.add(br, cf);
+        });
+        pHead.add(hg);
+
+        // Short M3×16 bolts + washers + Nyloc nuts + blue nylon rings
+        const bg = new THREE.Group(); bg.position.set(p.x, state.pumpY, p.z);
         [-24.25, 24.25].forEach((bx) => {
           const b = new THREE.Mesh(m3Geo, mats.rod); b.position.set(bx, 1.5, 0);
-          const n = new THREE.Mesh(m3Nut, mats.chrome); n.position.set(bx, M.plateT + 1.6, 0);
-          ug.add(b, n);
+          const w = new THREE.Mesh(m3Wash, mats.chrome); w.position.set(bx, M.plateT + 0.4, 0);
+          const n = new THREE.Mesh(m3Nut, mats.chrome); n.position.set(bx, M.plateT + 2.2, 0);
+          const r = new THREE.Mesh(m3Ring, mats.nylocBlue); r.position.set(bx, M.plateT + 4.3, 0);
+          bg.add(b, w, n, r);
         });
-        groups.pumpDeck.add(ug);
+        pHw.add(bg);
       });
+
+      [pPlate, pBrk, pMot, pHead, pHw].forEach(tagOrigMat);
     }
 
-    // =========================================================================
-    // 5B. Independent Upper Double-Deck: 2× Identical PVC Collars + 4× M6 Rods
-    // =========================================================================
     function buildPvcDeck() {
-      disposeGroup(groups.pvcDeck);
+      const lowP = compGroups.pvcLowPlate, highP = compGroups.pvcHighPlate, brk = compGroups.pvcBrackets;
+      const rods = compGroups.pvcTieRods, pipes = compGroups.pvcPipes, water = compGroups.pvcWater;
+      const fits = compGroups.pvcFittings, floats = compGroups.pvcFloats, calRods = compGroups.pvcCalRods;
+      [lowP, highP, brk, rods, pipes, water, fits, floats, calRods].forEach(clearGroup);
+
+      lowP.add(makeFlatPlate(state.pvcLowY));
+      highP.add(makeFlatPlate(state.pvcHighY));
       [-126, 126].forEach((bx) => {
-        groups.pvcDeck.add(makeBackplateBracket(bx, state.pvcLowY));
-        groups.pvcDeck.add(makeBackplateBracket(bx, state.pvcHighY));
+        brk.add(makeBackplateBracket(bx, state.pvcLowY));
+        brk.add(makeBackplateBracket(bx, state.pvcHighY));
       });
-      groups.pvcDeck.add(makeFlatPlate(state.pvcLowY));
-      groups.pvcDeck.add(makeFlatPlate(state.pvcHighY));
 
-      // 4× short M6 threaded tie-rods joining ONLY the two PVC collar plates
-      const rodBot = state.pvcLowY - 14;
-      const rodTop = state.pvcHighY + M.plateT + 16;
+      // 4× short M6 tie-rods joining ONLY the upper PVC collar pair
+      const rodBot = state.pvcLowY - 14, rodTop = state.pvcHighY + M.plateT + 16;
       const rodLen = rodTop - rodBot;
-      const rodGeo = new THREE.CylinderGeometry(3.0, 3.0, rodLen, 12);
-      const washGeo = new THREE.CylinderGeometry(6.2, 6.2, 1.2, 16);
-      const nutGeo = hexGeo(10.0, 5.5);
-      const ringGeo = new THREE.CylinderGeometry(3.3, 3.3, 1.5, 12);
-
+      const rodGeo = new THREE.CylinderGeometry(3, 3, rodLen, 12);
+      const wGeo = new THREE.CylinderGeometry(6.2, 6.2, 1.2, 16);
+      const nGeo = hexGeo(10, 5.5);
+      const rGeo = new THREE.CylinderGeometry(3.3, 3.3, 1.5, 12);
       getTieRods().forEach((tr) => {
-        const rg = new THREE.Group();
-        rg.position.set(tr.x, 0, tr.z);
-        const rMesh = new THREE.Mesh(rodGeo, mats.rod);
-        rMesh.position.y = rodBot + rodLen / 2;
-        rg.add(rMesh);
-
+        const rg = new THREE.Group(); rg.position.set(tr.x, 0, tr.z);
+        const rm = new THREE.Mesh(rodGeo, mats.rod); rm.position.y = rodBot + rodLen / 2; rg.add(rm);
         [state.pvcLowY, state.pvcHighY].forEach((py) => {
-          const wb = new THREE.Mesh(washGeo, mats.chrome); wb.position.y = py - 0.6;
-          const nb = new THREE.Mesh(nutGeo, mats.chrome);  nb.position.y = py - 3.9;
-          const rb = new THREE.Mesh(ringGeo, mats.nylocBlue); rb.position.y = py - 7.1;
-          const wt = new THREE.Mesh(washGeo, mats.chrome); wt.position.y = py + M.plateT + 0.6;
-          const nt = new THREE.Mesh(nutGeo, mats.chrome);  nt.position.y = py + M.plateT + 3.9;
-          const rt = new THREE.Mesh(ringGeo, mats.nylocBlue); rt.position.y = py + M.plateT + 7.1;
+          const wb = new THREE.Mesh(wGeo, mats.chrome); wb.position.y = py - 0.6;
+          const nb = new THREE.Mesh(nGeo, mats.chrome); nb.position.y = py - 3.9;
+          const rb = new THREE.Mesh(rGeo, mats.nylocBlue); rb.position.y = py - 7.1;
+          const wt = new THREE.Mesh(wGeo, mats.chrome); wt.position.y = py + M.plateT + 0.6;
+          const nt = new THREE.Mesh(nGeo, mats.chrome); nt.position.y = py + M.plateT + 3.9;
+          const rt = new THREE.Mesh(rGeo, mats.nylocBlue); rt.position.y = py + M.plateT + 7.1;
           rg.add(wb, nb, rb, wt, nt, rt);
         });
-        groups.pvcDeck.add(rg);
+        rods.add(rg);
       });
 
-      const pipeMat = mats.pvc.clone();
-      if (state.pvcXray) { pipeMat.transparent = true; pipeMat.opacity = 0.25; pipeMat.depthWrite = false; }
       const pipeH = Math.max(M.pvcH, (state.pvcHighY - state.pvcLowY) + 52);
-      const pipeGeo = new THREE.CylinderGeometry(M.pvcOD / 2, M.pvcOD / 2, pipeH, 24);
-      const redGeo = new THREE.CylinderGeometry(17.5, 13.5, 18, 18);
-      const adapGeo = hexGeo(26, 12);
-      const teeGeo = new THREE.CylinderGeometry(3.8, 3.8, 49, 12); teeGeo.rotateZ(Math.PI / 2);
-      const calRodGeo = new THREE.CylinderGeometry(3.0, 3.0, pipeH + 22, 10);
-      const uGeo = new THREE.BoxGeometry(45, 4.5, 25);
-      const collarRingGeo = new THREE.TorusGeometry(M.pvcOD / 2 + 0.5, 1.0, 8, 22);
-      collarRingGeo.rotateX(Math.PI / 2);
-
+      const hollowGeo = createHollowPipeGeo(M.pvcOD, M.pvcID, pipeH);
+      const weldRingGeo = new THREE.TorusGeometry(M.pvcOD / 2 + 0.5, 0.9, 8, 22); weldRingGeo.rotateX(Math.PI / 2);
+      const waterGeo = new THREE.CylinderGeometry(M.pvcID / 2 - 0.5, M.pvcID / 2 - 0.5, 1, 20); waterGeo.translate(0, 0.5, 0);
+      const menGeo = new THREE.TorusGeometry(M.pvcID / 2 - 1.0, 0.7, 8, 22); menGeo.rotateX(Math.PI / 2);
+      const redGeo = new THREE.CylinderGeometry(18.0, 13.8, 18, 20);
+      const adapGeo = hexGeo(26.5, 11);
+      const ptfeGeo = new THREE.CylinderGeometry(10.6, 10.6, 2.6, 18);
+      const teeHubGeo = new THREE.CylinderGeometry(3.8, 3.8, 22, 12); teeHubGeo.rotateZ(Math.PI / 2);
+      const ridgeGeo = new THREE.ConeGeometry(2.75, 3.5, 10);
+      const uGeo = createUPlateGeo();
+      const calGeo = new THREE.CylinderGeometry(3, 3, pipeH + 26, 10);
+      const knurlGeo = new THREE.CylinderGeometry(7.2, 7.2, 6, 16);
       const teeY = getWellTeeY();
+
       getWells().forEach((w) => {
         const dim = state.isolateUnit >= 0 && state.isolateUnit !== w.unitIdx;
-        const wg = new THREE.Group();
-        wg.position.set(w.x, 0, w.z);
         const pipeBotY = state.pvcLowY - 6;
-        const pipe = new THREE.Mesh(pipeGeo, dim ? mats.dimmed : pipeMat);
-        pipe.position.y = pipeBotY + pipeH / 2;
-        wg.add(pipe);
 
-        [state.pvcLowY + M.plateT + 0.8, state.pvcHighY + M.plateT + 0.8].forEach((ry) => {
-          const ring = new THREE.Mesh(collarRingGeo, dim ? mats.dimmed : mats.nylocBlue);
-          ring.position.y = ry; wg.add(ring);
+        // Hollow DN25 PVC pipe + weld rings + breather hole
+        const pg = new THREE.Group(); pg.position.set(w.x, 0, w.z);
+        const pm = new THREE.Mesh(hollowGeo, dim ? mats.dimmed : mats.pvc); pm.position.y = pipeBotY; pg.add(pm);
+        [state.pvcLowY + M.plateT + 0.9, state.pvcHighY + M.plateT + 0.9].forEach((ry) => {
+          const wr = new THREE.Mesh(weldRingGeo, dim ? mats.dimmed : mats.pvcWeld); wr.position.y = ry; pg.add(wr);
         });
+        const br = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 4, 10), mats.gasket);
+        br.rotation.x = Math.PI / 2; br.position.set(0, pipeBotY + pipeH - 12, M.pvcOD / 2 - 1.2); pg.add(br);
+        pipes.add(pg);
 
+        // Internal water column + meniscus
+        const fillH = 38 + ((w.unitIdx * 17) % 42);
+        const wg = new THREE.Group(); wg.position.set(w.x, 0, w.z);
+        if (!dim) {
+          const wc = new THREE.Mesh(waterGeo, mats.water); wc.position.y = pipeBotY + 2; wc.scale.y = fillH;
+          const mn = new THREE.Mesh(menGeo, mats.meniscus); mn.position.y = pipeBotY + 2 + fillH;
+          wg.add(wc, mn);
+        }
+        water.add(wg);
+
+        // 25×15 reducer, 15mm iron adaptor, PTFE tape & 32° dual-barb tee
+        const fg = new THREE.Group(); fg.position.set(w.x, 0, w.z);
         const red = new THREE.Mesh(redGeo, dim ? mats.dimmed : mats.pvcFit); red.position.y = pipeBotY - 9;
         const ad = new THREE.Mesh(adapGeo, dim ? mats.dimmed : mats.pvcFit); ad.position.y = pipeBotY - 26;
-        const tee = new THREE.Mesh(teeGeo, dim ? mats.dimmed : mats.whiteBarb);
-        tee.position.y = teeY; tee.rotation.y = -THREE.MathUtils.degToRad(32);
-        const cr = new THREE.Mesh(calRodGeo, mats.rod); cr.position.set(21, pipeBotY + pipeH / 2 + 4, 0);
-        const up = new THREE.Mesh(uGeo, dim ? mats.dimmed : mats.uPlate); up.position.set(10.5, pipeBotY + pipeH + 8, 0);
-        const bn = new THREE.Mesh(hexGeo(10, 5), mats.brass); bn.position.set(21, pipeBotY + pipeH + 4, 0);
-        wg.add(red, ad, tee, cr, up, bn);
-        groups.pvcDeck.add(wg);
+        const ptfe = new THREE.Mesh(ptfeGeo, dim ? mats.dimmed : mats.ptfe); ptfe.position.y = pipeBotY - 34;
+        const tee = new THREE.Group(); tee.position.y = teeY; tee.rotation.y = -THREE.MathUtils.degToRad(32);
+        tee.add(new THREE.Mesh(teeHubGeo, dim ? mats.dimmed : mats.whiteBarb));
+        [-1, 1].forEach((s) => {
+          for (let k = 0; k < 3; k++) {
+            const rg = new THREE.Mesh(ridgeGeo, dim ? mats.dimmed : mats.whiteBarb);
+            rg.rotation.z = s > 0 ? Math.PI / 2 : -Math.PI / 2;
+            rg.position.x = s * (14.5 + k * 3.5);
+            tee.add(rg);
+          }
+        });
+        fg.add(red, ad, ptfe, tee);
+        fits.add(fg);
+
+        // U-slotted float plate + M10 vertical float switch
+        const flg = new THREE.Group(); flg.position.set(w.x, pipeBotY + pipeH + 6 + state.floatCal, w.z);
+        const up = new THREE.Mesh(uGeo, dim ? mats.dimmed : mats.uPlate);
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 48, 12), dim ? mats.dimmed : mats.whiteBarb);
+        stem.position.y = -18;
+        const bob = new THREE.Mesh(new THREE.CylinderGeometry(11.5, 11.5, 22, 16), dim ? mats.dimmed : mats.dark);
+        bob.position.y = -36;
+        const m10n = new THREE.Mesh(hexGeo(17, 5), mats.chrome); m10n.position.y = 7.0;
+        flg.add(up, stem, bob, m10n);
+        floats.add(flg);
+
+        // M6 calibration rod, locknut & knurled brass thumb nut
+        const cg = new THREE.Group(); cg.position.set(w.x + 21, 0, w.z);
+        const cr = new THREE.Mesh(calGeo, mats.rod); cr.position.y = pipeBotY + pipeH / 2 + 5;
+        const kn = new THREE.Mesh(knurlGeo, mats.brass); kn.position.y = pipeBotY + pipeH + 1 + state.floatCal;
+        const wn = new THREE.Mesh(hexGeo(10, 4.5), mats.chrome); wn.position.y = pipeBotY + pipeH + 14 + state.floatCal;
+        cg.add(cr, kn, wn);
+        calRods.add(cg);
       });
+
+      [lowP, highP, brk, rods, pipes, water, fits, floats, calRods].forEach(tagOrigMat);
     }
 
-    // =========================================================================
-    // 6. Rail 3 (Wiring Only) & Bottom Gland Plate
-    // =========================================================================
     function buildRail3AndGland() {
-      disposeGroup(groups.rail3);
-      groups.rail3.visible = state.showRail3;
-      if (state.showRail3) {
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(M.railLen, 35, 7.5), mats.din);
-        rail.position.set(0, state.rail3Y, M.galvFrontZ + 3.75);
-        addEdges(rail, 0x334155, 0.45); groups.rail3.add(rail);
-        const strip = new THREE.Mesh(new THREE.BoxGeometry(340, 28, 12), mats.wagoBody);
-        strip.position.set(0, state.rail3Y, M.plateRearZ + 6);
-        const lev = new THREE.Mesh(new THREE.BoxGeometry(330, 6, 3), mats.wagoOrange);
-        lev.position.set(0, state.rail3Y + 8, M.plateRearZ + 13);
-        groups.rail3.add(strip, lev);
+      const r3d = compGroups.rail3Din, r3c = compGroups.rail3Clips;
+      const gp = compGroups.glandPlate, gb = compGroups.glandBarbs;
+      [r3d, r3c, gp, gb].forEach(clearGroup);
+
+      // True extruded TS35×7.5 DIN rail + pan-head screws
+      const rail = new THREE.Mesh(createTs35RailGeo(M.railLen), mats.din);
+      rail.position.set(0, state.rail3Y, M.galvFrontZ);
+      addEdges(rail, 0x334155, 0.4); r3d.add(rail);
+      for (let sx = -165; sx <= 165; sx += 25) {
+        const sl = new THREE.Mesh(new THREE.BoxGeometry(14, 5.2, 1.4), mats.gasket);
+        sl.position.set(sx, state.rail3Y, M.galvFrontZ + 0.6); r3d.add(sl);
       }
 
-      disposeGroup(groups.gland);
-      groups.gland.visible = state.showGland;
-      if (state.showGland) {
-        const gp = new THREE.Mesh(new THREE.BoxGeometry(M.glandW, 4.5, M.glandD), mats.uPlate);
-        gp.position.set(0, 4, M.glandCenterZ);
-        addEdges(gp, 0x475569, 0.5); groups.gland.add(gp);
-        const barbGeo = new THREE.CylinderGeometry(2.6, 2.6, 12, 10);
-        for (let u = 0; u < M.units; u++) {
-          ['IN', 'OUT'].forEach((role) => {
-            const p = getGlandPort(u, role);
-            const b = new THREE.Mesh(barbGeo, mats.whiteBarb);
-            b.position.set(p.x, 8, p.z); groups.gland.add(b);
-          });
+      // Two banks of instanced WAGO-style lever terminal clips
+      const addBank = (count, yOff, zOff) => {
+        const w = Math.min(364, count * 7.2 + 12);
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(w, 38, 3.5), mats.uPlate);
+        plate.position.set(0, state.rail3Y + yOff, M.plateRearZ + zOff);
+        r3c.add(plate);
+        const step = (w - 16) / Math.max(1, count - 1);
+        const bInst = new THREE.InstancedMesh(new THREE.BoxGeometry(5.6, 26, 8), mats.wagoBody, count);
+        const lInst = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 8.5, 2), mats.wagoOrange, count * 2);
+        const dm = new THREE.Object3D();
+        for (let i = 0; i < count; i++) {
+          const x = -(w - 16) / 2 + i * step;
+          dm.position.set(x, state.rail3Y + yOff, M.plateRearZ + zOff + 6); dm.updateMatrix(); bInst.setMatrixAt(i, dm.matrix);
+          dm.position.set(x, state.rail3Y + yOff + 7, M.plateRearZ + zOff + 10.5); dm.updateMatrix(); lInst.setMatrixAt(i * 2, dm.matrix);
+          dm.position.set(x, state.rail3Y + yOff - 7, M.plateRearZ + zOff + 10.5); dm.updateMatrix(); lInst.setMatrixAt(i * 2 + 1, dm.matrix);
         }
+        r3c.add(bInst, lInst);
+      };
+      addBank(50, 6, 2); addBank(40, -10, 22);
+
+      // Bottom gland bulkhead plate + divider + 20 hex barbs & 3 dry cable grommets
+      const gMesh = new THREE.Mesh(new THREE.BoxGeometry(M.glandW, 4.5, M.glandD), mats.uPlate);
+      gMesh.position.set(0, 4, M.glandCenterZ); addEdges(gMesh, 0x475569, 0.5);
+      const div = new THREE.Mesh(new THREE.BoxGeometry(50, 14, 4), mats.pvcFit);
+      div.position.set(0, 11, M.glandCenterZ - 26);
+      gp.add(gMesh, div);
+
+      const bHex = hexGeo(11, 3.5), oR = new THREE.TorusGeometry(4.2, 0.8, 8, 16); oR.rotateX(Math.PI / 2);
+      const stGeo = new THREE.CylinderGeometry(2.4, 2.8, 8, 10);
+      for (let u = 0; u < M.units; u++) {
+        ['IN', 'OUT'].forEach((role) => {
+          const p = getGlandPort(u, role);
+          const gg = new THREE.Group(); gg.position.set(p.x, 4, p.z);
+          const hx = new THREE.Mesh(bHex, mats.whiteBarb); hx.position.y = 3.2;
+          const og = new THREE.Mesh(oR, mats.gasket); og.position.y = 2.4;
+          const ts = new THREE.Mesh(stGeo, mats.whiteBarb); ts.position.y = 7.0;
+          const bs = new THREE.Mesh(stGeo, mats.whiteBarb); bs.position.y = -3.0;
+          gg.add(hx, og, ts, bs); gb.add(gg);
+        });
       }
+      [-18, 0, 18].forEach((cx) => {
+        const grom = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 7, 14), mats.gasket);
+        grom.position.set(cx, 5, M.glandCenterZ - 32); gb.add(grom);
+      });
+      [r3d, r3c, gp, gb].forEach(tagOrigMat);
     }
 
-    // =========================================================================
-    // 7. 3D Tubing Routing & Clash Checker
-    // =========================================================================
-    function buildTubingAndClashCheck() {
-      disposeGroup(groups.tubing);
-      disposeGroup(groups.clashes);
+    function buildWallClipsSensorsAndTubing() {
+      const clips = compGroups.wallClips, sensors = compGroups.flowSensors;
+      const tubes = compGroups.tubing, clashGrp = compGroups.clashes;
+      [clips, sensors, tubes, clashGrp].forEach(clearGroup);
+
+      // Wall 5-slot silicone clips when Left/Right architecture active
+      if (state.routeArch === 'left_right') {
+        const makeStrip = (sideSign, yWorld) => {
+          const wallX = sideSign * (M.encW / 2 - M.wallT);
+          const lenZ = (M.units - 1) * M.hoseGuidePitchZ + 10;
+          const cZ = M.hoseGuideZStart + ((M.units - 1) / 2) * M.hoseGuidePitchZ;
+          const base = new THREE.Mesh(new THREE.BoxGeometry(4.5, 13, lenZ), mats.clipSil);
+          base.position.set(wallX - sideSign * 2.25, yWorld, cZ); clips.add(base);
+          for (let i = 0; i <= M.units; i++) {
+            const tooth = new THREE.Mesh(new THREE.BoxGeometry(16, 11.5, 2.2), mats.clipSil);
+            tooth.position.set(wallX - sideSign * 12, yWorld, M.hoseGuideZStart + (i - 0.5) * M.hoseGuidePitchZ);
+            clips.add(tooth);
+          }
+        };
+        makeStrip(-1, 90); makeStrip(-1, 180);
+        makeStrip(1, 108); makeStrip(1, 180);
+      }
+
       const tubeRad = state.tubingType === 'silicone' ? 2.5 : 2.0;
       const wells = getWells(), pumpMap = getPumpMapping();
       const teeY = getWellTeeY(), pumpPortY = state.pumpY - 26.5;
@@ -772,74 +1080,76 @@
         const rTip = new THREE.Vector3(w.x + Math.cos(ang) * 24.5, teeY, w.z + Math.sin(ang) * 24.5);
         const alleyY = state.pumpY + 34 + (u % 3) * 10;
         const sideZ = M.hoseGuideZStart + u * M.hoseGuidePitchZ;
+        const dim = state.isolateUnit >= 0 && state.isolateUnit !== u;
+
+        // Inline EPT barbed flow sensor staggered on left wall riser
+        const sg = new THREE.Group();
+        sg.position.set(-M.hoseGuideX, u % 2 === 0 ? 126 : 164, sideZ);
+        const sb = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 16, 14), dim ? mats.dimmed : mats.flange);
+        const sd = new THREE.Mesh(new THREE.BoxGeometry(9, 15, 7), dim ? mats.dimmed : mats.flowDome); sd.position.set(4.5, 0, 2);
+        const sp = new THREE.Mesh(new THREE.BoxGeometry(6, 11, 1.2), dim ? mats.dimmed : mats.pcb); sp.position.set(4.5, 0, 1.6);
+        const sl = new THREE.Mesh(new THREE.SphereGeometry(1.4, 8, 8), dim ? mats.dimmed : mats.ledOn); sl.position.set(8.8, 3.2, 4);
+        const sc = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 2.5, 10), dim ? mats.dimmed : new THREE.MeshStandardMaterial({ color: UNIT_COLORS[u], roughness: 0.35 }));
+        sc.position.y = 9;
+        sg.add(sb, sd, sp, sl, sc);
+        sensors.add(sg);
 
         let inPts, outPts;
         if (state.routeArch === 'left_right') {
           inPts = [
             new THREE.Vector3(gIn.x, 12, gIn.z),
-            new THREE.Vector3(-M.hoseGuideX, 42 + (u % 2) * 8, sideZ),
+            new THREE.Vector3(-M.hoseGuideX, 44 + (u % 2) * 8, sideZ),
             new THREE.Vector3(-M.hoseGuideX, alleyY, sideZ),
             new THREE.Vector3(pIn.x - 5.5, pumpPortY - 8, pIn.z),
             new THREE.Vector3(pIn.x + 5.5, pumpPortY, pIn.z),
-            new THREE.Vector3(pIn.x + 5.5, teeY - 12, lTip.z),
-            lTip
+            new THREE.Vector3(pIn.x + 5.5, teeY - 12, lTip.z), lTip
           ];
           outPts = [
-            rTip,
-            new THREE.Vector3(pOut.x - 5.5, teeY - 12, rTip.z),
+            rTip, new THREE.Vector3(pOut.x - 5.5, teeY - 12, rTip.z),
             new THREE.Vector3(pOut.x - 5.5, pumpPortY, pOut.z),
             new THREE.Vector3(pOut.x + 5.5, pumpPortY - 8, pOut.z),
             new THREE.Vector3(M.hoseGuideX, alleyY, sideZ),
-            new THREE.Vector3(M.hoseGuideX, 42 + (u % 2) * 8, sideZ),
+            new THREE.Vector3(M.hoseGuideX, 44 + (u % 2) * 8, sideZ),
             new THREE.Vector3(gOut.x, 12, gOut.z)
           ];
           elbows += 4; joiners += 2;
         } else if (state.routeArch === 'rear_chase') {
-          const chaseZ = 24 + (u % 2) * 6;
+          const cz = 24 + (u % 2) * 6;
           inPts = [
-            new THREE.Vector3(gIn.x, 12, gIn.z), new THREE.Vector3(gIn.x, 30, chaseZ),
-            new THREE.Vector3(pIn.x, pumpPortY - 10, chaseZ), new THREE.Vector3(pIn.x - 5.5, pumpPortY, pIn.z),
+            new THREE.Vector3(gIn.x, 12, gIn.z), new THREE.Vector3(gIn.x, 30, cz),
+            new THREE.Vector3(pIn.x, pumpPortY - 10, cz), new THREE.Vector3(pIn.x - 5.5, pumpPortY, pIn.z),
             new THREE.Vector3(pIn.x + 5.5, teeY - 8, lTip.z), lTip
           ];
           outPts = [
             rTip, new THREE.Vector3(pOut.x - 5.5, teeY - 8, rTip.z),
-            new THREE.Vector3(pOut.x + 5.5, pumpPortY, pOut.z), new THREE.Vector3(pOut.x, pumpPortY - 10, chaseZ),
-            new THREE.Vector3(gOut.x, 30, chaseZ), new THREE.Vector3(gOut.x, 12, gOut.z)
+            new THREE.Vector3(pOut.x + 5.5, pumpPortY, pOut.z), new THREE.Vector3(pOut.x, pumpPortY - 10, cz),
+            new THREE.Vector3(gOut.x, 30, cz), new THREE.Vector3(gOut.x, 12, gOut.z)
           ];
           elbows += 4; joiners += 1;
         } else if (state.routeArch === 'side_risers') {
-          const sideX = u < 5 ? -168 : 168;
+          const sx = u < 5 ? -168 : 168;
           inPts = [
-            new THREE.Vector3(gIn.x, 12, gIn.z), new THREE.Vector3(sideX, 50, sideZ),
-            new THREE.Vector3(sideX, alleyY, sideZ), new THREE.Vector3(pIn.x - 5.5, pumpPortY, pIn.z), lTip
+            new THREE.Vector3(gIn.x, 12, gIn.z), new THREE.Vector3(sx, 50, sideZ),
+            new THREE.Vector3(sx, alleyY, sideZ), new THREE.Vector3(pIn.x - 5.5, pumpPortY, pIn.z), lTip
           ];
           outPts = [
             rTip, new THREE.Vector3(pOut.x + 5.5, pumpPortY, pOut.z),
-            new THREE.Vector3(sideX, alleyY + 6, sideZ), new THREE.Vector3(sideX, 50, sideZ),
+            new THREE.Vector3(sx, alleyY + 6, sideZ), new THREE.Vector3(sx, 50, sideZ),
             new THREE.Vector3(gOut.x, 12, gOut.z)
           ];
           elbows += 3; joiners += 2;
         } else {
-          inPts = [
-            new THREE.Vector3(gIn.x, 12, gIn.z), new THREE.Vector3(pIn.x - 5.5, pumpPortY, pIn.z),
-            new THREE.Vector3(pIn.x + 5.5, pumpPortY, pIn.z), lTip
-          ];
-          outPts = [
-            rTip, new THREE.Vector3(pOut.x - 5.5, pumpPortY, pOut.z),
-            new THREE.Vector3(pOut.x + 5.5, pumpPortY, pOut.z), new THREE.Vector3(gOut.x, 12, gOut.z)
-          ];
+          inPts = [new THREE.Vector3(gIn.x, 12, gIn.z), new THREE.Vector3(pIn.x - 5.5, pumpPortY, pIn.z), new THREE.Vector3(pIn.x + 5.5, pumpPortY, pIn.z), lTip];
+          outPts = [rTip, new THREE.Vector3(pOut.x - 5.5, pumpPortY, pOut.z), new THREE.Vector3(pOut.x + 5.5, pumpPortY, pOut.z), new THREE.Vector3(gOut.x, 12, gOut.z)];
           elbows += 2;
         }
 
-        const dim = state.isolateUnit >= 0 && state.isolateUnit !== u;
         const tMat = dim ? mats.dimmed : new THREE.MeshStandardMaterial({ color: UNIT_COLORS[u], roughness: 0.32 });
         [[inPts, 'IN'], [outPts, 'OUT']].forEach(([pts, role]) => {
           const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.35);
           totalMm += curve.getLength();
           allRuns.push({ u, role, samples: curve.getPoints(24) });
-          if (state.showTubes) {
-            groups.tubing.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 36, tubeRad, 8, false), tMat));
-          }
+          tubes.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 36, tubeRad, 8, false), tMat));
         });
       }
 
@@ -860,13 +1170,45 @@
       }
       clashes.forEach((pt) => {
         const m = new THREE.Mesh(new THREE.SphereGeometry(5.5, 12, 10), mats.clash);
-        m.position.copy(pt); groups.clashes.add(m);
+        m.position.copy(pt); clashGrp.add(m);
       });
       routing = { totalInternalMm: totalMm, clashes, minClearMm: minClear === 999 ? 0 : minClear, elbows, joiners };
+      [clips, sensors, tubes, clashGrp].forEach(tagOrigMat);
     }
 
     // =========================================================================
-    // 8. Ferracut-Ready DXFs (Pump Plate has NO tie-rod holes)
+    // 6. Fast Per-Component Visibility, X-Ray & Exploded View (No Rebuild!)
+    // =========================================================================
+    function applyComponentStates() {
+      const e = state.explode / 100;
+      COMPONENT_DEFS.forEach((d) => {
+        const g = compGroups[d.id];
+        if (!g) return;
+        g.visible = !!state.vis[d.id];
+        g.position.set(d.exp[0] * e, d.exp[1] * e, d.exp[2] * e);
+
+        const isX = !!state.xray[d.id];
+        g.traverse((o) => {
+          if (!o.isMesh) return;
+          const orig = o.userData.origMat || o.material;
+          if (isX) {
+            if (!o.userData.xrayMat) {
+              const m = orig.clone();
+              m.transparent = true; m.opacity = 0.22; m.depthWrite = false;
+              o.userData.xrayMat = m;
+            }
+            o.material = o.userData.xrayMat;
+            o.castShadow = false;
+          } else {
+            o.material = orig;
+            o.castShadow = !orig.transparent;
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. Ferracut-Ready DXF Exporter (Fixed -bulge U-slot, No Tie-Rods on Pump)
     // =========================================================================
     function generateLaserDxf(partId) {
       const out = ['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
@@ -918,50 +1260,84 @@
       return out.join('\n') + '\n';
     }
 
-    function download(name, text) {
+    const download = (name, text) => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([text], { type: 'application/dxf' }));
-      a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
+      a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }
+    };
 
     // =========================================================================
-    // 9. HUD & Hardware BOM
+    // 8. Render Parts Tree, HUD & BOM
     // =========================================================================
+    function renderPartsList() {
+      const host = document.getElementById('parts-list');
+      const q = state.partsFilter.trim().toLowerCase();
+      host.innerHTML = '';
+      let lastCat = '';
+      COMPONENT_DEFS.forEach((d) => {
+        if (q && !d.label.toLowerCase().includes(q) && !d.cat.toLowerCase().includes(q)) return;
+        if (d.cat !== lastCat) {
+          lastCat = d.cat;
+          const catEl = document.createElement('div');
+          catEl.className = 'part-cat'; catEl.textContent = d.cat;
+          host.appendChild(catEl);
+        }
+        const row = document.createElement('div');
+        row.className = 'part-row' + (state.vis[d.id] ? '' : ' is-hidden-part');
+        row.innerHTML = `
+          <div class="part-meta">
+            <span class="part-swatch" style="background:${d.swatch}"></span>
+            <span class="part-name">${d.label}</span>
+          </div>
+          <div class="part-actions">
+            <button type="button" class="icon-btn ${state.vis[d.id] ? 'is-on' : 'is-off'}" data-act="vis">${state.vis[d.id] ? 'ON' : 'OFF'}</button>
+            <button type="button" class="icon-btn ${state.xray[d.id] ? 'is-xray' : ''}" data-act="xray">XR</button>
+          </div>
+        `;
+        row.querySelector('[data-act="vis"]').addEventListener('click', () => {
+          state.vis[d.id] = !state.vis[d.id];
+          applyComponentStates(); renderPartsList();
+        });
+        row.querySelector('[data-act="xray"]').addEventListener('click', () => {
+          state.xray[d.id] = !state.xray[d.id];
+          applyComponentStates(); renderPartsList();
+        });
+        host.appendChild(row);
+      });
+    }
+
     function updateHudAndBom() {
       const collarGap = state.pvcHighY - (state.pvcLowY + M.plateT);
       const rodCut = (state.pvcHighY + M.plateT + 16) - (state.pvcLowY - 14);
       const doorClear = (M.encD - M.wallT) - (M.plateRearZ + M.plateD);
       const pumpToTee = getWellTeeY() - (state.pumpY + M.motorH + M.plateT);
-      const set = (id, txt, cls) => {
-        const el = document.getElementById(id);
-        el.textContent = txt; el.className = cls || '';
-      };
+      const set = (id, txt, cls) => { const el = document.getElementById(id); el.textContent = txt; el.className = cls || ''; };
 
       set('hud-collar', `${collarGap} mm`, collarGap >= 30 ? 'ok' : (collarGap >= 15 ? 'warn' : 'bad'));
       set('hud-rod', `${rodCut} mm`, '');
       set('hud-door', `+${doorClear.toFixed(1)} mm`, doorClear >= 10 ? 'ok' : 'warn');
       set('hud-gap', `${pumpToTee.toFixed(0)} mm`, pumpToTee >= 25 ? 'ok' : 'bad');
+      set('hud-explode', `${state.explode}%`, state.explode > 0 ? 'warn' : '');
       set('hud-clear', `${routing.minClearMm.toFixed(1)} mm`, routing.minClearMm >= 2 ? 'ok' : (routing.minClearMm >= 0 ? 'warn' : 'bad'));
 
-      const pill = document.getElementById('top-clash-pill');
-      const n = routing.clashes.length;
+      const pill = document.getElementById('top-clash-pill'), n = routing.clashes.length;
       pill.textContent = n === 0 ? '0 Clashes' : `${n} Clash${n > 1 ? 'es' : ''}`;
       pill.className = 'status-pill ' + (n === 0 ? 'ok' : 'bad');
 
       const tubeM = ((routing.totalInternalMm * 1.15) / 1000).toFixed(2);
       const items = [
-        ['Pump Plate (Separate Lower Deck)', '1 pcs', '320×150×3 mm flat (no tie-rod holes) • 20× Ø30 + 40× Ø3.5'],
-        ['PVC Collar Plates (Upper Double Deck)', '2 pcs', `Identical 320×150×3 mm flat • 10× Ø34 + 10× Ø6.5 + 4× Ø6.5 (${collarGap} mm gap)`],
-        ['M6 Threaded Tie-Rods (PVC Collars Only)', '4 pcs', `Cut to ${rodCut} mm each • Upper PVC pair is independent of pump deck`],
-        ['M6 Nyloc Nuts + Flat Washers', '16 sets', '2 per rod × 2 PVC collar plates × 4 rods'],
-        ['Backplate L-Brackets (Off-the-shelf)', '7 pcs', '3× Pump Plate + 2× Low Collar + 2× High Collar (straight to galv plate)'],
-        ['Rail 3 (TS35 DIN Rail + Clips)', '1 rail', `380 mm DIN rail at Y=${state.rail3Y} mm — wiring terminals only`],
-        ['Kamoer S10B Pumps + M3×16 Sets', '20 pcs', '40× M3×16 bolts, washers & Nylocs on 3 mm flat plate'],
-        ['DN25 PVC Wells + Reducers + Tees', '10 sets', 'Held rigidly by double collar pair • 32° dual-barb tees'],
-        ['Tubing (+15% Allowance)', `${tubeM} m`, `${state.tubingType === 'silicone' ? '3×5 mm Silicone' : '4×2.5 mm PU'} • ~${routing.elbows} elbows, ~${routing.joiners} joiners`],
-        ['Bottom Gland Bulkhead (Optional)', '1 pcs', '294×86 mm flat • 20× Ø8.5 barbs + 3× Ø13 cable ports']
+        ['Pump Plate (Separate Lower)', '1 pcs', '320×150×3 mm flat (no tie-rod holes) • 20× Ø30 + 40× Ø3.5'],
+        ['PVC Collar Plates (Upper Pair)', '2 pcs', `Identical 320×150×3 mm flat • ${collarGap} mm collar spacing`],
+        ['M6 Tie-Rods (PVC Pair Only)', '4 pcs', `Cut to ${rodCut} mm • Upper PVC pair independent of pump plate`],
+        ['M6 Nylocs + Washers', '16 sets', '2 per rod × 2 PVC collar plates × 4 rods'],
+        ['Direct Backplate L-Brackets', '7 pcs', '3× Pump Plate + 2× Low Collar + 2× High Collar'],
+        ['Rail 3 (TS35 DIN + 90 Clips)', '1 rail', `380 mm at Y=${state.rail3Y} mm — wiring terminals only`],
+        ['Kamoer S10B + M3×16 Sets', '20 pcs', '40× M3×16 bolts, washers & blue Nylocs'],
+        ['DN25 Wells + Reducers + Tees', '10 sets', 'Double-collar guided • 32° dual-barb tees'],
+        ['Float Switches + M6 Cal Rods', '10 sets', 'U-slotted 45×25 plates + brass knurled nuts'],
+        ['Inline EPT Flow Sensors', '10 pcs', 'Staggered on left wall riser with LED indicators'],
+        ['Tubing (+15% Allowance)', `${tubeM} m`, `${state.tubingType === 'silicone' ? '3×5 Silicone' : '4×2.5 PU'} • ~${routing.elbows} elbows, ~${routing.joiners} joiners`]
       ];
       document.getElementById('bom-list').innerHTML = items.map(([name, qty, spec]) => `
         <div class="bom-item">
@@ -981,119 +1357,134 @@
       buildPumpDeck();
       buildPvcDeck();
       buildRail3AndGland();
-      buildTubingAndClashCheck();
+      buildWallClipsSensorsAndTubing();
+      applyComponentStates();
       updateHudAndBom();
     }
 
     // =========================================================================
-    // 10. Mobile-First Sheet Tabs & Control Bindings
+    // 9. Mobile-First UI Bindings
     // =========================================================================
-    const sheet = document.getElementById('sheet');
-    const sheetTitle = document.getElementById('sheet-title');
-    const TITLES = { controls: 'Deck & Routing Controls', views: 'Camera & X-Ray', dxf: 'Ferracut DXF Downloads', bom: 'Core Hardware BOM' };
+    const sheet = document.getElementById('sheet'), sheetTitle = document.getElementById('sheet-title');
+    const TITLES = { controls: 'Deck, Explode & Routing', parts: '25 Individual Components', views: 'Camera & Quick Views', dxf: 'Ferracut DXF Pack', bom: 'Core Hardware BOM' };
     let activeTab = null;
 
     function openTab(tab) {
       if (activeTab === tab && sheet.classList.contains('is-open')) {
-        sheet.classList.remove('is-open');
-        activeTab = null;
+        sheet.classList.remove('is-open'); activeTab = null;
         document.querySelectorAll('.dock-btn').forEach((b) => b.classList.remove('is-active'));
         return;
       }
       activeTab = tab;
       sheetTitle.textContent = TITLES[tab];
-      ['controls', 'views', 'dxf', 'bom'].forEach((t) => {
+      ['controls', 'parts', 'views', 'dxf', 'bom'].forEach((t) => {
         document.getElementById(`tab-${t}`).style.display = t === tab ? 'flex' : 'none';
       });
-      document.querySelectorAll('.dock-btn').forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.tab === tab);
-      });
+      document.querySelectorAll('.dock-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === tab));
       sheet.classList.add('is-open');
     }
 
     document.querySelectorAll('.dock-btn').forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
     document.getElementById('sheet-close').addEventListener('click', () => {
-      sheet.classList.remove('is-open');
-      activeTab = null;
+      sheet.classList.remove('is-open'); activeTab = null;
       document.querySelectorAll('.dock-btn').forEach((b) => b.classList.remove('is-active'));
     });
+    if (isDesktop()) openTab('parts');
 
-    // Keep mobile view unobstructed on load; auto-open controls only on desktop
-    if (isDesktop()) openTab('controls');
-
-    const bindSlider = (id, key, suffix = ' mm') => {
-      const el = document.getElementById(`sl-${id}`);
-      const vl = document.getElementById(`val-${id}`);
+    const bindSlider = (id, key, suffix = ' mm', fast = null) => {
+      const el = document.getElementById(`sl-${id}`), vl = document.getElementById(`val-${id}`);
       el.addEventListener('input', () => {
         state[key] = parseFloat(el.value);
         vl.textContent = `${state[key]}${suffix}`;
-        if (key === 'doorDeg' && doorPivot) doorPivot.rotation.y = -THREE.MathUtils.degToRad(state.doorDeg);
-        else rebuildAll();
+        if (fast) fast(); else rebuildAll();
       });
     };
+    bindSlider('explode', 'explode', '%', () => { applyComponentStates(); updateHudAndBom(); });
+    bindSlider('door', 'doorDeg', '°', () => { if (doorPivot) doorPivot.rotation.y = -THREE.MathUtils.degToRad(state.doorDeg); });
     bindSlider('pumpY', 'pumpY');
     bindSlider('pvcLowY', 'pvcLowY');
     bindSlider('pvcHighY', 'pvcHighY');
     bindSlider('rail3Y', 'rail3Y');
-    bindSlider('door', 'doorDeg', '°');
+    bindSlider('floatCal', 'floatCal');
 
-    document.querySelectorAll('.arch-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.arch-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        state.routeArch = btn.dataset.arch;
-        rebuildAll();
-      });
+    document.querySelectorAll('.arch-btn').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('.arch-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active'); state.routeArch = btn.dataset.arch; rebuildAll();
+    }));
+    document.querySelectorAll('.tube-btn').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tube-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active'); state.tubingType = btn.dataset.tube; rebuildAll();
+    }));
+
+    document.getElementById('parts-search').addEventListener('input', (e) => {
+      state.partsFilter = e.target.value; renderPartsList();
     });
-    document.querySelectorAll('.tube-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tube-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        state.tubingType = btn.dataset.tube;
-        rebuildAll();
-      });
+    document.getElementById('btn-parts-showall').addEventListener('click', () => {
+      COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = true; });
+      applyComponentStates(); renderPartsList();
+    });
+    document.getElementById('btn-parts-xrayall').addEventListener('click', () => {
+      ['encShell', 'encDoor', 'backplate'].forEach((id) => { state.xray[id] = !state.xray[id]; });
+      applyComponentStates(); renderPartsList();
+    });
+    document.getElementById('btn-parts-reset').addEventListener('click', () => {
+      COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = true; state.xray[d.id] = false; });
+      state.explode = 0; document.getElementById('sl-explode').value = 0; document.getElementById('val-explode').textContent = '0%';
+      applyComponentStates(); renderPartsList(); updateHudAndBom();
     });
 
-    const bindChk = (id, key) => {
-      document.getElementById(id).addEventListener('change', (e) => {
-        state[key] = e.target.checked;
-        rebuildAll();
-      });
+    // Quick cut views
+    const setOnly = (ids) => {
+      const s = new Set(ids);
+      COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = s.has(d.id); state.xray[d.id] = false; });
+      applyComponentStates(); renderPartsList();
     };
-    bindChk('chk-tubes', 'showTubes');
-    bindChk('chk-pvc-xray', 'pvcXray');
-    bindChk('chk-plate-xray', 'plateXray');
-    bindChk('chk-rail3', 'showRail3');
-    bindChk('chk-gland', 'showGland');
-    bindChk('chk-backplate', 'showBackplate');
+    document.getElementById('btn-qv-internals').addEventListener('click', () => {
+      COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = !['encShell', 'encDoor'].includes(d.id); state.xray[d.id] = false; });
+      applyComponentStates(); renderPartsList();
+    });
+    document.getElementById('btn-qv-plates').addEventListener('click', () => {
+      setOnly(['backplate', 'pumpPlate', 'pumpBrackets', 'pvcLowPlate', 'pvcHighPlate', 'pvcBrackets', 'pvcTieRods', 'rail3Din']);
+    });
+    document.getElementById('btn-qv-pumps').addEventListener('click', () => {
+      setOnly(['pumpPlate', 'pumpBrackets', 'pumpMotors', 'pumpHeads', 'pumpHardware']);
+    });
+    document.getElementById('btn-qv-pvc').addEventListener('click', () => {
+      setOnly(['pvcLowPlate', 'pvcHighPlate', 'pvcBrackets', 'pvcTieRods', 'pvcPipes', 'pvcWater', 'pvcFittings', 'pvcFloats', 'pvcCalRods']);
+    });
 
+    document.getElementById('btn-toggle-spin').addEventListener('click', (e) => {
+      state.spinRotors = !state.spinRotors;
+      e.target.classList.toggle('is-active', state.spinRotors);
+      e.target.textContent = `Spin Pump Rotors: ${state.spinRotors ? 'ON' : 'OFF'}`;
+    });
+
+    // Unit isolation pills
     const pills = document.getElementById('unit-pills');
     const mkPill = (label, idx) => {
       const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'btn' + (state.isolateUnit === idx ? ' is-active' : '');
+      b.type = 'button'; b.className = 'btn' + (state.isolateUnit === idx ? ' is-active' : '');
       b.textContent = label;
       b.addEventListener('click', () => {
         state.isolateUnit = idx;
         pills.querySelectorAll('.btn').forEach((x) => x.classList.remove('is-active'));
-        b.classList.add('is-active');
-        rebuildAll();
+        b.classList.add('is-active'); rebuildAll();
       });
       pills.appendChild(b);
     };
     mkPill('All', -1);
     for (let u = 0; u < M.units; u++) mkPill(`U${u + 1}`, u);
 
+    // Camera presets
     const setView = (pos, tgt = [0, 250, 95]) => {
-      camera.position.set(...pos);
-      controls.target.set(...tgt);
-      controls.update();
+      camera.position.set(...pos); controls.target.set(...tgt); controls.update();
     };
-    document.getElementById('btn-view-iso').addEventListener('click', () => setView(isDesktop() ? [380, 330, 660] : [440, 350, 880]));
+    document.getElementById('btn-view-iso').addEventListener('click', () => setView(isDesktop() ? [400, 330, 670] : [460, 350, 900]));
     document.getElementById('btn-view-front').addEventListener('click', () => setView([0, 250, isDesktop() ? 760 : 980]));
-    document.getElementById('btn-view-side').addEventListener('click', () => setView([isDesktop() ? 720 : 900, 250, 105]));
-    document.getElementById('btn-view-top').addEventListener('click', () => setView([0, 860, 110], [0, 250, 110]));
+    document.getElementById('btn-view-side').addEventListener('click', () => setView([isDesktop() ? 720 : 920, 250, 105]));
+    document.getElementById('btn-view-top').addEventListener('click', () => setView([0, 880, 110], [0, 250, 110]));
 
+    // DXF downloads
     document.getElementById('dxf-pump').addEventListener('click', () => download('ferracut_pump_plate_320x150.dxf', generateLaserDxf('pump')));
     document.getElementById('dxf-pvc').addEventListener('click', () => download('ferracut_pvc_column_plate_320x150_qty2.dxf', generateLaserDxf('pvc')));
     document.getElementById('dxf-gland').addEventListener('click', () => download('ferracut_gland_bulkhead_294x86.dxf', generateLaserDxf('gland')));
@@ -1105,12 +1496,22 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    renderPartsList();
     rebuildAll();
-    (function animate() {
+
+    let prev = performance.now();
+    (function animate(now) {
       requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      if (state.spinRotors) {
+        for (let i = 0; i < pumpRotors.length; i++) {
+          pumpRotors[i].mesh.rotation.y += dt * (pumpRotors[i].role === 'IN' ? 3.2 : -2.6);
+        }
+      }
       controls.update();
       renderer.render(scene, camera);
-    })();
+    })(prev);
   </script>
 </body>
 </html>
