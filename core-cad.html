@@ -217,6 +217,74 @@
       }
       .sheet-handle { display: none; }
     }
+
+    body.studio-light {
+      --bg: #eef1f5;
+      --panel: rgba(255, 255, 255, 0.96);
+      --panel-soft: rgba(241, 245, 249, 0.94);
+      --border: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0369a1;
+      --ok: #047857;
+      --warn: #b45309;
+      --bad: #be123c;
+    }
+    body.studio-light .status-pill,
+    body.studio-light .chip,
+    body.studio-light .search-input,
+    body.studio-light .icon-btn,
+    body.studio-light .dock { background: rgba(255, 255, 255, 0.96); }
+    body.studio-light .part-row,
+    body.studio-light .bom-item { background: rgba(241, 245, 249, 0.90); }
+    body.studio-light .bom-name { color: #0f172a; }
+    body.studio-light .note { color: #92400e; background: rgba(254, 243, 199, 0.85); }
+    body.studio-light .btn { background: #ffffff; color: #0f172a; border-color: rgba(15, 23, 42, 0.18); }
+    body.studio-light .btn.is-active { background: #0369a1; color: #ffffff; border-color: #0369a1; }
+    body.studio-light .btn-dxf { background: #ecfdf5; color: #065f46; border-color: rgba(4, 120, 87, 0.35); }
+    body.studio-light .icon-btn.is-on { background: #ecfdf5; color: #065f46; border-color: rgba(4, 120, 87, 0.42); }
+    body.studio-light .icon-btn.is-off { background: #f1f5f9; color: #64748b; border-color: rgba(15, 23, 42, 0.15); }
+    body.studio-light .icon-btn.is-xray { background: #ede9fe; color: #5b21b6; border-color: rgba(91, 33, 182, 0.38); }
+    body.studio-light .dock-btn { color: #475569; }
+    body.studio-light .dock-btn.is-active { color: #0369a1; background: rgba(3, 105, 161, 0.10); border-color: rgba(3, 105, 161, 0.32); }
+    body.studio-light .atlas-link { background: #0369a1; color: #ffffff; border-color: #0369a1; }
+    body.studio-light .atlas-link:hover { background: #075985; }
+    body.studio-light .status-pill.ok { background: #ecfdf5; color: #065f46; border-color: rgba(4, 120, 87, 0.35); }
+    body.studio-light .status-pill.bad { background: #fff1f2; color: #be123c; border-color: rgba(190, 18, 60, 0.35); }
+
+    .chip-box { cursor: pointer; color: #facc15; border-color: rgba(250, 204, 21, 0.45); font-weight: 700; }
+    .chip-plate { cursor: pointer; color: #cbd5e1; border-color: rgba(148, 163, 184, 0.45); font-weight: 700; }
+    .chip-theme { cursor: pointer; color: var(--accent); border-color: rgba(56, 189, 248, 0.45); font-weight: 700; }
+    body.studio-light .chip-box { color: #854d0e; background: #fef9c3; border-color: #ca8a04; }
+    body.studio-light .chip-plate { color: #1e293b; background: #e2e8f0; border-color: #94a3b8; }
+    body.studio-light .chip-theme { color: #0369a1; background: #e0f2fe; border-color: #0284c7; }
+
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .atlas-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 700; text-decoration: none;
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.45); white-space: nowrap;
+    }
+    .atlas-link:hover { background: rgba(56, 189, 248, 0.28); }
+
+    /* Click-to-Inspect Floating Card */
+    .inspect-card {
+      position: fixed; right: 12px; bottom: calc(var(--dock-h) + var(--safe-b) + 10px); z-index: 35;
+      width: min(330px, calc(100vw - 24px));
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 13px; backdrop-filter: blur(14px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30);
+      display: none; flex-direction: column; gap: 8px;
+    }
+    .inspect-card.is-open, .inspect-card.is-visible { display: flex; }
+    .inspect-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .inspect-id { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; color: var(--accent); }
+    .inspect-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .inspect-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    @media (min-width: 900px) {
+      .inspect-card { bottom: 14px; right: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -227,21 +295,40 @@
       <div class="dot"></div>
       <div class="brand-text">
         <h1>Core CAD — Independent Decks</h1>
-        <span>1× Pump Plate &bull; 2× PVC Collar (M6) &bull; Rail 3 Wiring Only</span>
+        <span>1× Pump Plate &bull; 2× PVC Collar (M6) &bull; Rail 3 Wiring &bull; 28 Parts</span>
       </div>
     </div>
-    <div id="top-clash-pill" class="status-pill ok">0 Clashes</div>
+    <div class="topbar-right">
+      <a class="atlas-link" href="./atlas.html" title="Open 5-Tier Photorealistic Atlas & Isolation Modellers">5-Tier Atlas ↗</a>
+      <div id="top-clash-pill" class="status-pill ok">0 Clashes</div>
+    </div>
   </header>
 
   <div class="mini-hud">
-    <button id="btn-quick-box" class="chip" type="button" style="cursor:pointer; color:#facc15; border-color:rgba(250,204,21,0.45); font-weight:700;">Yellow Box: ON</button>
-    <button id="btn-quick-plate" class="chip" type="button" style="cursor:pointer; color:#cbd5e1; border-color:rgba(148,163,184,0.45); font-weight:700;">Backplate: ON</button>
+    <button id="btn-quick-box" class="chip chip-box" type="button">Yellow Box: ON</button>
+    <button id="btn-quick-plate" class="chip chip-plate" type="button">Backplate: ON</button>
+    <button id="btn-quick-theme" class="chip chip-theme" type="button">Studio: Dark</button>
     <div class="chip"><span>Collar</span><strong id="hud-collar" class="ok">49 mm</strong></div>
     <div class="chip"><span>PVC Rod</span><strong id="hud-rod">85 mm</strong></div>
     <div class="chip"><span>Pump→Tee</span><strong id="hud-gap" class="ok">51 mm</strong></div>
     <div class="chip"><span>Door</span><strong id="hud-door" class="ok">+21.5 mm</strong></div>
     <div class="chip"><span>Explode</span><strong id="hud-explode">0%</strong></div>
     <div class="chip"><span>Clear</span><strong id="hud-clear" class="ok">—</strong></div>
+  </div>
+
+  <div id="inspect-card" class="inspect-card" role="status" aria-live="polite">
+    <div class="inspect-top">
+      <div>
+        <div id="inspect-id" class="inspect-id">L0-04 · Pump Deck</div>
+        <div id="inspect-title" class="inspect-title">Click any 3D part to inspect</div>
+      </div>
+      <button id="inspect-close" class="sheet-close" type="button" style="min-height:26px; min-width:26px; padding:0 7px;">×</button>
+    </div>
+    <div class="inspect-actions">
+      <a id="inspect-atlas" class="btn btn-sm is-active" href="./atlas.html" style="text-decoration:none; flex:1;">Isolation Modeller &amp; Alts ↗</a>
+      <button id="inspect-iso" class="btn btn-sm" type="button">Isolate</button>
+      <button id="inspect-xray" class="btn btn-sm" type="button">X-Ray</button>
+    </div>
   </div>
 
   <!-- Slide-Up Sheet (Mobile) / Floating Left Drawer (Desktop) -->
@@ -317,7 +404,7 @@
         <button id="btn-parts-xrayall" class="btn btn-sm" type="button">X-Ray Shell</button>
         <button id="btn-parts-reset" class="btn btn-sm" type="button">Reset</button>
       </div>
-      <input id="parts-search" class="search-input" type="search" placeholder="Filter 25 components..." />
+      <input id="parts-search" class="search-input" type="search" placeholder="Filter 28 components..." />
       <div id="parts-list" style="display:flex; flex-direction:column; gap:5px;"></div>
     </div>
 
@@ -383,6 +470,7 @@
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     // Crisp minimal SVG icons
     const ICONS = {
@@ -395,7 +483,7 @@
     document.querySelectorAll('.dock-btn .ico').forEach((el) => { el.innerHTML = ICONS[el.textContent.trim()] || ''; });
 
     // =========================================================================
-    // 1. Constants, Component Registry & Reactive State
+    // 1. Constants, Component Registry (28 Parts + Atlas Links) & Reactive State
     // =========================================================================
     const M = {
       units: 10,
@@ -417,37 +505,40 @@
       0x84cc16, 0xf97316, 0xa855f7, 0x14b8a6, 0xf43f5e
     ];
 
-    // Every single individual component is toggleable (Visible + X-Ray + Explode offset)
+    // Every single individual component is toggleable (Visible + X-Ray + Explode + Atlas Link)
     const COMPONENT_DEFS = [
-      { id: 'encShell',      cat: 'Enclosure',  label: 'Cabinet Shell (RAL 1021)',        swatch: '#eab308', exp: [0, 0, -65] },
-      { id: 'encDoor',       cat: 'Enclosure',  label: 'Hinged Door, Gasket & Locks',     swatch: '#facc15', exp: [0, 0, 145] },
-      { id: 'backplate',     cat: 'Enclosure',  label: 'Galvanized Backplate & Studs',    swatch: '#94a3b8', exp: [0, 0, -25] },
+      { id: 'encShell',      cat: 'Enclosure',  atlasId: 'L0-01', label: 'Cabinet Shell (RAL 1021)',        swatch: '#eab308', exp: [0, 0, -65] },
+      { id: 'encDoor',       cat: 'Enclosure',  atlasId: 'L0-02', label: 'Hinged Door, Gasket & Locks',     swatch: '#facc15', exp: [0, 0, 145] },
+      { id: 'backplate',     cat: 'Enclosure',  atlasId: 'L0-03', label: 'Galvanized Backplate & Studs',    swatch: '#94a3b8', exp: [0, 0, -25] },
 
-      { id: 'pumpPlate',     cat: 'Pump Deck',  label: 'Pump Plate (320×150×3 mm)',       swatch: '#cbd5e1', exp: [0, -28, 12] },
-      { id: 'pumpBrackets',  cat: 'Pump Deck',  label: 'Pump L-Brackets (×3)',            swatch: '#64748b', exp: [0, -28, -28] },
-      { id: 'pumpMotors',    cat: 'Pump Deck',  label: 'Motors, Labels & Flanges (×20)',  swatch: '#d1d5db', exp: [0, 22, 12] },
-      { id: 'pumpHeads',     cat: 'Pump Deck',  label: 'Blue Heads, Rotors & Barbs (×20)',swatch: '#0284c7', exp: [0, -64, 12] },
-      { id: 'pumpHardware',  cat: 'Pump Deck',  label: 'M3×16 Bolts & Nylocs (×40)',      swatch: '#2563eb', exp: [0, -4, 12] },
+      { id: 'pumpPlate',     cat: 'Pump Deck',  atlasId: 'L0-04', label: 'Pump Plate (320×150×3 mm)',       swatch: '#cbd5e1', exp: [0, -28, 12] },
+      { id: 'pumpBrackets',  cat: 'Pump Deck',  atlasId: 'L0-05', label: 'Pump L-Brackets (×3)',            swatch: '#64748b', exp: [0, -28, -28] },
+      { id: 'pumpMotors',    cat: 'Pump Deck',  atlasId: 'L0-06', label: 'Motors, Labels & Flanges (×20)',  swatch: '#d1d5db', exp: [0, 22, 12] },
+      { id: 'pumpHeads',     cat: 'Pump Deck',  atlasId: 'L0-07', label: 'Blue Heads, Rotors & Barbs (×20)',swatch: '#0284c7', exp: [0, -64, 12] },
+      { id: 'pumpHardware',  cat: 'Pump Deck',  atlasId: 'L0-08', label: 'M3×16 Bolts & Nylocs (×40)',      swatch: '#2563eb', exp: [0, -4, 12] },
 
-      { id: 'pvcLowPlate',   cat: 'PVC Stack',  label: 'PVC Lower Collar (320×150)',      swatch: '#e2e8f0', exp: [0, -6, 18] },
-      { id: 'pvcHighPlate',  cat: 'PVC Stack',  label: 'PVC Upper Collar (320×150)',      swatch: '#e2e8f0', exp: [0, 44, 18] },
-      { id: 'pvcBrackets',   cat: 'PVC Stack',  label: 'PVC L-Brackets (×4)',             swatch: '#64748b', exp: [0, 18, -26] },
-      { id: 'pvcTieRods',    cat: 'PVC Stack',  label: 'M6 Tie-Rods & Nylocs (×4)',       swatch: '#3b82f6', exp: [0, 74, 18] },
-      { id: 'pvcPipes',      cat: 'PVC Stack',  label: 'Hollow DN25 PVC Wells (×10)',     swatch: '#f8fafc', exp: [0, 88, 18] },
-      { id: 'pvcWater',      cat: 'PVC Stack',  label: 'Water Columns & Meniscus (×10)',  swatch: '#0ea5e9', exp: [0, 88, 18] },
-      { id: 'pvcFittings',   cat: 'PVC Stack',  label: 'Reducers, Adaptors & Tees (×10)', swatch: '#bfdbfe', exp: [0, -46, 18] },
-      { id: 'pvcFloats',     cat: 'PVC Stack',  label: 'Float Switches & U-Plates (×10)', swatch: '#fde68a', exp: [0, 148, 18] },
-      { id: 'pvcCalRods',    cat: 'PVC Stack',  label: 'M6 Cal Rods & Brass Nuts (×10)',  swatch: '#d97706', exp: [0, 122, 18] },
+      { id: 'pvcLowPlate',   cat: 'PVC Stack',  atlasId: 'L0-09', label: 'PVC Lower Collar (320×150)',      swatch: '#e2e8f0', exp: [0, -6, 18] },
+      { id: 'pvcHighPlate',  cat: 'PVC Stack',  atlasId: 'L0-09', label: 'PVC Upper Collar (320×150)',      swatch: '#e2e8f0', exp: [0, 44, 18] },
+      { id: 'pvcBrackets',   cat: 'PVC Stack',  atlasId: 'L0-05', label: 'PVC L-Brackets (×4)',             swatch: '#64748b', exp: [0, 18, -26] },
+      { id: 'pvcTieRods',    cat: 'PVC Stack',  atlasId: 'L0-10', label: 'M6 Tie-Rods & Nylocs (×4)',       swatch: '#3b82f6', exp: [0, 74, 18] },
+      { id: 'pvcPipes',      cat: 'PVC Stack',  atlasId: 'L0-11', label: 'Hollow DN25 PVC Wells (×10)',     swatch: '#f8fafc', exp: [0, 88, 18] },
+      { id: 'pvcWater',      cat: 'PVC Stack',  atlasId: 'L0-11', label: 'Water Columns & Meniscus (×10)',  swatch: '#0ea5e9', exp: [0, 88, 18] },
+      { id: 'pvcFittings',   cat: 'PVC Stack',  atlasId: 'L0-13', label: 'Reducers, Adaptors & Tees (×10)', swatch: '#bfdbfe', exp: [0, -46, 18] },
+      { id: 'pvcFloats',     cat: 'PVC Stack',  atlasId: 'L0-14', label: 'Float Switches & U-Plates (×10)', swatch: '#fde68a', exp: [0, 148, 18] },
+      { id: 'pvcCalRods',    cat: 'PVC Stack',  atlasId: 'L0-16', label: 'M6 Cal Rods & Brass Nuts (×10)',  swatch: '#d97706', exp: [0, 122, 18] },
 
-      { id: 'rail3Din',      cat: 'Electrical', label: 'Rail 3 TS35 DIN Rail',            swatch: '#94a3b8', exp: [0, 76, -12] },
-      { id: 'rail3Clips',    cat: 'Electrical', label: 'Lever Terminal Clips (WAGO)',     swatch: '#f97316', exp: [0, 76, 42] },
+      { id: 'rail3Din',      cat: 'Electrical', atlasId: 'L0-22', label: 'Rail 3 TS35 DIN Rail',            swatch: '#94a3b8', exp: [0, 76, -12] },
+      { id: 'rail3Clips',    cat: 'Electrical', atlasId: 'L0-23', label: 'Lever Terminal Clips (WAGO)',     swatch: '#f97316', exp: [0, 76, 42] },
+      { id: 'wireHarness',   cat: 'Electrical', atlasId: 'L0-24', label: 'Rear 3-Sub-Loom Harness & PET',   swatch: '#475569', exp: [0, 0, -48] },
+      { id: 'wallTool',      cat: 'Electrical', atlasId: 'L0-25', label: '90° Mini Bit Ratchet & Clips',    swatch: '#38bdf8', exp: [48, 0, 18] },
 
-      { id: 'glandPlate',    cat: 'Plumbing',   label: 'Bottom Gland Bulkhead Plate',     swatch: '#fef3c7', exp: [0, -76, 10] },
-      { id: 'glandBarbs',    cat: 'Plumbing',   label: 'Bulkhead Barbs & O-Rings (×20)',  swatch: '#e2e8f0', exp: [0, -96, 10] },
-      { id: 'wallClips',     cat: 'Plumbing',   label: 'Wall 5-Slot Silicone Clips',      swatch: '#64748b', exp: [0, 0, 0] },
-      { id: 'flowSensors',   cat: 'Plumbing',   label: 'Inline EPT Flow Sensors (×10)',   swatch: '#10b981', exp: [0, 0, 26] },
-      { id: 'tubing',        cat: 'Plumbing',   label: 'Tubing Loops (×20)',              swatch: '#06b6d4', exp: [0, 0, 28] },
-      { id: 'clashes',       cat: 'Plumbing',   label: 'Clash / Clearance Markers',       swatch: '#f43f5e', exp: [0, 0, 28] }
+      { id: 'glandPlate',    cat: 'Plumbing',   atlasId: 'L0-17', label: 'Bottom Gland Bulkhead Plate',     swatch: '#fef3c7', exp: [0, -76, 10] },
+      { id: 'glandBarbs',    cat: 'Plumbing',   atlasId: 'L0-18', label: 'Bulkhead Barbs & O-Rings (×20)',  swatch: '#e2e8f0', exp: [0, -96, 10] },
+      { id: 'wallClips',     cat: 'Plumbing',   atlasId: 'L0-19', label: 'Wall 5-Slot Silicone Clips',      swatch: '#64748b', exp: [0, 0, 0] },
+      { id: 'flowSensors',   cat: 'Plumbing',   atlasId: 'L0-20', label: 'Inline EPT Flow Sensors (×10)',   swatch: '#10b981', exp: [0, 0, 26] },
+      { id: 'tubing',        cat: 'Plumbing',   atlasId: 'L0-21', label: 'Tubing Loops (×20)',              swatch: '#06b6d4', exp: [0, 0, 28] },
+      { id: 'springGuards',  cat: 'Plumbing',   atlasId: 'L0-21', label: 'Anti-Kink Spring Guards (×20)',   swatch: '#e2e8f0', exp: [0, -40, 24] },
+      { id: 'clashes',       cat: 'Plumbing',   atlasId: 'L2-04', label: 'Clash / Clearance Markers',       swatch: '#f43f5e', exp: [0, 0, 28] }
     ];
 
     const state = {
@@ -462,6 +553,7 @@
       tubingType: 'silicone',
       isolateUnit: -1,
       spinRotors: true,
+      studioLight: false,
       partsFilter: '',
       vis: {},
       xray: {}
@@ -474,7 +566,7 @@
     let doorPivot = null;
 
     // =========================================================================
-    // 2. Three.js Scene, Renderer & Shared PBR Materials
+    // 2. Three.js Scene, Studio PBR RoomEnvironment & Shared Materials
     // =========================================================================
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
@@ -482,70 +574,83 @@
 
     const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 2, 4200);
     const isDesktop = () => window.innerWidth >= 900;
-    camera.position.set(isDesktop() ? 400 : 460, isDesktop() ? 330 : 350, isDesktop() ? 670 : 900);
+    camera.position.set(isDesktop() ? 380 : 460, isDesktop() ? 315 : 350, isDesktop() ? 830 : 900);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
-    controls.target.set(0, 250, 95);
+    controls.target.set(isDesktop() ? -85 : 0, 245, 95);
     controls.update();
 
-    scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.95));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.72);
+    scene.add(hemiLight);
+    const keyLight = new THREE.DirectionalLight(0xfffdf8, 1.35);
     keyLight.position.set(340, 580, 540);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.left = -380; keyLight.shadow.camera.right = 380;
     keyLight.shadow.camera.top = 560; keyLight.shadow.camera.bottom = -160;
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.5);
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.52);
     rimLight.position.set(-360, 240, -280);
     scene.add(rimLight);
 
-    const grid = new THREE.GridHelper(1400, 28, 0x1e293b, 0x111827);
+    let grid = new THREE.GridHelper(1400, 28, 0x1e293b, 0x111827);
     grid.position.y = -2;
     scene.add(grid);
 
     const mats = {
-      eldon: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.42, metalness: 0.14 }),
-      eldonDoor: new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.36, metalness: 0.12 }),
-      galv: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.36, metalness: 0.76 }),
-      plate: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.80 }),
-      bracket: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.34, metalness: 0.82 }),
-      din: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.30, metalness: 0.84 }),
-      chrome: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.16, metalness: 0.94 }),
-      rod: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.42, metalness: 0.85 }),
-      nylocBlue: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.38 }),
-      dark: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.22 }),
+      eldon: new THREE.MeshPhysicalMaterial({ color: 0xeab308, roughness: 0.34, metalness: 0.14, clearcoat: 0.42 }),
+      eldonDoor: new THREE.MeshPhysicalMaterial({ color: 0xfacc15, roughness: 0.32, metalness: 0.12, clearcoat: 0.45 }),
+      galv: new THREE.MeshStandardMaterial({ color: 0xaab4c0, roughness: 0.34, metalness: 0.82 }),
+      plate: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.86 }),
+      bracket: new THREE.MeshStandardMaterial({ color: 0x7b8796, roughness: 0.28, metalness: 0.88 }),
+      din: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.26, metalness: 0.88 }),
+      chrome: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.12, metalness: 0.96 }),
+      rod: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.34, metalness: 0.88 }),
+      nylocBlue: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.36 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.50, metalness: 0.26 }),
       gasket: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 }),
-      pvc: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.36, metalness: 0.04, side: THREE.DoubleSide }),
-      pvcFit: new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.36, metalness: 0.05 }),
-      pvcWeld: new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.35 }),
-      ptfe: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }),
-      whiteBarb: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 }),
-      siliconeClear: new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.55, roughness: 0.2 }),
-      water: new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.62, roughness: 0.12 }),
+      pvc: new THREE.MeshPhysicalMaterial({ color: 0xf1f5f9, roughness: 0.32, metalness: 0.03, clearcoat: 0.24, side: THREE.DoubleSide }),
+      pvcFit: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.36, metalness: 0.05 }),
+      pvcWeld: new THREE.MeshPhysicalMaterial({ color: 0x0284c7, roughness: 0.22, clearcoat: 0.6 }),
+      ptfe: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.82 }),
+      whiteBarb: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.34 }),
+      siliconeClear: new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.58, roughness: 0.18, clearcoat: 0.45 }),
+      water: new THREE.MeshPhysicalMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.68, roughness: 0.10, clearcoat: 1.0 }),
       meniscus: new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0284c7, emissiveIntensity: 0.35 }),
-      motor: new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.24, metalness: 0.88 }),
-      motorLabel: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 }),
-      headBlue: new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.30, metalness: 0.10 }),
-      flange: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.55 }),
-      wireRed: new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.5 }),
-      wireBlk: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }),
-      brass: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.26, metalness: 0.86 }),
-      uPlate: new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.45 }),
-      wagoBody: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5 }),
-      wagoOrange: new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.35 }),
-      clipSil: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7 }),
-      flowDome: new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.48, roughness: 0.15 }),
-      pcb: new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.45 }),
+      motor: new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.22, metalness: 0.90 }),
+      motorLabel: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.52 }),
+      headBlue: new THREE.MeshPhysicalMaterial({ color: 0x0b5ed7, roughness: 0.24, metalness: 0.08, clearcoat: 0.55 }),
+      flange: new THREE.MeshStandardMaterial({ color: 0x181f29, roughness: 0.50 }),
+      wireRed: new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.46 }),
+      wireBlk: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.56 }),
+      wireYel: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.46 }),
+      wireWht: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.46 }),
+      braid: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.78 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xd99b26, roughness: 0.22, metalness: 0.90 }),
+      uPlate: new THREE.MeshStandardMaterial({ color: 0xf5ecd6, roughness: 0.42 }),
+      wagoBody: new THREE.MeshPhysicalMaterial({ color: 0x64748b, roughness: 0.20, transparent: true, opacity: 0.70, clearcoat: 0.5 }),
+      wagoOrange: new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.32 }),
+      clipSil: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.74 }),
+      flowDome: new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.46, roughness: 0.10, clearcoat: 0.9 }),
+      pcb: new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.40 }),
       ledOn: new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 1.5 }),
       dimmed: new THREE.MeshStandardMaterial({ color: 0x475569, transparent: true, opacity: 0.14, depthWrite: false }),
       clash: new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.9 })
@@ -555,6 +660,7 @@
     COMPONENT_DEFS.forEach((d) => {
       const g = new THREE.Group();
       g.name = d.id;
+      g.userData.compId = d.id;
       compGroups[d.id] = g;
       scene.add(g);
     });
@@ -565,18 +671,23 @@
         grp.remove(c);
         c.traverse?.((obj) => {
           if (obj.geometry) obj.geometry.dispose?.();
+          if (obj.userData && obj.userData.xrayMat) obj.userData.xrayMat.dispose?.();
         });
       }
     }
-    function addEdges(mesh, color = 0x334155, opacity = 0.42) {
+    function addEdges(mesh, color = 0x334155, opacity = 0.34) {
       mesh.add(new THREE.LineSegments(
-        new THREE.EdgesGeometry(mesh.geometry),
+        new THREE.EdgesGeometry(mesh.geometry, 26),
         new THREE.LineBasicMaterial({ color, transparent: true, opacity })
       ));
     }
     function tagOrigMat(root) {
+      const cid = root.userData.compId || root.name;
       root.traverse((o) => {
-        if (o.isMesh && !o.userData.origMat) o.userData.origMat = o.material;
+        if (o.isMesh) {
+          if (!o.userData.origMat) o.userData.origMat = o.material;
+          o.userData.compId = cid;
+        }
       });
     }
 
@@ -785,11 +896,42 @@
       return g;
     }
 
-    function makeFlatPlate(yBot) {
-      const p = new THREE.Mesh(new THREE.BoxGeometry(M.plateW, M.plateT, M.plateD), mats.plate);
-      p.position.set(0, yBot + M.plateT / 2, M.plateRearZ + M.plateD / 2);
+    function makeFlatPlate(yBot, kind = 'pump') {
+      const hw = M.plateW / 2, hd = M.plateD / 2, cr = 2.0;
+      const cz = M.plateRearZ + hd;
+      const shape = new THREE.Shape();
+      shape.moveTo(-hw + cr, -hd);
+      shape.lineTo(hw - cr, -hd); shape.quadraticCurveTo(hw, -hd, hw, -hd + cr);
+      shape.lineTo(hw, hd - cr); shape.quadraticCurveTo(hw, hd, hw - cr, hd);
+      shape.lineTo(-hw + cr, hd); shape.quadraticCurveTo(-hw, hd, -hw, hd - cr);
+      shape.lineTo(-hw, -hd + cr); shape.quadraticCurveTo(-hw, -hd, -hw + cr, -hd);
+      const punch = (wx, wz, r) => {
+        const h = new THREE.Path();
+        h.absarc(wx, cz - wz, r, 0, Math.PI * 2, true);
+        shape.holes.push(h);
+      };
+      if (kind === 'pump') {
+        for (let r = 0; r < M.pumpRows; r++) {
+          for (let c = 0; c < M.pumpCols; c++) {
+            const p = getPumpPos(c, r);
+            punch(p.x, p.z, 15.0);
+            punch(p.x - 24.25, p.z, 1.75);
+            punch(p.x + 24.25, p.z, 1.75);
+          }
+        }
+      } else if (kind === 'pvc') {
+        getWells().forEach((w) => {
+          punch(w.x, w.z, 17.0);
+          punch(w.x + 21.0, w.z, 3.25);
+        });
+        getTieRods().forEach((t) => punch(t.x, t.z, M.tieRodHoleD / 2));
+      }
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: M.plateT, bevelEnabled: false, curveSegments: 16 });
+      geo.rotateX(-Math.PI / 2);
+      const p = new THREE.Mesh(geo, mats.plate);
+      p.position.set(0, yBot, cz);
       p.castShadow = true; p.receiveShadow = true;
-      addEdges(p, 0x334155, 0.55);
+      addEdges(p, 0x334155, 0.45);
       return p;
     }
 
@@ -799,7 +941,7 @@
       [pPlate, pBrk, pMot, pHead, pHw].forEach(clearGroup);
       pumpRotors.length = 0;
 
-      pPlate.add(makeFlatPlate(state.pumpY));
+      pPlate.add(makeFlatPlate(state.pumpY, 'pump'));
       [-126, 0, 126].forEach((bx) => pBrk.add(makeBackplateBracket(bx, state.pumpY)));
 
       const motorGeo = new THREE.CylinderGeometry(M.motorDia / 2, M.motorDia / 2, M.motorH, 22);
@@ -873,8 +1015,8 @@
       const fits = compGroups.pvcFittings, floats = compGroups.pvcFloats, calRods = compGroups.pvcCalRods;
       [lowP, highP, brk, rods, pipes, water, fits, floats, calRods].forEach(clearGroup);
 
-      lowP.add(makeFlatPlate(state.pvcLowY));
-      highP.add(makeFlatPlate(state.pvcHighY));
+      lowP.add(makeFlatPlate(state.pvcLowY, 'pvc'));
+      highP.add(makeFlatPlate(state.pvcHighY, 'pvc'));
       [-126, 126].forEach((bx) => {
         brk.add(makeBackplateBracket(bx, state.pvcLowY));
         brk.add(makeBackplateBracket(bx, state.pvcHighY));
@@ -1016,9 +1158,27 @@
       };
       addBank(50, 6, 2); addBank(40, -10, 22);
 
-      // Bottom gland bulkhead plate + divider + 20 hex barbs & 3 dry cable grommets
-      const gMesh = new THREE.Mesh(new THREE.BoxGeometry(M.glandW, 4.5, M.glandD), mats.uPlate);
-      gMesh.position.set(0, 4, M.glandCenterZ); addEdges(gMesh, 0x475569, 0.5);
+      // True laser-cut Bottom Gland Bulkhead Plate (20× Ø8.5 + 3× Ø13 holes) + divider
+      const gShape = new THREE.Shape();
+      const ghw = M.glandW / 2, ghd = M.glandD / 2;
+      gShape.moveTo(-ghw, -ghd); gShape.lineTo(ghw, -ghd); gShape.lineTo(ghw, ghd); gShape.lineTo(-ghw, ghd); gShape.closePath();
+      for (let u = 0; u < M.units; u++) {
+        ['IN', 'OUT'].forEach((role) => {
+          const p = getGlandPort(u, role);
+          const h = new THREE.Path();
+          h.absarc(p.x, M.glandCenterZ - p.z, 4.25, 0, Math.PI * 2, true);
+          gShape.holes.push(h);
+        });
+      }
+      [-14, 0, 14].forEach((ux) => {
+        const h = new THREE.Path();
+        h.absarc(ux, 32, 6.5, 0, Math.PI * 2, true);
+        gShape.holes.push(h);
+      });
+      const gGeo = new THREE.ExtrudeGeometry(gShape, { depth: 4.5, bevelEnabled: false, curveSegments: 14 });
+      gGeo.rotateX(-Math.PI / 2);
+      const gMesh = new THREE.Mesh(gGeo, mats.uPlate);
+      gMesh.position.set(0, 1.75, M.glandCenterZ); addEdges(gMesh, 0x475569, 0.45);
       const div = new THREE.Mesh(new THREE.BoxGeometry(50, 14, 4), mats.pvcFit);
       div.position.set(0, 11, M.glandCenterZ - 26);
       gp.add(gMesh, div);
@@ -1178,6 +1338,78 @@
       [clips, sensors, tubes, clashGrp].forEach(tagOrigMat);
     }
 
+    function buildWiringSpringsAndTool() {
+      const wh = compGroups.wireHarness, sg = compGroups.springGuards, wt = compGroups.wallTool;
+      [wh, sg, wt].forEach(clearGroup);
+
+      // 1. Rear 3-Sub-Loom Braided Wiring Harness behind galvanized mounting plate / Rail 3
+      const rearZ = M.galvFrontZ + 4.5;
+      const trunkSpecs = [
+        { x: -14, mat: mats.wireRed, yTop: state.rail3Y - 12 },
+        { x:   0, mat: mats.wireYel, yTop: state.rail3Y - 12 },
+        { x:  14, mat: mats.wireWht, yTop: state.rail3Y - 12 }
+      ];
+      trunkSpecs.forEach((tr) => {
+        const pts = [
+          new THREE.Vector3(tr.x, 8, M.glandCenterZ - 32),
+          new THREE.Vector3(tr.x, 38, rearZ),
+          new THREE.Vector3(tr.x, state.pumpY + 24, rearZ),
+          new THREE.Vector3(tr.x, state.pvcHighY + 18, rearZ),
+          new THREE.Vector3(tr.x * 2.2, tr.yTop, M.plateRearZ + 6)
+        ];
+        const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.35);
+        wh.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 3.6, 8, false), mats.braid));
+        const leadPts = [
+          new THREE.Vector3(tr.x * 2.2, tr.yTop, M.plateRearZ + 6),
+          new THREE.Vector3(tr.x * 4.5, state.rail3Y + 4, M.plateRearZ + 8)
+        ];
+        wh.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(leadPts), 10, 1.4, 6, false), tr.mat));
+        [95, 225, 365].forEach((py) => {
+          const pclip = new THREE.Mesh(new THREE.TorusGeometry(4.4, 1.0, 6, 14), mats.dark);
+          pclip.position.set(tr.x, py, rearZ);
+          pclip.rotation.x = Math.PI / 2;
+          wh.add(pclip);
+        });
+      });
+
+      // 2. 20x Stainless Helical Anti-Kink Spring Guards above bottom gland barbs
+      for (let u = 0; u < M.units; u++) {
+        ['IN', 'OUT'].forEach((role) => {
+          const gp = getGlandPort(u, role);
+          const pts = [];
+          const turns = 6, h = 24, r = 3.2;
+          for (let i = 0; i <= 36; i++) {
+            const t = i / 36;
+            const ang = t * turns * Math.PI * 2;
+            pts.push(new THREE.Vector3(gp.x + Math.cos(ang) * r, 12 + t * h, gp.z + Math.sin(ang) * r));
+          }
+          const c = new THREE.CatmullRomCurve3(pts);
+          sg.add(new THREE.Mesh(new THREE.TubeGeometry(c, 32, 0.55, 6, false), mats.chrome));
+        });
+      }
+
+      // 3. Dedicated Wall-Mounted 1/4" Mini Bit Ratchet on Top-Right Inner Wall
+      const wallX = M.encW / 2 - M.wallT - 11;
+      const toolG = new THREE.Group();
+      toolG.position.set(wallX, 392, 138);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(4.5, 92, 10), mats.chrome);
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 8.5, 9, 18), mats.chrome);
+      head.rotation.z = Math.PI / 2; head.position.set(-1.0, 42, 0);
+      const dial = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 3, 14), mats.headBlue);
+      dial.rotation.z = Math.PI / 2; dial.position.set(4.0, 42, 0);
+      const bit = new THREE.Mesh(hexGeo(6.35, 14), mats.dark);
+      bit.rotation.z = Math.PI / 2; bit.position.set(-9.5, 42, 0);
+      [-28, 16].forEach((cy) => {
+        const clip = new THREE.Mesh(new THREE.TorusGeometry(6.2, 1.3, 6, 16), mats.dark);
+        clip.rotation.x = Math.PI / 2; clip.position.set(2.5, cy, 0);
+        toolG.add(clip);
+      });
+      toolG.add(bar, head, dial, bit);
+      wt.add(toolG);
+
+      [wh, sg, wt].forEach(tagOrigMat);
+    }
+
     // =========================================================================
     // 6. Fast Per-Component Visibility, X-Ray & Exploded View (No Rebuild!)
     // =========================================================================
@@ -1207,6 +1439,7 @@
           }
         });
       });
+      renderer.shadowMap.needsUpdate = true;
     }
 
     // =========================================================================
@@ -1270,15 +1503,47 @@
     };
 
     // =========================================================================
-    // 8. Render Parts Tree, HUD & BOM
+    // 8. Render Parts Tree, HUD & BOM + Click-to-Inspect Card
     // =========================================================================
+    let inspectedDef = null;
+    const inspectCard = document.getElementById('inspect-card');
+    const inspectIdEl = document.getElementById('inspect-id');
+    const inspectTitleEl = document.getElementById('inspect-title');
+    const inspectAtlasEl = document.getElementById('inspect-atlas');
+
+    function showInspectCard(def) {
+      if (!def) {
+        inspectCard.classList.remove('is-visible');
+        inspectedDef = null;
+        return;
+      }
+      inspectedDef = def;
+      inspectIdEl.textContent = `${def.atlasId} · ${def.cat}`;
+      inspectTitleEl.textContent = def.label;
+      inspectAtlasEl.href = `./atlas.html#${def.atlasId}`;
+      inspectCard.classList.add('is-visible');
+    }
+
+    document.getElementById('inspect-close').addEventListener('click', () => showInspectCard(null));
+    document.getElementById('inspect-iso').addEventListener('click', () => {
+      if (!inspectedDef) return;
+      const onlyThis = COMPONENT_DEFS.every((d) => (d.id === inspectedDef.id ? state.vis[d.id] : !state.vis[d.id]));
+      COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = onlyThis ? true : (d.id === inspectedDef.id); });
+      applyComponentStates(); renderPartsList(); syncQuickToggles();
+    });
+    document.getElementById('inspect-xray').addEventListener('click', () => {
+      if (!inspectedDef) return;
+      state.xray[inspectedDef.id] = !state.xray[inspectedDef.id];
+      applyComponentStates(); renderPartsList();
+    });
+
     function renderPartsList() {
       const host = document.getElementById('parts-list');
       const q = state.partsFilter.trim().toLowerCase();
       host.innerHTML = '';
       let lastCat = '';
       COMPONENT_DEFS.forEach((d) => {
-        if (q && !d.label.toLowerCase().includes(q) && !d.cat.toLowerCase().includes(q)) return;
+        if (q && !d.label.toLowerCase().includes(q) && !d.cat.toLowerCase().includes(q) && !d.atlasId.toLowerCase().includes(q)) return;
         if (d.cat !== lastCat) {
           lastCat = d.cat;
           const catEl = document.createElement('div');
@@ -1288,18 +1553,20 @@
         const row = document.createElement('div');
         row.className = 'part-row' + (state.vis[d.id] ? '' : ' is-hidden-part');
         row.innerHTML = `
-          <div class="part-meta">
+          <div class="part-meta" style="cursor:pointer;" title="Inspect ${d.label} (${d.atlasId})">
             <span class="part-swatch" style="background:${d.swatch}"></span>
             <span class="part-name">${d.label}</span>
           </div>
           <div class="part-actions">
+            <a class="icon-btn" href="./atlas.html#${d.atlasId}" title="Open ${d.atlasId} in 5-Tier Isolation Atlas" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; color:var(--accent);">↗</a>
             <button type="button" class="icon-btn ${state.vis[d.id] ? 'is-on' : 'is-off'}" data-act="vis">${state.vis[d.id] ? 'ON' : 'OFF'}</button>
             <button type="button" class="icon-btn ${state.xray[d.id] ? 'is-xray' : ''}" data-act="xray">XR</button>
           </div>
         `;
+        row.querySelector('.part-meta').addEventListener('click', () => showInspectCard(d));
         row.querySelector('[data-act="vis"]').addEventListener('click', () => {
           state.vis[d.id] = !state.vis[d.id];
-          applyComponentStates(); renderPartsList();
+          applyComponentStates(); renderPartsList(); syncQuickToggles();
         });
         row.querySelector('[data-act="xray"]').addEventListener('click', () => {
           state.xray[d.id] = !state.xray[d.id];
@@ -1335,10 +1602,13 @@
         ['M6 Nylocs + Washers', '16 sets', '2 per rod × 2 PVC collar plates × 4 rods'],
         ['Direct Backplate L-Brackets', '7 pcs', '3× Pump Plate + 2× Low Collar + 2× High Collar'],
         ['Rail 3 (TS35 DIN + 90 Clips)', '1 rail', `380 mm at Y=${state.rail3Y} mm — wiring terminals only`],
+        ['Rear 3-Sub-Loom Harness', '3 trunks', 'PET braided trunks + P-clips (Pump Power / Floats / Flow)'],
+        ['Wall Mini 1/4" Bit Ratchet', '1 pcs', 'Stainless captive service tool on upper-right inner wall'],
         ['Kamoer S10B + M3×16 Sets', '20 pcs', '40× M3×16 bolts, washers & blue Nylocs'],
         ['DN25 Wells + Reducers + Tees', '10 sets', 'Double-collar guided • 32° dual-barb tees'],
         ['Float Switches + M6 Cal Rods', '10 sets', 'U-slotted 45×25 plates + brass knurled nuts'],
         ['Inline EPT Flow Sensors', '10 pcs', 'Staggered on left wall riser with LED indicators'],
+        ['Anti-Kink Spring Guards', '20 pcs', 'SS304 helical bend-radius guards over bottom gland barbs'],
         ['Tubing (+15% Allowance)', `${tubeM} m`, `${state.tubingType === 'silicone' ? '3×5 Silicone' : '4×2.5 PU'} • ~${routing.elbows} elbows, ~${routing.joiners} joiners`]
       ];
       document.getElementById('bom-list').innerHTML = items.map(([name, qty, spec]) => `
@@ -1360,6 +1630,7 @@
       buildPvcDeck();
       buildRail3AndGland();
       buildWallClipsSensorsAndTubing();
+      buildWiringSpringsAndTool();
       applyComponentStates();
       updateHudAndBom();
     }
@@ -1368,7 +1639,7 @@
     // 9. Mobile-First UI Bindings
     // =========================================================================
     const sheet = document.getElementById('sheet'), sheetTitle = document.getElementById('sheet-title');
-    const TITLES = { controls: 'Deck, Explode & Routing', parts: '25 Individual Components', views: 'Camera & Quick Views', dxf: 'Ferracut DXF Pack', bom: 'Core Hardware BOM' };
+    const TITLES = { controls: 'Deck, Explode & Routing', parts: '28 Individual Components', views: 'Camera & Quick Views', dxf: 'Ferracut DXF Pack', bom: 'Core Hardware BOM' };
     let activeTab = null;
 
     function openTab(tab) {
@@ -1423,7 +1694,7 @@
     });
     document.getElementById('btn-parts-showall').addEventListener('click', () => {
       COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = true; });
-      applyComponentStates(); renderPartsList();
+      applyComponentStates(); renderPartsList(); syncQuickToggles();
     });
     document.getElementById('btn-parts-xrayall').addEventListener('click', () => {
       ['encShell', 'encDoor', 'backplate'].forEach((id) => { state.xray[id] = !state.xray[id]; });
@@ -1432,18 +1703,19 @@
     document.getElementById('btn-parts-reset').addEventListener('click', () => {
       COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = true; state.xray[d.id] = false; });
       state.explode = 0; document.getElementById('sl-explode').value = 0; document.getElementById('val-explode').textContent = '0%';
-      applyComponentStates(); renderPartsList(); updateHudAndBom();
+      showInspectCard(null);
+      applyComponentStates(); renderPartsList(); updateHudAndBom(); syncQuickToggles();
     });
 
     // Quick cut views
     const setOnly = (ids) => {
       const s = new Set(ids);
       COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = s.has(d.id); state.xray[d.id] = false; });
-      applyComponentStates(); renderPartsList();
+      applyComponentStates(); renderPartsList(); syncQuickToggles();
     };
     document.getElementById('btn-qv-internals').addEventListener('click', () => {
       COMPONENT_DEFS.forEach((d) => { state.vis[d.id] = !['encShell', 'encDoor'].includes(d.id); state.xray[d.id] = false; });
-      applyComponentStates(); renderPartsList();
+      applyComponentStates(); renderPartsList(); syncQuickToggles();
     });
     document.getElementById('btn-qv-plates').addEventListener('click', () => {
       setOnly(['backplate', 'pumpPlate', 'pumpBrackets', 'pvcLowPlate', 'pvcHighPlate', 'pvcBrackets', 'pvcTieRods', 'rail3Din']);
@@ -1498,6 +1770,49 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    // Light / Dark Studio Theme Switch
+    const btnQuickTheme = document.getElementById('btn-quick-theme');
+    function applyStudioTheme(light) {
+      state.studioLight = !!light;
+      document.body.classList.toggle('studio-light', state.studioLight);
+      scene.background = new THREE.Color(state.studioLight ? 0xeef2f6 : 0x090f1d);
+      hemiLight.color.setHex(state.studioLight ? 0xffffff : 0xf8fafc);
+      hemiLight.groundColor.setHex(state.studioLight ? 0xcbd5e1 : 0x1e293b);
+      hemiLight.intensity = state.studioLight ? 0.92 : 0.72;
+      renderer.toneMappingExposure = state.studioLight ? 1.02 : 1.08;
+      scene.remove(grid);
+      grid.geometry.dispose();
+      grid.material.dispose();
+      grid = new THREE.GridHelper(1400, 28, state.studioLight ? 0xcbd5e1 : 0x1e293b, state.studioLight ? 0xe2e8f0 : 0x111827);
+      grid.position.y = -2;
+      scene.add(grid);
+      btnQuickTheme.textContent = `Studio: ${state.studioLight ? 'Light' : 'Dark'}`;
+    }
+    btnQuickTheme.addEventListener('click', () => applyStudioTheme(!state.studioLight));
+
+    // 3D Click-to-Inspect Raycaster (ignores orbit drags > 6px)
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let downPt = null;
+    renderer.domElement.addEventListener('pointerdown', (ev) => { downPt = { x: ev.clientX, y: ev.clientY }; });
+    renderer.domElement.addEventListener('pointerup', (ev) => {
+      if (!downPt) return;
+      const dist = Math.hypot(ev.clientX - downPt.x, ev.clientY - downPt.y);
+      downPt = null;
+      if (dist > 6) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const visibleGroups = COMPONENT_DEFS.filter((d) => state.vis[d.id]).map((d) => compGroups[d.id]);
+      const hits = raycaster.intersectObjects(visibleGroups, true);
+      const hitMesh = hits.find((h) => h.object.isMesh && h.object.userData.compId);
+      if (hitMesh) {
+        const def = COMPONENT_DEFS.find((d) => d.id === hitMesh.object.userData.compId);
+        if (def) showInspectCard(def);
+      }
+    });
+
     // One-tap quick toggles for Yellow Box (shell + door) & Backing Plate
     const btnQuickBox = document.getElementById('btn-quick-box');
     const btnQuickPlate = document.getElementById('btn-quick-plate');
@@ -1521,9 +1836,25 @@
     });
     document.addEventListener('click', () => setTimeout(syncQuickToggles, 0));
 
+    // URL Hash deep-linking (e.g. core-cad.html#pumpHeads or core-cad.html#L0-07)
+    function applyHashFocus() {
+      const raw = window.location.hash.replace(/^#/, '').trim();
+      if (!raw) return;
+      const def = COMPONENT_DEFS.find((d) => d.id.toLowerCase() === raw.toLowerCase() || d.atlasId.toLowerCase() === raw.toLowerCase());
+      if (def) {
+        showInspectCard(def);
+        if (!['encShell', 'encDoor'].includes(def.id)) {
+          state.xray.encShell = true; state.xray.encDoor = true;
+          applyComponentStates(); renderPartsList();
+        }
+      }
+    }
+    window.addEventListener('hashchange', applyHashFocus);
+
     renderPartsList();
     rebuildAll();
     syncQuickToggles();
+    applyHashFocus();
 
     let prev = performance.now();
     (function animate(now) {

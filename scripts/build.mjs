@@ -20,7 +20,7 @@ const OUTPUT_PATH = path.join(ROOT, 'pump-housing-cad.html');
 
 const IMPORT_RE = /^import\s+([\s\S]*?)\s+from\s+['"]([^'"]+)['"];?\s*$/gm;
 
-function bundleApp({ templatePath, entryPath, outputPath, scriptTag }) {
+function bundleApp({ templatePath, entryPath, outputPath, scriptTag, cssPath = CSS_PATH, cssTag = '<link rel="stylesheet" href="./styles/cad.css" />' }) {
   const visited = new Set();
   const visiting = new Set();
   const orderedModules = [];
@@ -81,10 +81,8 @@ function bundleApp({ templatePath, entryPath, outputPath, scriptTag }) {
     .join('\n\n')
     .replace(/<\/script>/gi, '<\\/script>');
 
-  const css = fs.readFileSync(CSS_PATH, 'utf8').trim();
+  const css = fs.readFileSync(cssPath, 'utf8').trim();
   const template = fs.readFileSync(templatePath, 'utf8');
-
-  const cssTag = '<link rel="stylesheet" href="./styles/cad.css" />';
 
   if (!template.includes(cssTag)) {
     throw new Error(`Expected stylesheet tag not found in ${path.relative(ROOT, templatePath)}: ${cssTag}`);
@@ -100,7 +98,7 @@ function bundleApp({ templatePath, entryPath, outputPath, scriptTag }) {
   fs.writeFileSync(outputPath, html, 'utf8');
 
   const kb = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
-  console.log(`Built ${path.basename(outputPath)} (${kb} KB) from ${orderedModules.length} modules + styles/cad.css`);
+  console.log(`Built ${path.basename(outputPath)} (${kb} KB) from ${orderedModules.length} modules + ${path.relative(ROOT, cssPath)}`);
 }
 
 function buildAll() {
@@ -123,6 +121,15 @@ function buildAll() {
     entryPath: path.join(ROOT, 'src', 'dryMain.js'),
     outputPath: path.join(ROOT, 'dry-cabinet-cad.html'),
     scriptTag: '<script type="module" src="./src/dryMain.js"></script>'
+  });
+
+  bundleApp({
+    templatePath: path.join(ROOT, 'src', 'atlasTemplate.html'),
+    entryPath: path.join(ROOT, 'src', 'atlas', 'atlasMain.js'),
+    outputPath: path.join(ROOT, 'atlas.html'),
+    scriptTag: '<script type="module" src="./src/atlas/atlasMain.js"></script>',
+    cssPath: path.join(ROOT, 'styles', 'atlas.css'),
+    cssTag: '<link rel="stylesheet" href="./styles/atlas.css" />'
   });
 }
 

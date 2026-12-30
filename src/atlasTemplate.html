@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f6f9" />
+  <meta name="description" content="5-Tier Systems Engineering Atlas, High-Resolution Photorealistic Studio Renders, Interactive 3D PBR Isolation Modeller & Alternatives Matrix for the ELDON MAS0504021R1021 10-Unit Peristaltic Pump & DN25 PVC Column Rig." />
+  <title>Engineering Atlas &amp; 3D Isolation Modeller — Pump Housing &amp; Mount</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./styles/atlas.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-menu" class="menu-toggle" type="button" aria-label="Open 5-tier component tree">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark">10U</div>
+        <div class="brand-copy">
+          <div class="brand-title">Pump Housing &amp; Mount — Engineering Atlas</div>
+          <div class="brand-sub">ELDON MAS0504021R1021 · 5 Tiers (L4→L0) · 66 Isolation Modellers &amp; Alternatives</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Atlas Views">
+      <button type="button" class="nav-pill is-active" data-view="inspector">Isolation Inspector</button>
+      <button type="button" class="nav-pill" data-view="map">5-Tier Map</button>
+      <button type="button" class="nav-pill" data-view="matrix">Alternatives Matrix</button>
+    </nav>
+
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./core-cad.html" title="Open Full Assembly Core 3D CAD">Core 3D CAD</a>
+      <button id="btn-theme" class="btn btn-sm" type="button">☾ Dark CAD</button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-strip" aria-label="Mobile Atlas Views">
+    <button type="button" class="nav-pill is-active" data-view="inspector">Inspector</button>
+    <button type="button" class="nav-pill" data-view="map">5-Tier Map</button>
+    <button type="button" class="nav-pill" data-view="matrix">Alternatives</button>
+  </nav>
+
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="5-Tier Component Taxonomy">
+      <div class="sidebar-hdr">
+        <div class="search-wrap">
+          <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="tree-search" class="search-input" type="search" placeholder="Search 66 nodes, parts, alts (/)…" />
+        </div>
+        <div class="tier-filter-row">
+          <button type="button" class="tier-chip is-active" data-tf="all">All</button>
+          <button type="button" class="tier-chip" data-tf="4">L4</button>
+          <button type="button" class="tier-chip" data-tf="3">L3</button>
+          <button type="button" class="tier-chip" data-tf="2">L2</button>
+          <button type="button" class="tier-chip" data-tf="1">L1</button>
+          <button type="button" class="tier-chip" data-tf="0">L0</button>
+        </div>
+      </div>
+
+      <div id="tree-list" class="tree-scroll"></div>
+
+      <div class="sidebar-foot">
+        <span id="tree-count">66 / 66 shown</span>
+        <a href="./index.html">Suite Hub ↗</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="view-inspector"></div>
+      <div id="view-map" style="display:none;"></div>
+      <div id="view-matrix" style="display:none;"></div>
+    </main>
+  </div>
+
+  <!-- Full-Resolution Photorealistic Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="High-Resolution Studio Render">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lb-caption"></span>
+        <button id="lb-close" class="btn btn-sm" type="button">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/atlas/atlasMain.js"></script>
+</body>
+</html>

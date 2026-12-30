@@ -73,7 +73,7 @@ const tieRods = [
   fs.writeFileSync(path.join(outDir, 'pump_plate_320x150.dxf'), d.finish());
 }
 
-// 2. PVC Column Plate (320 x 150 mm) — qty 1
+// 2. PVC Column Plate (320 x 150 mm) — qty 2 (identical lower & upper collars)
 {
   const d = makeDxf();
   d.addRect(M.plateW, M.plateD);
