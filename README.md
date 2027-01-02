@@ -4,6 +4,7 @@ Interactive **5-tier engineering atlas**, **photorealistic studio render catalog
 
 ## Quick Launch
 
+- **[Project Vision & 16 Locked Goals (`docs/VISION_AND_GOALS.md`)](docs/VISION_AND_GOALS.md)** — Locked 40-word vision, site & hardware constraints, AS/NZS 3500.1 elevated air-gap mains protection, and CAD reconciliation backlog
 - **[Engineering Suite Portal (`index.html`)](https://sgeowen.github.io/Pump_housing_and_mount/)** — Unified landing hub with studio previews and quick launches
 - **[5-Tier Engineering Atlas (`atlas.html`) — Recommended](https://sgeowen.github.io/Pump_housing_and_mount/atlas.html)** — All **66 nodes** across **L0 → L4** with high-res photorealistic studio renders, live interactive 3D isolation modellers, specs, use cases, and **171 engineering alternatives**
 - **[Core Wet Cabinet CAD (`core-cad.html`)](https://sgeowen.github.io/Pump_housing_and_mount/core-cad.html)** — Upgraded mobile-first 3D CAD viewer with `RoomEnvironment` PBR lighting, Light/Dark studio toggle, true extruded laser-cut holes, **28 individual component toggles**, click-to-inspect raycasting, and direct deep links into `atlas.html`
