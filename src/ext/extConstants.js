@@ -1,7 +1,7 @@
 /**
  * External Wall-Mount + IKEA GRILLSKÄR Chemical Cabinet 3D CAD Metric Constants (mm)
- * Strict 3.00 m (3,000 mm) Stainless 41x41 mm Slotted Channel Budget:
- *   - 2x Verticals (1,500 mm each = 3,000 mm) at ±320 mm (640 mm pitch, 220 mm clear of low window jamb)
+ * Strict 2.70 m (2,700 mm) Purchased Stainless 41x41 mm Slotted Channel Budget:
+ *   - 2x Verticals (1,350 mm each = 2,700 mm) at ±320 mm (640 mm pitch, 220 mm clear of low window jamb)
  *   - 4x Horizontal H3/H4 CCA-free treated pine rails (1040 x 70 x 45 mm) bolted to the 2 verticals
  *   - Both ELDON MAS0504021R1021 enclosures + sloped rain hood + tall PVC mixing column mount on the pier
  *   - Locked floor cabinet: IKEA GRILLSKÄR 860 x 610 x 920 mm (AU combo 894.004.05) with 55 mm rear chase
@@ -15,7 +15,7 @@ export const GRILLSKAR_BASE = {
   chemCabX: 70.0,   // Spans X = -360 .. +500 mm: 30 mm clear of tank (+530) & 200 mm gap to window jamb (-560)
   rearChaseMm: 55.0, // Rear wall gap for 25 mm metric tank line & SS saddle clips
   wetBottomY: 1120.0,
-  vertBotY: 1040.0,
+  vertBotY: 1030.0,  // Strut spans Y = 1,030..2,380 mm (+79 mm below Rail 1, +99 mm above Rail 4)
   pvcColBottomY: 1120.0
 };
 
@@ -43,7 +43,7 @@ export const EXT_M = {
   wetBottomY: GRILLSKAR_BASE.wetBottomY,
   cabGapY: 150.0,
 
-  // 41x41 mm Slotted Channel (SS 316 P1000T) — 2 x 1,500 mm = 3,000 mm exact
+  // 41x41 mm Slotted Channel (SS 316 P1000T) — 2 x 1,350 mm = 2,700 mm (2.70 m purchased)
   strutW: 41.0,
   strutD: 41.0,
   strutT: 2.5,
@@ -53,7 +53,7 @@ export const EXT_M = {
   wallThick: 110.0,
   brickCourseH: 86.0, // Australian standard brick (76 mm + 10 mm mortar bed)
   vertPitchX: 640.0,  // ±320 mm centers (219.5 mm clear from low window jamb at -560 mm)
-  vertLen: 1500.0,    // 2 x 1.5 m = 3.00 m total
+  vertLen: 1350.0,    // 2 x 1.35 m = 2.70 m purchased stock
   vertBotY: GRILLSKAR_BASE.vertBotY,
 
   // 4x Horizontal H3/H4 Treated Pine Rails mounted on front of the 2 verticals (Z = -4.5 .. +40.5)

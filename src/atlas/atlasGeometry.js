@@ -165,6 +165,14 @@ export function createAtlasMaterials() {
     fuseYel:     new THREE.MeshPhysicalMaterial({ color: 0xeab308, roughness: 0.20, transparent: true, opacity: 0.80 }),
     brick:       new THREE.MeshStandardMaterial({ map: brick, roughness: 0.88, metalness: 0.02 }),
     amberAccent: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.32 }),
+    norprene:    new THREE.MeshStandardMaterial({ color: 0xd8a764, roughness: 0.44, metalness: 0.02 }),
+    polyPipe:    new THREE.MeshPhysicalMaterial({ color: 0x1b2028, roughness: 0.34, metalness: 0.04, clearcoat: 0.24 }),
+    hydroStripe: new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.30 }),
+    mdpeBlue:    new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.30 }),
+    bundYellow:  new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, roughness: 0.34, metalness: 0.04, clearcoat: 0.24 }),
+    optoIvory:   new THREE.MeshStandardMaterial({ color: 0xf3ead6, roughness: 0.38, metalness: 0.02 }),
+    tapoWhite:   new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.18, metalness: 0.02, clearcoat: 0.52 }),
+    concrete:    new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.90, metalness: 0.02 }),
     unitColors:  [0x06b6d4, 0x10b981, 0xf59e0b, 0xec4899, 0x3b82f6, 0x84cc16, 0xf97316, 0xa855f7, 0x14b8a6, 0xf43f5e]
       .map((c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.26, clearcoat: 0.42 }))
   };
@@ -587,16 +595,16 @@ function makeRelayBoard10Db(mats) {
   const g = new THREE.Group();
   g.add(mkMesh(new THREE.BoxGeometry(80, 116, 1.8), mats.pcbGreen, 0, 0, 0));
   [-34, 34].forEach((sx) => [-52, 52].forEach((sy) => g.add(mkMesh(hexGeo(5.5, 12), mats.brassSmooth, sx, sy, -7, Math.PI / 2, 0, 0, false))));
-  g.add(mkMesh(new THREE.BoxGeometry(2.2, 106, 2.2), mats.epdm, -12, 0, 0, 0, 0, 0, false));
-  [30, 5].forEach((py) => g.add(mkMesh(new THREE.BoxGeometry(7.5, 20, 4.2), mats.pa66Black, -12, py, 3)));
-  g.add(mkMesh(new THREE.BoxGeometry(7.6, 23, 4.2), mats.pa66Black, -2, -28, 3));
+  // Unbroken galvanic isolation moat + 8x hand-soldered ivory DIP-4 PC817 optocouplers
+  g.add(mkMesh(new THREE.BoxGeometry(2.2, 106, 2.2), mats.epdm, -14, 0, 0, 0, 0, 0, false));
   for (let i = 0; i < 8; i++) {
     const ry = -44 + i * 12.6;
     g.add(
+      mkMesh(new THREE.BoxGeometry(7.0, 5.2, 3.8), mats.optoIvory, -14, ry, 2.8),
       tagExp(mkMesh(new THREE.BoxGeometry(15.5, 10.5, 11.5), mats.pa66Black, 14, ry, 6.8), 0, 0, 14),
       mkMesh(new THREE.BoxGeometry(8.2, 10.2, 10.5), mats.termGreen, 32, ry, 6.2)
     );
-    const led = mkMesh(new THREE.CylinderGeometry(2.3, 2.3, 6.5, 14), (i % 2 === 0 ? mats.ledRed : mats.ledGreen).clone(), 2, ry, 4.5, Math.PI / 2, 0, 0, false);
+    const led = mkMesh(new THREE.CylinderGeometry(2.3, 2.3, 6.5, 14), (i % 2 === 0 ? mats.ledRed : mats.ledGreen).clone(), 1, ry, 4.5, Math.PI / 2, 0, 0, false);
     led.userData.anim = 'led';
     g.add(led);
   }
@@ -634,6 +642,33 @@ function makeEspPod(mats) {
   return g;
 }
 
+function makeTapoP110Box(mats) {
+  const g = new THREE.Group();
+  // IP55 outdoor polycarbonate enclosure + Tapo P110 smart plug inside
+  g.add(
+    mkMesh(new THREE.BoxGeometry(88, 112, 58), mats.ductGrey, 0, 0, 0),
+    mkMesh(new THREE.BoxGeometry(80, 104, 12), mats.acrylic, 0, 0, 32),
+    tagExp(mkMesh(new THREE.BoxGeometry(52, 72, 34), mats.tapoWhite, 0, 2, 6), 0, 0, 26),
+    mkMesh(new THREE.CylinderGeometry(5, 5, 3, 16), mats.ledGreen.clone(), 0, -18, 24, Math.PI / 2, 0, 0, false),
+    mkMesh(hexGeo(18, 14), mats.pa66Black, -18, -62, 0),
+    mkMesh(hexGeo(18, 14), mats.pa66Black,  18, -62, 0)
+  );
+  return g;
+}
+
+function makeBundTray(mats, w = 808, d = 556, h = 62) {
+  const b = new THREE.Group();
+  const t = 5;
+  b.add(
+    mkMesh(new THREE.BoxGeometry(w, t, d), mats.bundYellow, 0, t / 2, 0),
+    mkMesh(new THREE.BoxGeometry(w, h, t), mats.bundYellow, 0, h / 2, -d / 2 + t / 2),
+    mkMesh(new THREE.BoxGeometry(w, h, t), mats.bundYellow, 0, h / 2,  d / 2 - t / 2),
+    mkMesh(new THREE.BoxGeometry(t, h, d - t * 2), mats.bundYellow, -w / 2 + t / 2, h / 2, 0),
+    mkMesh(new THREE.BoxGeometry(t, h, d - t * 2), mats.bundYellow,  w / 2 - t / 2, h / 2, 0)
+  );
+  return b;
+}
+
 function makeGrillskar(mats, withVessels = false) {
   const g = new THREE.Group();
   const w = 860, h = 920, d = 610;
@@ -645,34 +680,54 @@ function makeGrillskar(mats, withVessels = false) {
     mkMesh(new THREE.BoxGeometry(14, h - 110, d - 10), mats.charcoal, -w / 2 + 12, h / 2 + 35, 0),
     mkMesh(new THREE.BoxGeometry(14, h - 110, d - 10), mats.charcoal,  w / 2 - 12, h / 2 + 35, 0),
     mkMesh(new THREE.BoxGeometry(w - 24, 16, d - 24), mats.charcoal, 0, 110, 0),
-    mkMesh(new THREE.BoxGeometry(w - 24, 16, d - 24), mats.charcoal, 0, 505, 0),
-    tagExp(mkMesh(new THREE.BoxGeometry(w + 14, 34, d + 14), mats.ss304, 0, h - 17, 0), 0, 75, 0)
+    mkMesh(new THREE.BoxGeometry(w - 24, 16, d - 24), mats.charcoal, 0, 505, 0)
   );
+  // Brushed stainless worktop + upturned SS304 tubing collar blocking washdown drips
+  const topGrp = tagExp(new THREE.Group(), 0, 75, 0);
+  topGrp.add(
+    mkMesh(new THREE.BoxGeometry(w + 14, 34, d + 14), mats.ss304, 0, h - 17, 0),
+    mkMesh(new THREE.BoxGeometry(180, 26, 56), mats.ss304, -140, h + 13, -d / 2 + 62),
+    mkMesh(new THREE.BoxGeometry(164, 12, 40), mats.epdm, -140, h + 24, -d / 2 + 62)
+  );
+  g.add(topGrp);
+
+  // Twin 62 mm chemical-grade yellow HDPE spill bund trays (28 L gross ea.)
+  const bundLow = tagExp(makeBundTray(mats, 804, 548, 62), 0, 0, 65);
+  bundLow.position.set(0, 118, 4);
+  const bundMid = tagExp(makeBundTray(mats, 804, 548, 62), 0, 12, 65);
+  bundMid.position.set(0, 513, 4);
+  g.add(bundLow, bundMid);
+
   const dL = tagExp(mkMesh(new THREE.BoxGeometry(w / 2 - 16, h - 140, 14), mats.charcoal, -w / 2 - 25, h / 2 + 35, d / 2 + 165, 0, -1.15, 0), -60, 0, 40);
   const dR = tagExp(mkMesh(new THREE.BoxGeometry(w / 2 - 16, h - 140, 14), mats.charcoal,  w / 2 + 25, h / 2 + 35, d / 2 + 165, 0,  1.15, 0),  60, 0, 40);
   g.add(dL, dR);
   if (withVessels) {
     const vGrp = tagExp(new THREE.Group(), 0, 0, 140);
-    [[-220, 120, -110], [80, 120, -110], [-220, 120, 160], [80, 120, 160], [-220, 515, 10]].forEach(([vx, vy, vz], i) => {
+    [[-220, 124, -110], [80, 124, -110], [-220, 124, 160], [80, 124, 160], [-220, 519, 10]].forEach(([vx, vy, vz], i) => {
       vGrp.add(
         mkMesh(new THREE.CylinderGeometry(142, 126, 355, 24), mats.hdpe, vx, vy + 178, vz),
         mkMesh(new THREE.CylinderGeometry(148, 148, 14, 24), mats.pvcWhite, vx, vy + 360, vz),
-        mkMesh(new THREE.CylinderGeometry(120, 112, 230, 20), mats.unitColors[i], vx, vy + 120, vz, 0, 0, 0, false)
+        mkMesh(new THREE.CylinderGeometry(120, 112, 230, 20), mats.unitColors[i], vx, vy + 120, vz, 0, 0, 0, false),
+        // Zero-height 90-deg side-shoulder dry-break QD
+        mkMesh(new THREE.CylinderGeometry(10, 10, 24, 14), mats.acetal, vx + 144, vy + 324, vz, 0, 0, Math.PI / 2, false)
       );
     });
     for (let k = 0; k < 5; k++) {
-      const vx = k < 3 ? 285 : (k === 3 ? 80 : 285);
-      const vy = k < 3 ? 515 : 515;
-      const vz = k < 3 ? -170 + k * 170 : (k === 3 ? 130 : 130);
+      const isPh = k >= 3; // U9 & U10 strong pH vessels w/ amber Norprene + PP/PVDF QDs
+      const qdMat = isPh ? mats.norprene : mats.acetal;
       if (k < 3) {
+        const vx = 285, vz = -170 + k * 170;
         vGrp.add(
-          mkMesh(new THREE.CylinderGeometry(72, 72, 285, 20), mats.hdpe, vx, 120 + 142, vz),
-          mkMesh(new THREE.CylinderGeometry(24, 24, 18, 16), mats.unitColors[5 + k], vx, 120 + 294, vz, 0, 0, 0, false)
+          mkMesh(new THREE.CylinderGeometry(72, 72, 285, 20), mats.hdpe, vx, 124 + 142, vz),
+          mkMesh(new THREE.CylinderGeometry(24, 24, 18, 16), mats.unitColors[5 + k], vx, 124 + 294, vz, 0, 0, 0, false),
+          mkMesh(new THREE.CylinderGeometry(8, 8, 20, 12), qdMat, vx, 124 + 310, vz, 0, 0, 0, false)
         );
       } else {
+        const vx = 70 + (k - 3) * 180;
         vGrp.add(
-          mkMesh(new THREE.CylinderGeometry(72, 72, 285, 20), mats.hdpe, 70 + (k - 3) * 180, 515 + 142, 10),
-          mkMesh(new THREE.CylinderGeometry(24, 24, 18, 16), mats.unitColors[5 + k], 70 + (k - 3) * 180, 515 + 294, 10, 0, 0, 0, false)
+          mkMesh(new THREE.CylinderGeometry(72, 72, 285, 20), mats.hdpe, vx, 519 + 142, 10),
+          mkMesh(new THREE.CylinderGeometry(24, 24, 18, 16), mats.unitColors[5 + k], vx, 519 + 294, 10, 0, 0, 0, false),
+          mkMesh(new THREE.CylinderGeometry(9, 9, 24, 12), qdMat, vx, 519 + 312, 10, 0, 0, 0, false)
         );
       }
     }
@@ -681,14 +736,17 @@ function makeGrillskar(mats, withVessels = false) {
   return g;
 }
 
-function makeMixingColumn(mats) {
+function makeMixingColumn(mats, includeConduitAndAirGap = true) {
   const g = new THREE.Group();
   const h = 920;
+  const colTop = h + 120; // 1040 local
   g.add(
     mkMesh(hollowPipeGeo(150, 138, h), mats.pvcWhite, 0, h / 2 + 120, 0),
     mkMesh(new THREE.CylinderGeometry(64, 64, 610, 24), mats.water, 0, 440, 0, 0, 0, 0, false),
     tagExp(mkMesh(hollowPipeGeo(155, 151, 680), mats.pa66Black, 0, h / 2 + 120, 0), 0, 0, 35),
-    mkMesh(new THREE.BoxGeometry(22, 560, 8), mats.acrylic, 0, h / 2 + 120, 76, 0, 0, 0, false)
+    mkMesh(new THREE.BoxGeometry(22, 560, 8), mats.acrylic, 0, h / 2 + 120, 76, 0, 0, 0, false),
+    // Top cap
+    mkMesh(new THREE.CylinderGeometry(79, 79, 24, 28), mats.pvcGrey, 0, colTop + 8, 0)
   );
   [260, 820].forEach((cy) => {
     g.add(
@@ -705,10 +763,12 @@ function makeMixingColumn(mats) {
     mkMesh(new THREE.BoxGeometry(14, 14, 110), mats.ss304,  46, 112, -50)
   );
   g.add(thrust);
+  // Bottom concentric reducer + 24V NC motorized ball valve + 25x15 reducing coupler
   g.add(
     mkMesh(new THREE.CylinderGeometry(74, 44, 58, 24), mats.pvcGrey, 0, 84, 0),
-    mkMesh(new THREE.CylinderGeometry(22, 22, 66, 20), mats.pvcGrey, 0, 36, 0),
-    mkMesh(new THREE.BoxGeometry(66, 52, 52), mats.pa66Black, 54, 36, 0)
+    mkMesh(new THREE.CylinderGeometry(22, 22, 54, 20), mats.pvcGrey, 0, 34, 0),
+    mkMesh(new THREE.BoxGeometry(66, 52, 52), mats.pa66Black, 54, 34, 0),
+    mkMesh(new THREE.CylinderGeometry(18, 12, 34, 18), mats.pvcGrey, 0, -10, 0) // 25x15 reducer
   );
   [220, 560, 860].forEach((sy) => {
     g.add(mkMesh(new THREE.CylinderGeometry(16, 16, 12, 20), mats.pa66Black, 64, sy, 48, Math.PI / 2, 0, -0.6));
@@ -716,6 +776,65 @@ function makeMixingColumn(mats) {
     led.userData.anim = 'led';
     g.add(led);
   });
+
+  if (includeConduitAndAirGap) {
+    // 1. AS/NZS 3500.1 Elevated >= 60 mm Open Physical Air-Gap Tundish Break (>2,150 mm tank)
+    const airGap = tagExp(new THREE.Group(), 0, 65, 0);
+    const tundishRimY = colTop + 140;
+    const spoutTipY = tundishRimY + 62; // >= 60 mm visible air gap!
+    // Upstream brass Dual Check + PRV + 24V NC Auto-Return Control Valve (right of column)
+    airGap.add(
+      mkMesh(new THREE.CylinderGeometry(12, 12, 52, 16), mats.brassSmooth, 148, colTop + 16, -42, 0, 0, Math.PI / 2),
+      mkMesh(new THREE.BoxGeometry(44, 42, 42), mats.pa66Black, 102, colTop + 32, -42), // 24V NC actuator
+      mkMesh(new THREE.CylinderGeometry(10, 10, 210, 16), mats.brassSmooth, 102, colTop + 130, -42),
+      // Gooseneck into downward spout above tundish
+      mkMesh(new THREE.CylinderGeometry(10, 10, 62, 16), mats.brassSmooth, 72, spoutTipY + 32, -42, 0, 0, Math.PI / 2),
+      mkMesh(new THREE.CylinderGeometry(10, 10, 34, 16), mats.brassSmooth, 46, spoutTipY + 17, -42),
+      // Translucent cyan water-drop jet indicator showing open 62 mm physical air gap!
+      mkMesh(new THREE.CylinderGeometry(4.5, 4.5, 58, 12), mats.water, 46, tundishRimY + 31, -42, 0, 0, 0, false),
+      // Open brushed stainless Ø86 mm -> 25 mm wall-mounted tundish funnel
+      mkMesh(new THREE.CylinderGeometry(43, 15, 72, 28, 1, true), mats.ss304, 46, tundishRimY - 36, -42),
+      mkMesh(new THREE.TorusGeometry(43, 3.2, 10, 28), mats.ss304, 46, tundishRimY, -42, Math.PI / 2, 0, 0, false),
+      // Wall bracket supporting tundish
+      mkMesh(new THREE.BoxGeometry(16, 16, 66), mats.ss304, 46, tundishRimY - 46, -76),
+      mkMesh(new THREE.BoxGeometry(58, 36, 6), mats.ss304, 46, tundishRimY - 46, -106)
+    );
+    // Downhill 25 mm metric poly gravity feed into mixing column top cap (black + blue stripe)
+    const gravCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(46, tundishRimY - 72, -42),
+      new THREE.Vector3(46, colTop + 48, -28),
+      new THREE.Vector3(14, colTop + 26, -8),
+      new THREE.Vector3(0, colTop + 14, 0)
+    ]);
+    airGap.add(
+      mkMesh(new THREE.TubeGeometry(gravCurve, 22, 12.5, 14, false), mats.polyPipe, 0, 0, 0, 0, 0, 0, false),
+      mkMesh(new THREE.CylinderGeometry(16, 16, 18, 16), mats.mdpeBlue, 46, tundishRimY - 78, -42, 0, 0, 0, false),
+      mkMesh(new THREE.CylinderGeometry(16, 16, 18, 16), mats.mdpeBlue, 0, colTop + 22, 0, 0, 0, 0, false)
+    );
+    g.add(airGap);
+
+    // 2. Shared Ø90 Concrete Floor Conduit Stub (15 mm hydro gravity + 25 mm 800 L tactical riser)
+    const cond = tagExp(new THREE.Group(), 0, -55, 0);
+    // 15 mm metric poly gravity discharge dropping from bottom 25x15 reducer into conduit
+    const disCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -25, 0),
+      new THREE.Vector3(0, -85, -18),
+      new THREE.Vector3(-18, -145, -28),
+      new THREE.Vector3(-18, -240, -28)
+    ]);
+    cond.add(
+      mkMesh(new THREE.TubeGeometry(disCurve, 20, 7.5, 12, false), mats.polyPipe, 0, 0, 0, 0, 0, 0, false),
+      mkMesh(new THREE.CylinderGeometry(10.5, 10.5, 18, 14), mats.hydroStripe, -18, -190, -28, 0, 0, 0, false),
+      // Parallel 25 mm rainwater riser (10,000 L -> 800 L tactical tank) sharing the same Ø90 conduit
+      mkMesh(new THREE.CylinderGeometry(12.5, 12.5, 110, 16), mats.polyPipe, 18, -195, -28),
+      mkMesh(new THREE.CylinderGeometry(16.5, 16.5, 18, 16), mats.mdpeBlue, 18, -165, -28, 0, 0, 0, false),
+      // Ø90 PVC conduit stub rising through concrete floor pad cutaway
+      mkMesh(hollowPipeGeo(90, 82, 54), mats.pvcGrey, 0, -238, -28),
+      mkMesh(new THREE.CylinderGeometry(96, 96, 26, 24), mats.concrete, 0, -262, -28)
+    );
+    g.add(cond);
+  }
+
   return g;
 }
 
@@ -870,10 +989,11 @@ function buildDryCabinetAssembly(mats) {
 
 function buildWallFrameAssembly(mats) {
   const g = new THREE.Group();
-  const sL = tagExp(mkMesh(unistrutGeo(1500), mats.ss304, -320, 750, 0), -45, 0, -35);
-  const sR = tagExp(mkMesh(unistrutGeo(1500), mats.ss304,  320, 750, 0),  45, 0, -35);
+  // Exact purchased 2.70 m SS316 strut = 2x 1,350 mm spanning local Y = 0..1,350 (world Y = 1,030..2,380)
+  const sL = tagExp(mkMesh(unistrutGeo(1350), mats.ss304, -320, 675, 0), -45, 0, -35);
+  const sR = tagExp(mkMesh(unistrutGeo(1350), mats.ss304,  320, 675, 0),  45, 0, -35);
   g.add(sL, sR);
-  [104, 556, 754, 1206].forEach((ry, i) => {
+  [114, 566, 764, 1216].forEach((ry, i) => {
     const rail = tagExp(mkMesh(new THREE.BoxGeometry(1040, 70, 45), mats.pine, 0, ry, 43), 0, (i - 1.5) * 18, 45);
     g.add(rail);
   });
@@ -882,17 +1002,17 @@ function buildWallFrameAssembly(mats) {
 
 function buildCompletePlantAssembly(mats) {
   const g = new THREE.Group();
-  // Brick pier backdrop
-  const wall = tagExp(mkMesh(new THREE.BoxGeometry(1420, 2600, 110), mats.brick, 0, 1300, -100), 0, 0, -120);
+  // Brick pier backdrop tall enough for elevated air-gap tundish above column top
+  const wall = tagExp(mkMesh(new THREE.BoxGeometry(1420, 2680, 110), mats.brick, 0, 1340, -100), 0, 0, -120);
   const frame = tagExp(buildWallFrameAssembly(mats), 0, 0, -40);
-  frame.position.set(0, 1040, -25);
+  frame.position.set(0, 1030, -25);
   const wet = tagExp(buildWetCabinetAssembly(mats), 0, 0, 55);
   wet.position.set(0, 1120, 44.5);
   const dry = tagExp(buildDryCabinetAssembly(mats), 0, 70, 55);
   dry.position.set(0, 1770, 44.5);
   const bench = tagExp(makeGrillskar(mats, true), 0, -40, 85);
   bench.position.set(70, 0, 315);
-  const col = tagExp(makeMixingColumn(mats), -95, 0, 45);
+  const col = tagExp(makeMixingColumn(mats, true), -95, 0, 45);
   col.position.set(-476, 1120, 138);
   g.add(wall, frame, wet, dry, bench, col);
   return g;
@@ -913,10 +1033,10 @@ export function buildNode3DModel(nodeId, mats) {
     case 'L3-01': root.add(buildWetCabinetAssembly(mats)); break;
     case 'L3-02': root.add(buildDryCabinetAssembly(mats)); break;
     case 'L3-03': {
-      const wall = tagExp(mkMesh(new THREE.BoxGeometry(1320, 2550, 90), mats.brick, 0, 1275, -95), 0, 0, -90);
-      const frame = tagExp(buildWallFrameAssembly(mats), 0, 0, -20); frame.position.set(0, 1040, -25);
+      const wall = tagExp(mkMesh(new THREE.BoxGeometry(1320, 2640, 90), mats.brick, 0, 1320, -95), 0, 0, -90);
+      const frame = tagExp(buildWallFrameAssembly(mats), 0, 0, -20); frame.position.set(0, 1030, -25);
       const bench = tagExp(makeGrillskar(mats, true), 0, -30, 80); bench.position.set(70, 0, 315);
-      const col = tagExp(makeMixingColumn(mats), -80, 0, 35); col.position.set(-476, 1120, 138);
+      const col = tagExp(makeMixingColumn(mats, true), -80, 0, 35); col.position.set(-476, 1120, 138);
       root.add(wall, frame, bench, col);
       break;
     }
@@ -937,22 +1057,23 @@ export function buildNode3DModel(nodeId, mats) {
       break;
     }
     case 'L2-06': {
-      const pod = tagExp(makeEspPod(mats), -45, 0, 0); pod.position.set(-145, 85, 0);
-      const psu = tagExp(mkMesh(new THREE.BoxGeometry(130, 30, 70), mats.pa66Black, 0, 18, 0), 0, 12, 0);
-      const crd = mkMesh(new THREE.BoxGeometry(148, 3, 84), mats.ss304, 0, 1.5, 0);
-      const air = tagExp(new THREE.Group(), 45, 0, 0); air.position.set(145, 36, 0);
+      const pod = tagExp(makeEspPod(mats), -45, 0, 0); pod.position.set(-185, 85, 0);
+      const tapo = tagExp(makeTapoP110Box(mats), -15, 16, 0); tapo.position.set(-72, 68, -28);
+      const psu = tagExp(mkMesh(new THREE.BoxGeometry(130, 30, 70), mats.pa66Black, 40, 18, 0), 0, 12, 0);
+      const crd = mkMesh(new THREE.BoxGeometry(148, 3, 84), mats.ss304, 40, 1.5, 0);
+      const air = tagExp(new THREE.Group(), 45, 0, 0); air.position.set(180, 36, 0);
       air.add(
         mkMesh(new THREE.CylinderGeometry(24, 24, 58, 24), mats.pa66Black, 10, 0, 0, 0, 0, Math.PI / 2),
         mkMesh(new THREE.BoxGeometry(26, 50, 50), mats.pa66Black, -22, 0, 0),
         mkMesh(hexGeo(24, 14), mats.ss304, 48, -22, 22)
       );
-      root.add(pod, psu, crd, air);
+      root.add(pod, tapo, psu, crd, air);
       break;
     }
     case 'L2-07': root.add(buildWallFrameAssembly(mats)); break;
     case 'L2-08': {
       const bench = tagExp(makeGrillskar(mats, true), 45, 0, 0); bench.position.set(140, 0, 0);
-      const col = tagExp(makeMixingColumn(mats), -55, 0, 0); col.position.set(-420, 0, 0);
+      const col = tagExp(makeMixingColumn(mats, true), -55, 0, 0); col.position.set(-420, 0, 0);
       root.add(bench, col);
       break;
     }
@@ -1027,8 +1148,9 @@ export function buildNode3DModel(nodeId, mats) {
       });
       for (let i = 0; i < 5; i++) {
         const x = -25.2 + i * 12.6, sy = i % 2 === 0 ? 54 : 86;
+        const tubeMat = i >= 3 ? mats.norprene : mats.silicone; // U9/U10 acid-safe Norprene!
         const s = tagExp(makeEptSensor(mats, mats.unitColors[i]), 0, 0, 18); s.position.set(x, sy, 0);
-        root.add(s, mkMesh(new THREE.CylinderGeometry(2.5, 2.5, 140, 12), mats.silicone, x, 70, 0, 0, 0, 0, false));
+        root.add(s, mkMesh(new THREE.CylinderGeometry(2.5, 2.5, 140, 12), tubeMat, x, 70, 0, 0, 0, 0, false));
       }
       break;
     }
@@ -1059,13 +1181,14 @@ export function buildNode3DModel(nodeId, mats) {
       break;
     }
     case 'L1-14': {
-      const psu = tagExp(mkMesh(new THREE.BoxGeometry(130, 30, 70), mats.pa66Black, -72, 18, 0), -20, 0, 0);
-      const air = tagExp(new THREE.Group(), 20, 0, 0); air.position.set(72, 34, 0);
+      const tapo = tagExp(makeTapoP110Box(mats), -36, 12, 0); tapo.position.set(-155, 62, -16);
+      const psu = tagExp(mkMesh(new THREE.BoxGeometry(130, 30, 70), mats.pa66Black, -18, 18, 0), -10, 0, 0);
+      const air = tagExp(new THREE.Group(), 26, 0, 0); air.position.set(112, 34, 0);
       air.add(
         mkMesh(new THREE.CylinderGeometry(24, 24, 56, 24), mats.pa66Black, 10, 0, 0, 0, 0, Math.PI / 2),
         mkMesh(new THREE.BoxGeometry(26, 50, 50), mats.pa66Black, -22, 0, 0)
       );
-      root.add(psu, air);
+      root.add(tapo, psu, air);
       break;
     }
     case 'L1-15':
@@ -1076,7 +1199,7 @@ export function buildNode3DModel(nodeId, mats) {
       root.add(tagExp(mkMesh(new THREE.BoxGeometry(460, 3, 240), mats.ss304, 0, 165, 85, 0.22, 0, 0), 0, 45, 0));
       break;
     case 'L1-17': root.add(makeGrillskar(mats, true)); break;
-    case 'L1-18': root.add(makeMixingColumn(mats)); break;
+    case 'L1-18': root.add(makeMixingColumn(mats, true)); break;
 
     // --- TIER 0 INDIVIDUAL COMPONENTS IN ISOLATION (ALL 36!) ---
     case 'L0-01': root.add(makeEldonShell(mats)); break;
@@ -1186,11 +1309,20 @@ export function buildNode3DModel(nodeId, mats) {
       break;
     case 'L0-20': root.add(makeEptSensor(mats, mats.wireCyan)); break;
     case 'L0-21': {
+      // Translucent silicone loop (U1–U8 mineral salts)
       const c = new THREE.CatmullRomCurve3([
         new THREE.Vector3(-38, 0, 14), new THREE.Vector3(-38, 0, -14), new THREE.Vector3(-18, 0, -28),
         new THREE.Vector3(18, 0, -28), new THREE.Vector3(38, 0, -14), new THREE.Vector3(38, 0, 14)
       ]);
-      root.add(mkMesh(new THREE.TubeGeometry(c, 36, 2.5, 12, false), mats.silicone, 0, 0, 0, 0, 0, 0, false));
+      // Parallel amber Norprene/Santoprene acid-safe loop (U9–U10 strong pH)
+      const cPh = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-28, 8, 22), new THREE.Vector3(-28, 8, -4), new THREE.Vector3(-12, 8, -16),
+        new THREE.Vector3(12, 8, -16), new THREE.Vector3(28, 8, -4), new THREE.Vector3(28, 8, 22)
+      ]);
+      root.add(
+        mkMesh(new THREE.TubeGeometry(c, 36, 2.5, 12, false), mats.silicone, 0, 0, 0, 0, 0, 0, false),
+        tagExp(mkMesh(new THREE.TubeGeometry(cPh, 36, 2.5, 12, false), mats.norprene, 0, 0, 0, 0, 0, 0, false), 0, 12, 8)
+      );
       const bGeo = barbStemGeo();
       const elb = tagExp(new THREE.Group(), -12, 0, 12); elb.position.set(-14, 0, 8);
       elb.add(mkMesh(new THREE.SphereGeometry(3.8, 14, 14), mats.acetal, 0, 0, 0, 0, 0, 0, false), mkMesh(bGeo, mats.acetal, 0, 0, 0, 0, 0, -Math.PI / 2, false), mkMesh(bGeo, mats.acetal, 0, 0, 0, Math.PI / 2, 0, 0, false));
@@ -1241,10 +1373,12 @@ export function buildNode3DModel(nodeId, mats) {
     case 'L0-28': root.add(makePcb3(mats)); break;
     case 'L0-29': root.add(makeEspPod(mats)); break;
     case 'L0-30': {
+      const tapo = tagExp(makeTapoP110Box(mats), -28, 14, 0); tapo.position.set(-135, 56, -16);
       root.add(
-        tagExp(mkMesh(new THREE.BoxGeometry(130, 30, 70), mats.pa66Black, 0, 18, -20), 0, 18, 0),
-        mkMesh(new THREE.BoxGeometry(148, 2.5, 86), mats.ss304, 0, 1.25, -20),
-        mkMesh(new THREE.BoxGeometry(220, 30, 25), mats.ductGrey, 0, 15, 42)
+        tapo,
+        tagExp(mkMesh(new THREE.BoxGeometry(130, 30, 70), mats.pa66Black, 28, 18, -20), 0, 18, 0),
+        mkMesh(new THREE.BoxGeometry(148, 2.5, 86), mats.ss304, 28, 1.25, -20),
+        mkMesh(new THREE.BoxGeometry(220, 30, 25), mats.ductGrey, 18, 15, 42)
       );
       break;
     }
@@ -1283,12 +1417,17 @@ export function buildNode3DModel(nodeId, mats) {
       d.add(
         mkMesh(new THREE.CylinderGeometry(75, 75, 282, 28), mats.hdpe, 0, 141, 0),
         mkMesh(new THREE.CylinderGeometry(28, 75, 22, 28), mats.hdpe, 0, 293, 0),
-        mkMesh(new THREE.CylinderGeometry(24, 24, 18, 20), mats.amberAccent, 0, 310, 0)
+        mkMesh(new THREE.CylinderGeometry(24, 24, 18, 20), mats.amberAccent, 0, 310, 0),
+        // PP/PVDF acid-safe valved QD + Norprene suction collar on 5 L pH drum
+        mkMesh(new THREE.CylinderGeometry(8, 8, 26, 14), mats.norprene, 0, 330, 0)
       );
-      root.add(b, d);
+      // Yellow HDPE secondary spill bund tray beneath vessels
+      const bund = tagExp(makeBundTray(mats, 540, 340, 48), 0, -24, 0);
+      bund.position.set(0, -10, 0);
+      root.add(b, d, bund);
       break;
     }
-    case 'L0-36': root.add(makeMixingColumn(mats)); break;
+    case 'L0-36': root.add(makeMixingColumn(mats, true)); break;
 
     default:
       root.add(mkMesh(new THREE.BoxGeometry(80, 80, 80), mats.alPlate));

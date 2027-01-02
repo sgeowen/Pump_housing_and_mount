@@ -344,11 +344,14 @@ export function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
   feed4mmLenMm += c4WetToPvc1.getLength();
   grp.add(new THREE.Mesh(new THREE.TubeGeometry(c4WetToPvc1, 56, 2.6, 8, false), feed4TankMat));
 
-  // Above-Tank Wall Stub: Brass Tee (+1325) -> Mini Iso Valve (+1296) -> AS/NZS 3500.1 Dual Check (+1260) -> Inline PRV (+1222)
+  // Above-Tank Wall Stub (Y=2,440 mm, +290 mm above 2,150 mm 10k tank):
+  // Brass Tee (+1325) -> Manual Iso (+1292) -> AS/NZS 3500.1 Dual Check (+1252) -> PRV (+1208) -> Upstream 24V NC Valve (+1148)
   const mainsY = 2440;
   const mainsZ = wallZ + 38;
   const brassMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.35, metalness: 0.65 });
   const dcMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.30, metalness: 0.72 });
+  const poly25Mat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.42, metalness: 0.08 });
+  const poly15Mat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.36, metalness: 0.06 });
 
   const mainsTee = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 32, 14), brassMat);
   mainsTee.rotation.z = Math.PI / 2;
@@ -358,62 +361,120 @@ export function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
 
   const miniIso = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 24, 14), brassMat);
   miniIso.rotation.z = Math.PI / 2;
-  miniIso.position.set(1296, mainsY, mainsZ);
+  miniIso.position.set(1292, mainsY, mainsZ);
   const miniLever = new THREE.Mesh(new THREE.BoxGeometry(28, 7, 9), leverRedMat);
-  miniLever.position.set(1296, mainsY + 16, mainsZ + 2);
+  miniLever.position.set(1292, mainsY + 16, mainsZ + 2);
   grp.add(miniIso, miniLever);
 
-  // AS/NZS 3500.1 Dual Check Valve (backflow prevention on potable mains branch)
+  // AS/NZS 3500.1 Dual Check Valve (secondary upstream defence)
   const dualCheck = new THREE.Mesh(new THREE.CylinderGeometry(13.5, 13.5, 38, 8), dcMat);
   dualCheck.rotation.z = Math.PI / 2;
-  dualCheck.position.set(1260, mainsY, mainsZ);
+  dualCheck.position.set(1252, mainsY, mainsZ);
   addEdges(dualCheck, 0x78350f, 0.4);
   grp.add(dualCheck);
 
+  // Inline PRV
   const prvBody = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 30, 14), brassMat);
   prvBody.rotation.z = Math.PI / 2;
-  prvBody.position.set(1222, mainsY, mainsZ);
+  prvBody.position.set(1208, mainsY, mainsZ);
   const prvDome = new THREE.Mesh(new THREE.CylinderGeometry(10, 12, 20, 14), brassMat);
-  prvDome.position.set(1222, mainsY + 19, mainsZ);
+  prvDome.position.set(1208, mainsY + 19, mainsZ);
   addEdges(prvBody, 0x78350f, 0.4);
   addEdges(prvDome, 0x78350f, 0.35);
   grp.add(prvBody, prvDome);
 
-  // 4 mm Line #2A: Drops at X=+496 inside 41 mm rear cavity (Z=-25.5, clear behind rails & right of SS strut),
-  // crosses horizontally at Y=1005 mm (35 mm BELOW right vertical strut) -> Wet cabinet bottom gland (+112)
-  const c4WallToWet = new THREE.CatmullRomCurve3(
-    [
-      new THREE.Vector3(1206, mainsY, mainsZ),
-      new THREE.Vector3(1165, 2310, wallZ + 20),
-      new THREE.Vector3(496, 2310, wallZ + 20),
-      new THREE.Vector3(496, belowStrutY, wallZ + 20),
-      new THREE.Vector3(240, belowStrutY, wallZ + 28),
-      new THREE.Vector3(112, wetBotY - 55, cabZ + 88),
-      new THREE.Vector3(112, wetBotY - 4, cabZ + 88)
-    ],
-    false,
-    'catmullrom',
-    0.12
-  );
-  feed4mmLenMm += c4WallToWet.getLength();
-  grp.add(new THREE.Mesh(new THREE.TubeGeometry(c4WallToWet, 88, 2.6, 8, false), feed4WallMat));
+  // Upstream 24V NC Auto-Return Control Valve (strictly UPSTREAM of physical air gap — fails closed on power/Tapo cut)
+  const mainsNcBody = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 40, 16), valveBodyMat);
+  mainsNcBody.rotation.z = Math.PI / 2;
+  mainsNcBody.position.set(1148, mainsY, mainsZ);
+  const mainsNcAct = new THREE.Mesh(new THREE.BoxGeometry(44, 42, 46), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.32 }));
+  mainsNcAct.position.set(1148, mainsY + 26, mainsZ + 6);
+  addEdges(mainsNcBody, 0x0f172a, 0.4);
+  addEdges(mainsNcAct, 0x0369a1, 0.45);
+  grp.add(mainsNcBody, mainsNcAct);
 
-  // 4 mm Line #2B: Wet cabinet bottom gland (+112) -> Top of PVC column
-  const c4WetToPvc2 = new THREE.CatmullRomCurve3(
+  // AS/NZS 3500.1 High-Hazard Physical Air-Gap Break (>= 60 mm open vertical gap above 25 mm poly tundish)
+  // Always strictly above BOTH the 2,150 mm 10,000 L tank top AND the mixing column top (colTopY)
+  const airGapRimY = Math.max(2360, colTopY + 135);
+  const airGapMm = 60;
+  const spoutTipY = airGapRimY + airGapMm;
+  const tundishX = colX + (pvcOnLeft ? 175 : -175);
+  const tundishZ = wallZ + 52;
+
+  // Pressurised upstream mains supply pipe from NC Valve (+1126, Y=2440) -> rises above column -> downturned spout
+  const cMainsUpstream = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(112, wetBotY - 4, cabZ + 88),
-      new THREE.Vector3(112, wetBotY - 55, cabZ + 88),
-      new THREE.Vector3(bundleRiseX + 14, wetBotY - 42, bundleRiseZ - 8),
-      new THREE.Vector3(bundleRiseX + 14, colTopY + 55, bundleRiseZ - 8),
-      new THREE.Vector3(colX + capR4, colTopY + 86, colZ),
-      new THREE.Vector3(colX + capR4, colTopY + 34, colZ)
+      new THREE.Vector3(1126, mainsY, mainsZ),
+      new THREE.Vector3(1060, mainsY, wallZ + 32),
+      new THREE.Vector3(1060, spoutTipY + 55, wallZ + 32),
+      new THREE.Vector3(tundishX, spoutTipY + 55, tundishZ),
+      new THREE.Vector3(tundishX, spoutTipY + 10, tundishZ)
     ],
     false,
     'catmullrom',
-    0.25
+    0.10
   );
-  feed4mmLenMm += c4WetToPvc2.getLength();
-  grp.add(new THREE.Mesh(new THREE.TubeGeometry(c4WetToPvc2, 64, 2.6, 8, false), feed4WallMat));
+  grp.add(new THREE.Mesh(new THREE.TubeGeometry(cMainsUpstream, 72, 10.0, 12, false), feed4WallMat));
+
+  // Stainless Spout Nozzle terminating cleanly at Y = airGapRimY + 60 mm
+  const spoutNozzle = new THREE.Mesh(new THREE.CylinderGeometry(12, 9.5, 28, 16), mats.stainless);
+  spoutNozzle.position.set(tundishX, spoutTipY + 14, tundishZ);
+  addEdges(spoutNozzle, 0x334155, 0.45);
+  grp.add(spoutNozzle);
+
+  // Subtle translucent stream cue inside the open visible 60 mm vertical air gap
+  const gapStream = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.2, 4.2, airGapMm - 4, 12),
+    new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42, roughness: 0.1 })
+  );
+  gapStream.position.set(tundishX, airGapRimY + airGapMm / 2, tundishZ);
+  grp.add(gapStream);
+
+  // Stainless Wall Alignment Bracket holding spout coaxial over open tundish
+  const agWallPlate = new THREE.Mesh(new THREE.BoxGeometry(58, 195, 6), mats.stainless);
+  agWallPlate.position.set(tundishX, airGapRimY + 10, wallZ + 3);
+  addEdges(agWallPlate, 0x334155, 0.45);
+  const agTopArm = new THREE.Mesh(new THREE.BoxGeometry(20, 10, tundishZ - wallZ), mats.stainless);
+  agTopArm.position.set(tundishX, spoutTipY + 26, (wallZ + tundishZ) / 2);
+  const agBotArm = new THREE.Mesh(new THREE.BoxGeometry(24, 12, tundishZ - wallZ), mats.stainless);
+  agBotArm.position.set(tundishX, airGapRimY - 40, (wallZ + tundishZ) / 2);
+  grp.add(agWallPlate, agTopArm, agBotArm);
+
+  // Open High-Hazard Stainless Tundish / Funnel (Ø86 mm flared rim at airGapRimY -> 25 mm poly socket at airGapRimY - 72 mm)
+  const tundishPts = [
+    new THREE.Vector2(12.5, 0),
+    new THREE.Vector2(16.0, 0),
+    new THREE.Vector2(16.0, 18),
+    new THREE.Vector2(43.0, 72),
+    new THREE.Vector2(40.0, 72),
+    new THREE.Vector2(12.5, 18)
+  ];
+  const tundishMesh = new THREE.Mesh(new THREE.LatheGeometry(tundishPts, 28), mats.stainless);
+  tundishMesh.position.set(tundishX, airGapRimY - 72, tundishZ);
+  addEdges(tundishMesh, 0x334155, 0.45);
+  grp.add(tundishMesh);
+
+  // Gravity 25 mm Metric Poly Downcomer (R=12.5 mm) feeding continuously downhill from Tundish -> Mixing Column Top Cap
+  const cap25X = colX + (pvcOnLeft ? Math.min(extState.pvcColOD * 0.25, 34) : -Math.min(extState.pvcColOD * 0.25, 34));
+  const cMainsGravity25 = new THREE.CatmullRomCurve3(
+    [
+      new THREE.Vector3(tundishX, airGapRimY - 70, tundishZ),
+      new THREE.Vector3(tundishX, airGapRimY - 102, tundishZ),
+      new THREE.Vector3((tundishX + cap25X) * 0.5, colTopY + 76, (tundishZ + colZ) * 0.5),
+      new THREE.Vector3(cap25X, colTopY + 62, colZ),
+      new THREE.Vector3(cap25X, colTopY + 34, colZ)
+    ],
+    false,
+    'catmullrom',
+    0.18
+  );
+  const mains25mmLenMm = Math.round(cMainsUpstream.getLength() + cMainsGravity25.getLength());
+  grp.add(new THREE.Mesh(new THREE.TubeGeometry(cMainsGravity25, 48, 12.5, 14, false), poly25Mat));
+
+  // 25 mm poly entry compression bulkhead on mixing column top cap
+  const col25Entry = new THREE.Mesh(new THREE.CylinderGeometry(17.5, 17.5, 22, 16), mats.ldpeBlack);
+  col25Entry.position.set(cap25X, colTopY + 42, colZ);
+  grp.add(col25Entry);
 
   // --- 5. STRUT-MOUNTED IP55 TAPO P110M BOX + 240 V EXTENSION LEADS (41 mm REAR CAVITY, ZERO RAIL CLASH) ---
   const pwrGlandSide = pvcOnLeft ? 1 : -1;
@@ -531,7 +592,7 @@ export function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
   grp.add(new THREE.Mesh(new THREE.TubeGeometry(cExt2, 72, 5.5, 10, false), extLeadMat));
   const powerLineLenMm = Math.round(cExt1.getLength() + cExt2.getLength());
 
-  // --- 6. 25 MM PVC OUTLET LINE (PVC valve tailpiece -> Left Ø90 conduit poly riser at X=-576, Y=440) ---
+  // --- 6. 15 MM METRIC POLY GRAVITY DISCHARGE LINE (25x15 reducer -> Left Ø90 conduit 15 mm riser -> 1,000 L Hydroponic Reservoir) ---
   const tailY = pvcInfo.tailBotY;
   const condPipePvcX = -576;
   const condPvcZ = condZ + 8;
@@ -547,10 +608,11 @@ export function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
     0.18
   );
   const pvcToCondLenMm = Math.round(curvePvcToCond.getLength());
-  grp.add(new THREE.Mesh(new THREE.TubeGeometry(curvePvcToCond, 44, 12.5, 14, false), mats.pvcPipeWhite));
+  grp.add(new THREE.Mesh(new THREE.TubeGeometry(curvePvcToCond, 44, 7.5, 14, false), poly15Mat));
 
-  const pvcCoupler = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 26, 18), mats.pvcPressure);
-  pvcCoupler.position.set(colX, tailY, colZ);
+  // 25 mm -> 15 mm Metric Reducing Coupler below NC ball valve tailpiece
+  const pvcCoupler = new THREE.Mesh(new THREE.CylinderGeometry(16, 11.5, 32, 18), mats.pvcPressure);
+  pvcCoupler.position.set(colX, tailY - 2, colZ);
   addEdges(pvcCoupler, 0x334155, 0.4);
   grp.add(pvcCoupler);
 
@@ -702,6 +764,7 @@ export function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
     outputLenMm: Math.round(outputLenMm),
     tankLineLenMm,
     feed4mmLenMm: Math.round(feed4mmLenMm),
+    mains25mmLenMm,
     powerLineLenMm,
     pvcToCondLenMm,
     controlCableLenMm: Math.round(controlCableLenMm),
@@ -711,8 +774,9 @@ export function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
       outputBundle: new THREE.Vector3(bundleRiseX, (wetBotY + colTopY) * 0.56, bundleRiseZ + 14),
       inputTubes: new THREE.Vector3(0, (EXT_M.chemCabH + wetBotY) * 0.5 + 10, cabZ + 118),
       gpo: new THREE.Vector3(1360, 2580, wallZ + 68),
-      mainsAssembly: new THREE.Vector3(1262, mainsY + 12, mainsZ + 10),
-      mainsLine: new THREE.Vector3(496, 1700, wallZ + 22),
+      mainsAssembly: new THREE.Vector3(1238, mainsY + 14, mainsZ + 12),
+      mainsAirGap: new THREE.Vector3(tundishX, airGapRimY + 28, tundishZ + 22),
+      mainsGravity25: new THREE.Vector3((tundishX + cap25X) * 0.5, colTopY + 76, (tundishZ + colZ) * 0.5),
       extLeads: new THREE.Vector3(lead1DropX, 1980, cavityLead1Z),
       tapoBox: new THREE.Vector3(tapoX + tapoBoxW / 2, tapoY, tapoCenterZ + 24),
       tapoPlate: new THREE.Vector3(strutSideX, tapoY + 74, plateFrontZ + 4),

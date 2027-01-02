@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ELDON MAS0504021R1021 — Dry Cabinet 3D CAD Pro</title>
-  <meta name="description" content="Interactive 3D CAD viewer, PC847 galvanic isolation diagram, Surface Dock 15V 6A power budget simulator, and live BOM tracker for the ELDON MAS0504021R1021 Dry Cabinet." />
+  <meta name="description" content="Interactive 3D CAD viewer for the ELDON MAS0504021R1021 Dry Cabinet with hand-soldered through-hole PC817 + relay PCBs, Home Assistant + Tapo P110 AC switching, and external ESP32 PVC pod." />
   <link rel="icon" href="data:," />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,14 +32,14 @@
       <div class="cad-brand-text">
         <div class="cad-brand-row">
           <h1 class="cad-title">ELDON MAS0504021R1021 &mdash; Dry Cabinet CAD</h1>
-          <span class="cad-badge-fit">PC847 ISOLATED</span>
+          <span class="cad-badge-fit">PC817 + HA/ESP32</span>
         </div>
-        <p class="cad-subtitle">15V 6A PSU &bull; 7&times; PC847 Opto &bull; 4&times; MCP23017 &bull; External ESP32 PVC Pod &bull; Air Pump</p>
+        <p class="cad-subtitle">Tapo P110 AC &bull; Hand-Soldered PC817 + Relay PCBs &bull; 4&times; MCP23017 &bull; External ESP32 Pod &bull; Air Pump</p>
       </div>
     </div>
 
     <div class="cad-toolbar">
-      <button id="btn-pwr-pill" type="button" title="Inspect Surface Dock 15V 6A Power Budget" class="tb-btn tb-btn-status is-ok">
+      <button id="btn-pwr-pill" type="button" title="Inspect 15V 6A Power Budget (Tapo P110 AC Switched)" class="tb-btn tb-btn-status is-ok">
         <span class="status-dot"></span>
         <span id="pwr-pill-text">31.7 / 90 W</span>
       </button>
@@ -62,19 +62,19 @@
         <div class="hud-sub">ELDON + PVC Pod</div>
       </div>
       <div class="hud-cell">
-        <div class="hud-label">Surface PSU</div>
+        <div class="hud-label">Tapo P110 &rarr; 15V</div>
         <div id="hud-pwr-w" class="hud-value emerald">31.7 / 90 W</div>
         <div id="hud-pwr-a" class="hud-sub">2.11 / 6.0 A @ 15V</div>
       </div>
       <div class="hud-cell">
         <div class="hud-label">Isolation</div>
-        <div class="hud-value cyan">7&times; PC847 + 5V</div>
-        <div class="hud-sub">4&times; MCP23017 I2C</div>
+        <div class="hud-value cyan">PC817 + Relays</div>
+        <div class="hud-sub">Hand-Soldered TH</div>
       </div>
       <div class="hud-cell">
-        <div class="hud-label">Consolidated</div>
-        <div class="hud-value emerald">45 Umbilical</div>
-        <div class="hud-sub">22 Pump + 23 Sens</div>
+        <div class="hud-label">Orchestration</div>
+        <div class="hud-value emerald">HA + ESP32</div>
+        <div class="hud-sub">Local Fine Timers</div>
       </div>
     </div>
   </header>
@@ -94,7 +94,7 @@
           <button data-cam="esppod" type="button" class="cad-btn cam-btn">ESP32 PVC Pod</button>
           <button data-cam="pcb3" type="button" class="cad-btn cam-btn">PCB 3: Sensor Hub</button>
           <button data-cam="pcb1" type="button" class="cad-btn cam-btn">PCB 1: Power &amp; Iso</button>
-          <button data-cam="drivers" type="button" class="cad-btn cam-btn">PCB 2A/2B: PC847</button>
+          <button data-cam="drivers" type="button" class="cad-btn cam-btn">PCB 2A/2B: PC817</button>
           <button data-cam="airpump" type="button" class="cad-btn cam-btn">Air Pump &amp; Loop</button>
           <button data-cam="glands" type="button" class="cad-btn cam-btn">Bottom Glands</button>
           <button data-cam="isolation" type="button" class="cad-btn cam-btn">Isolation Zones</button>
@@ -267,7 +267,7 @@
       <div class="progress-track">
         <div id="bom-progress-bar" class="progress-fill" style="width: 0%;"></div>
       </div>
-      <input id="bom-search" type="text" placeholder="Search PC847, MCP23017, Surface PSU, ESP32, Air Pump..." class="cad-input" />
+      <input id="bom-search" type="text" placeholder="Search PC817, Tapo P110, MCP23017, Surface PSU, ESP32..." class="cad-input" />
     </div>
     <div id="bom-list" class="drawer-list cad-scroll"></div>
   </section>

@@ -381,49 +381,49 @@ export const L0_COMPONENTS_A = [
     tier: 0,
     parentId: 'L1-04',
     childrenIds: [],
-    title: 'Kamoer Blue 3-Roller Planetary Peristaltic Pump Head',
-    subtitle: 'Ø32×21 mm snap-tab cobalt PC/ABS head housing a 3-roller acetal planetary rotor, S10 silicone squeeze loop & dual downward barbed stubs',
+    title: 'Kamoer Blue 3-Roller Peristaltic Pump Head (Silicone U1–U8 / Norprene U9–U10)',
+    subtitle: 'Ø32×21 mm snap-tab cobalt PC/ABS head housing a 3-roller rotor, S10 silicone (U1–U8) or Norprene/Viton acid cartridge (U9–U10 pH) & PP/PVDF barbs',
     domain: 'Wet Cabinet',
     category: 'Pump Deck',
     renderFile: 'l0_07.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     coreCadId: 'pumpHeads',
     dxfKey: null,
-    qty: '20 pcs (snap-replaceable)',
+    qty: '20 pcs (16 Silicone + 4 Norprene/Viton pH)',
     dims: 'Ø32.0 × 21.0 H mm (31 mm incl. barbs)',
-    material: 'Cobalt PC/ABS · Acetal Rollers · S10 Silicone Tube · White POM Barbs',
+    material: 'Cobalt PC/ABS · Silicone (U1–U8) · Norprene/Santoprene/Viton & PP/PVDF (U9–U10 pH)',
     datum: 'Hangs DOWN below Pump Plate: Y = 85..112 mm (Ports ±5.5 mm X)',
-    unitCostAud: '~$4.50 AUD / spare head',
-    useCase: 'Creates positive-displacement peristaltic pumping where chemical fluid contacts strictly the internal silicone tube—never bearings, gears, or shafts. Two side snap tabs let an operator unclip the blue head downward in 5 seconds to replace worn internal tubing without unbolting the motor.',
+    unitCostAud: '~$5.50 AUD / spare head (Norprene +$3)',
+    useCase: 'Creates positive-displacement peristaltic pumping where chemical fluid contacts strictly the internal squeeze tube—never bearings, gears, or shafts—while roller occlusion prevents back-siphoning when power drops. Channels U1–U8 run platinum-cured silicone for mineral A/B salts, while strong pH Down (phosphoric/nitric/sulfuric acid) and pH Up (KOH) channels U9–U10 strictly run Norprene/Santoprene/Viton cartridges with PP/PVDF barbs (zero POM/acetal or brass). Two side snap tabs let an operator swap any head in 5 seconds.',
     specs: [
-      ['Roller Architecture', '3-roller acetal planetary occlusion assembly on Ø3.2 mm shaft'],
-      ['Internal Tube Cartridge', 'S10 Silicone (3 mm ID × 5 mm OD) — ~200–400 hr wear life'],
-      ['Flow Capacity', '~85 mL/min @ 24V DC (self-priming >2 m suction lift)'],
-      ['Shutoff Seal', 'Occluded roller pinches tube closed when stopped (zero siphon)'],
-      ['Port Spacing', 'Dual downward stepped 4 mm barbs at ±5.5 mm X (Y = 85.5 mm)']
+      ['Roller Architecture', '3-roller planetary occlusion assembly on Ø3.2 mm shaft'],
+      ['U1–U8 Tube Cartridge', 'S10 Platinum Silicone (3×5 mm) — mineral salts & trace nutrients'],
+      ['U9–U10 pH Cartridge', 'Norprene / Santoprene / PharMed BPT / Viton + PP/PVDF barbs (zero POM/brass)'],
+      ['Flow Capacity', '~75–85 mL/min @ 24V DC (self-priming >2 m suction lift)'],
+      ['Fail-Closed Shutoff', 'Occluded roller pinches tube closed when stopped (zero siphon)']
     ],
     dfmNotes: [
-      'Stock 4 spare blue heads/tube cartridges — annual preventative swap takes under 2 minutes for all 20 heads via the snap tabs.',
-      'Orient pump heads pointing down so any aged tubing split drops straight to the bottom cabinet pan, away from motor terminals.'
+      'Stock 4 spare blue heads/cartridges (2 silicone + 2 Norprene/Viton) — preventative swaps take < 5 minutes via the snap tabs.',
+      'Never run standard silicone or POM/acetal barbed collars on concentrated phosphoric/nitric/sulfuric acid or KOH channels (U9–U10): swap both the squeeze loop and barb stubs to Norprene/Viton + PP/PVDF.'
     ],
     alternatives: [
       {
-        name: 'Kamoer S10B 3-Roller Silicone Snap-Tab Head (Baseline)',
+        name: 'Hybrid Kamoer S10B Heads: Silicone (U1–U8) + Norprene/Viton & PP/PVDF (U9–U10 pH) (Baseline)',
         selected: true,
-        costDelta: 'Baseline (Included / ~$4.50 spare)',
-        scores: { cost: 10, reliability: 8, serviceability: 10, compactness: 10, durability: 8 },
-        pros: ['Tool-free 5-second snap-off cartridge maintenance', 'Higher flow rate (85 mL/min) and gentler tube compression than 6-roller heads'],
-        cons: ['Standard silicone degrades slowly in concentrated strong acids/chlorine (switch cartridge to BPT/Norprene)'],
-        verdict: 'Fastest servicing and highest flow-per-size in its class.'
+        costDelta: 'Baseline (~$4.50–$8.50 spare)',
+        scores: { cost: 9, reliability: 10, serviceability: 10, compactness: 10, durability: 10 },
+        pros: ['Tool-free 5-second snap-off cartridge maintenance', 'Survives concentrated pH acid & KOH long-term without swelling or cracking POM barbs', 'Peristaltic occlusion gives intrinsic zero-siphon fail-safety'],
+        cons: ['Opaque beige/black Norprene tube on U9–U10 hides air bubbles inside the head itself (verified by EPT flow sensor)'],
+        verdict: 'Locked baseline — satisfies Goal 6 strong-pH chemical durability and Goal 11 5-minute servicing.'
       },
       {
-        name: 'PharMed BPT / Santoprene Chemical-Resistant Tube Cartridge (Drop-In Upgrade)',
+        name: 'All-20 Channels Upgraded to PharMed BPT / Norprene Cartridges',
         selected: false,
-        costDelta: '+$65 AUD (for 20 cartridges)',
-        scores: { cost: 7, reliability: 10, serviceability: 10, compactness: 10, durability: 10 },
-        pros: ['10× longer peristaltic flex life (>2,000 hrs) and broad resistance to strong acids/alkalis/bleach', 'Drops straight into existing Kamoer blue heads with zero CAD changes'],
-        cons: ['Slightly lower flow (~10%) due to stiffer wall; opaque beige color hides air bubbles'],
-        verdict: 'Strongly recommended drop-in cartridge upgrade specifically on pH-Down acid & chlorine channels!'
+        costDelta: '+$52 AUD (remaining 16 heads)',
+        scores: { cost: 8, reliability: 10, serviceability: 10, compactness: 10, durability: 10 },
+        pros: ['10× longer peristaltic flex life (>2,000 hrs) across every single channel and uniform spare stock', 'Drops straight into existing Kamoer blue heads with zero CAD changes'],
+        cons: ['Slightly lower flow (~10%) due to stiffer wall'],
+        verdict: 'Strongly recommended fleet upgrade since budget is secondary to zero-mess reliability.'
       },
       {
         name: '6-Roller Micro-Pulsation Precision Head',
@@ -432,7 +432,7 @@ export const L0_COMPONENTS_A = [
         scores: { cost: 6, reliability: 8, serviceability: 9, compactness: 10, durability: 7 },
         pros: ['Ultra-smooth laminar discharge with minimal pulsation'],
         cons: ['Cuts flow rate by ~35% and doubles roller compression cycles (halving tube life)'],
-        verdict: 'Unnecessary here because dosing accuracy comes from the DN25 volumetric float wells, not instantaneous flow smoothness.'
+        verdict: 'Unnecessary here because dosing accuracy comes from the DN25 volumetric float wells.'
       }
     ]
   },
@@ -722,48 +722,48 @@ export const L0_COMPONENTS_A = [
     tier: 0,
     parentId: 'L1-06',
     childrenIds: [],
-    title: '4-G1/2-4 Horizontal Dual-Barb Tees (Clocked 32°, ×10)',
-    subtitle: '49 mm span white PP/Acetal G1/2" male BSP × dual 4 mm 3-ridge barbed horizontal tees clocked 32° into clean front & rear hose alleys',
+    title: '4-G1/2-4 PP/PVDF Horizontal Dual-Barb Tees (Clocked 32°, ×10)',
+    subtitle: '49 mm span chemical-grade Polypropylene / PVDF G1/2" male BSP × dual 4 mm 3-ridge barbed tees clocked 32° (zero brass or POM on pH)',
     domain: 'Wet Cabinet',
     category: 'PVC Stack',
     renderFile: 'l0_13.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     coreCadId: 'pvcFittings',
     dxfKey: null,
-    qty: '10 pcs',
+    qty: '10 pcs (PP / PVDF on U9–U10 pH)',
     dims: '49.0 W × 21.0 Hex × 22.0 H mm · 4 mm 3-ridge barbs',
-    material: 'Polypropylene (PP) / Acetal (POM) · PTFE Thread Seal',
+    material: 'Polypropylene (PP) / PVDF (Zero Brass, Zero POM/Acetal on pH) · PTFE Seal',
     datum: 'Y = 210.0 mm (51 mm above pump motors) · Yaw = -32°',
-    unitCostAud: '~$12 AUD (for 10)',
-    useCase: 'Connects both the IN pump discharge line (left barb) and OUT pump suction line (right barb) directly into the base of each DN25 metering well through a single compact fitting. Clocking every tee precisely to 32° steers the left barb into the rear Z-alley and the right barb into the front Z-alley—eliminating tube kinks and neighbor collisions across the tight 64 mm well pitch.',
+    unitCostAud: '~$16 AUD (for 10 PP/PVDF)',
+    useCase: 'Connects both the IN pump discharge line (left barb) and OUT pump suction line (right barb) directly into the base of each DN25 metering well through a single compact fitting. Clocking every tee precisely to 32° steers the left barb into the rear Z-alley and the right barb into the front Z-alley. Specifying strictly Polypropylene (PP) or PVDF (never brass or POM/acetal, which hydrolyses in strong mineral acids) guarantees multi-year resistance across both hydroponic mineral salts and concentrated phosphoric/nitric/sulfuric pH Down & KOH pH Up.',
     specs: [
-      ['Thread Port', 'G1/2" male BSP (21 mm AF hex shoulder)'],
-      ['Barb Profile', 'Dual 4 mm 3-ridge stepped barbs (snug interference fit in 3 mm ID silicone)'],
+      ['Thread Port', 'G1/2" male BSP (21 mm AF hex shoulder, sealed with PTFE tape)'],
+      ['Wetted Material', 'PP (U1–U8) · Virgin PP or PVDF strictly on strong pH acid/KOH (U9–U10)'],
+      ['Prohibited Materials', 'Zero brass, mild steel, or POM/acetal in wetted acid/KOH flow paths'],
       ['Clocking Angle', '32° yaw (Left tip aims rear-left, Right tip aims front-right)'],
-      ['Span & Clearance', '49.0 mm tip-to-tip; clears neighboring wells (64 mm X pitch) by 15+ mm'],
       ['Pump Motor Gap', '51.0 mm vertical clearance down to Kamoer motor tops (Y=159)']
     ],
     dfmNotes: [
-      'Always slip a stainless anti-kink spring guard + pinch clamp onto both 3×5 mm silicone cuffs at the tee barbs so tubing never creeps off under warm pressure.'
+      'Always slip an external stainless anti-kink spring guard + pinch clamp onto both tubing cuffs at the tee barbs (external non-wetted steel stays dry while internal PP/PVDF carries the acid).'
     ],
     alternatives: [
       {
-        name: '4-G1/2-4 PP/Acetal Horizontal Dual-Barb Tee Clocked 32° (Baseline)',
+        name: '4-G1/2-4 Virgin PP / PVDF Horizontal Dual-Barb Tee Clocked 32° (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$12 AUD for 10)',
-        scores: { cost: 10, reliability: 9, serviceability: 9, compactness: 9, durability: 9 },
-        pros: ['One compact molded fitting serves both IN fill and OUT drain with zero dead leg', '32° clocking naturally separates IN/OUT corridors with zero crossing'],
-        cons: ['Requires careful PTFE tape thickness tuning to hit exact 32° when tightened'],
-        verdict: 'Purpose-matched geometry that unlocks clash-free 10-well routing.'
+        costDelta: 'Baseline (~$16 AUD for 10)',
+        scores: { cost: 10, reliability: 10, serviceability: 9, compactness: 9, durability: 10 },
+        pros: ['Impervious to strong phosphoric/nitric/sulfuric acids and concentrated KOH', '32° clocking naturally separates IN/OUT corridors with zero crossing'],
+        cons: ['Requires tuning PTFE tape thickness to hit exact 32° when tightened'],
+        verdict: 'Locked baseline — chemically bulletproof and zero-clash.'
       },
       {
-        name: 'G1/2" Swivel Push-to-Connect Pneumatic Branch Tee (Ø5 / Ø4 mm)',
+        name: 'Standard Acetal (POM) or Nickel-Plated Brass Pneumatic Branch Tee',
         selected: false,
-        costDelta: '+$46 AUD (+383%)',
-        scores: { cost: 6, reliability: 8, serviceability: 10, compactness: 9, durability: 6 },
-        pros: ['360° swivel body locks easily at exact 32° regardless of thread stop; 1-second push-fit tube release'],
-        cons: ['Internal stainless grab-ring + brass body corrode quickly in acidic fertilizers unless buying expensive all-PVDF food-grade fittings'],
-        verdict: 'Avoid brass/nickel pneumatic fittings in chemical service; all-PP barbs are chemically bullet-proof.'
+        costDelta: '+$40 AUD',
+        scores: { cost: 6, reliability: 4, serviceability: 9, compactness: 9, durability: 3 },
+        pros: ['360° swivel push-to-connect body speeds initial alignment'],
+        cons: ['Fails Goal 6: mineral acids attack POM/acetal causing brittle stress-cracking and corrode brass/stainless grab-rings into toxic copper/zinc leachate'],
+        verdict: 'Rejected — strictly prohibited on strong pH acid/KOH dosing channels.'
       }
     ]
   },
@@ -992,47 +992,47 @@ export const L0_COMPONENTS_A = [
     tier: 0,
     parentId: 'L1-08',
     childrenIds: [],
-    title: 'Hex-Nut Barbed Bulkhead Fittings, EPDM O-Rings & Grommets',
-    subtitle: '20× double-ended 4 mm stepped acetal/PP bulkhead barbs (11 mm AF hex + EPDM O-ring) + 3× Ø13 mm dry umbilical rubber grommets',
+    title: 'PP/PVDF Hex-Nut Barbed Bulkhead Fittings, Viton/EPDM O-Rings & Grommets',
+    subtitle: '20× double-ended 4 mm stepped PP/PVDF bulkhead barbs (zero POM/brass on pH) + Viton/EPDM O-rings + 3× Ø13 mm dry umbilical grommets',
     domain: 'Wet Cabinet',
     category: 'Plumbing & Sensing',
     renderFile: 'l0_18.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     coreCadId: 'glandBarbs',
     dxfKey: null,
-    qty: '20 fluid barbs + 3 dry grommets',
+    qty: '20 fluid barbs (PP/PVDF) + 3 dry grommets',
     dims: '11 mm AF Hex · M8 Thread · Dual 4 mm 3-Ridge Barbs',
-    material: 'White Acetal (POM) / PP · EPDM O-Rings · EPDM Grommets',
+    material: 'Polypropylene (PP) / PVDF (Zero Brass/POM) · Viton/EPDM O-Rings',
     datum: 'Bulkhead Plate Y = 4.0 mm (Barbs protrude Y = -10..+15 mm)',
-    unitCostAud: '~$30 AUD (set of 20 + 3)',
-    useCase: 'Provides watertight, mechanically anchored pass-through terminations at the floor of the wet cabinet so exterior chemical bucket hoses connect/disconnect cleanly below the box without transferring mechanical pull or bending strain to the delicate internal pumps or EPT sensors.',
+    unitCostAud: '~$38 AUD (set of 20 PP/PVDF + 3)',
+    useCase: 'Provides watertight, mechanically anchored pass-through terminations at the floor of the wet cabinet so exterior chemical bucket hoses connect/disconnect cleanly below the box without transferring mechanical pull or bending strain to internal pumps or EPT sensors. All 20 fluid barbs use virgin Polypropylene (PP) or PVDF with Viton/EPDM O-rings—zero brass and zero acid-vulnerable POM/acetal—ensuring concentrated pH Down acid and KOH never crack or corrode a floor penetration.',
     specs: [
-      ['Fluid Barbs', '20× M8 threaded double-barb pass-throughs (4 mm stepped stems)'],
-      ['Seal Interface', 'EPDM compression O-ring seated under 11 mm AF top hex flange'],
-      ['Dry Grommets', '3× Ø13 mm bore / Ø17 mm OD rubber grommets for 12 mm PET sleeves'],
-      ['External Tail ID', 'Color-coded unit band rings below floor match U1–U10 channels']
+      ['Fluid Barbs', '20× M8 threaded double-barb pass-throughs (PP / PVDF on U9–U10 pH)'],
+      ['Seal Interface', 'Viton (FKM) / EPDM compression O-ring seated under 11 mm AF hex flange'],
+      ['Prohibited Materials', 'Zero brass, mild steel, or POM/acetal in aggressive pH paths'],
+      ['Dry Grommets', '3× Ø13 mm bore / Ø17 mm OD rubber grommets for 12 mm PET sleeves']
     ],
     dfmNotes: [
-      'Lubricate EPDM O-rings lightly with food-grade silicone grease before snugging bulkhead locknuts so O-rings never pinch or tear.'
+      'Specify virgin PP or PVDF bulkhead barbs across all 20 ports (uniform spare stock) and fit Viton O-rings on U9–U10 acid channels for permanent chemical immunity.'
     ],
     alternatives: [
       {
-        name: '20× Acetal/PP Double-Barb M8 Bulkhead Fittings + EPDM O-Rings (Baseline)',
+        name: '20× PP/PVDF Double-Barb M8 Bulkhead Fittings + Viton/EPDM O-Rings (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$30 AUD)',
-        scores: { cost: 10, reliability: 9, serviceability: 8, compactness: 10, durability: 9 },
-        pros: ['Ultra-compact 11 mm AF hex packs 20 ports cleanly on 22 mm pitch', 'Positive O-ring IP66 floor seal and chemically inert acetal/PP construction'],
-        cons: ['Detaching external silicone lines requires pulling hose off barbed tail (still quick with warm grip)'],
-        verdict: 'Best compactness, sealing, and cost at 20-port bulkhead density.'
+        costDelta: 'Baseline (~$38 AUD)',
+        scores: { cost: 10, reliability: 10, serviceability: 9, compactness: 10, durability: 10 },
+        pros: ['Ultra-compact 11 mm AF hex packs 20 ports cleanly on 22 mm pitch', '100% immune to strong phosphoric/nitric/sulfuric acids and KOH'],
+        cons: ['Detaching external lines requires pulling hose off barbed tail (5-min job; daily swaps happen at bucket QDs)'],
+        verdict: 'Locked baseline — compact, chemically immune, and zero-leak.'
       },
       {
-        name: 'CPC (Colder Products) Valved Dry-Break Panel-Mount Quick-Disconnects (×20)',
+        name: 'CPC (Colder Products) PP/PVDF Valved Dry-Break Panel-Mount QDs (×20)',
         selected: false,
-        costDelta: '+$490 AUD (+1633%)',
-        scores: { cost: 2, reliability: 10, serviceability: 10, compactness: 6, durability: 10 },
+        costDelta: '+$490 AUD',
+        scores: { cost: 3, reliability: 10, serviceability: 10, compactness: 6, durability: 10 },
         pros: ['1-click zero-drip dry-break disconnection of entire wet cabinet in 30 seconds!'],
-        cons: ['Costs ~$26+ per mated valved pair ($520 for 20 lines) and larger ~20 mm OD bezels struggle on 22 mm pitch'],
-        verdict: 'Dream aerospace-grade upgrade if budget is unlimited; we already deploy dry-break QDs at the 20 L buckets where swaps happen weekly!'
+        cons: ['Larger ~20 mm OD bezels crowd the 22 mm bulkhead pitch (require wider plate)'],
+        verdict: 'We deploy PP/PVDF dry-break QDs directly at the GRILLSKÄR vessels where swaps happen frequently.'
       }
     ]
   }

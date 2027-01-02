@@ -246,7 +246,7 @@ export function buildDryPcbs() {
   // =========================================================================
   // 3. PCB 2A: Isolated Output Driver A (10x IN Pumps + 2x Ball Valves)
   // =========================================================================
-  const p2a = makeDryPcbBase(pcb2a.cx, pcb2a.cy, pcb2a.w, pcb2a.h, mats.pcbEmerald, 'PCB 2A • DRIVER A (IN + VALVES)', '4× PC847 OPTO • 10 MOSFET + 2 RELAY', '#34d399');
+  const p2a = makeDryPcbBase(pcb2a.cx, pcb2a.cy, pcb2a.w, pcb2a.h, mats.pcbEmerald, 'PCB 2A • DRIVER A (IN + VALVES)', '12× PC817 THT OPTO • 10 MOSFET + 2 RLY', '#34d399');
   dryCtx.groups.pcbs.add(p2a.grp);
 
   // Horizontal Galvanic Isolation Barrier Line across Y = 262 mm
@@ -260,10 +260,11 @@ export function buildDryPcbs() {
   const pcb2aI2c = new THREE.Vector3(pcb2a.cx - 58, pcb2a.cy + 36, p2a.zTop + 6);
   p2a.grp.add(makeTerminalBlock(pcb2aI2c.x, pcb2aI2c.y, p2a.zTop, 22, true, mats.termBlue, mats, 4));
 
-  // Straddling barrier (Y = barY): 4x PC847 DIP-16 Quad Optocouplers (ivory body!)
-  [-52, -18, 16, 50].forEach((dx) => {
-    p2a.grp.add(makeDipIc(pcb2a.cx + dx, barY, p2a.zTop, 20, 7.2, 4.2, 8, mats.optoIvory, mats, true));
-  });
+  // Straddling barrier (Y = barY): 12x hand-soldered PC817 DIP-4 Optocouplers (ivory body!)
+  for (let k = 0; k < 12; k++) {
+    const ox = pcb2a.cx - 62 + k * 11.2;
+    p2a.grp.add(makeDipIc(ox, barY, p2a.zTop, 5.2, 6.8, 3.8, 2, mats.optoIvory, mats, true));
+  }
 
   // Below barrier (GND_PWR): 10x TO-220 MOSFETs + Flyback Diodes + Live LEDs
   const mosGeo = new THREE.BoxGeometry(9.5, 4.5, 10.5);
@@ -287,7 +288,7 @@ export function buildDryPcbs() {
     dryCtx.channelLeds.inPumps.push(led);
   }
 
-  // 2x Blue Miniature Relays for PVC Column & 10,000L Tank Ball Valves
+  // 2x Blue Miniature Relays for 15 mm Hydro Dump & 800 L Tactical Tank Ball Valves
   const relayGeo = new THREE.BoxGeometry(15, 19, 15);
   const vlvPvcRly = new THREE.Mesh(relayGeo, mats.relayBlue);
   vlvPvcRly.position.set(pcb2a.cx + 58, pcb2a.cy - 4, p2a.zTop + 7.5);
@@ -312,9 +313,9 @@ export function buildDryPcbs() {
   p2a.grp.add(makeTerminalBlock(pcb2aValveOut.x, pcb2aValveOut.y, p2a.zTop, 36, true, mats.termGreen, mats, 6));
 
   // =========================================================================
-  // 4. PCB 2B: Isolated Output Driver B (10x OUT Pumps + Air Pump)
+  // 4. PCB 2B: Isolated Output Driver B (10x OUT Pumps + Air Pump + Mains Air-Gap Valve)
   // =========================================================================
-  const p2b = makeDryPcbBase(pcb2b.cx, pcb2b.cy, pcb2b.w, pcb2b.h, mats.pcbEmerald, 'PCB 2B • DRIVER B (OUT + AIR)', '3× PC847 OPTO • 10 MOSFET + AIR RLY', '#34d399');
+  const p2b = makeDryPcbBase(pcb2b.cx, pcb2b.cy, pcb2b.w, pcb2b.h, mats.pcbEmerald, 'PCB 2B • DRIVER B (OUT + AIR/MAINS)', '12× PC817 THT OPTO • 10 MOSFET + 2 RLY', '#34d399');
   dryCtx.groups.pcbs.add(p2b.grp);
 
   const isoBar2b = new THREE.Mesh(new THREE.BoxGeometry(pcb2b.w - 10, 3.6, 0.5), mats.silkWhite);
@@ -326,10 +327,11 @@ export function buildDryPcbs() {
   const pcb2bI2c = new THREE.Vector3(pcb2b.cx - 58, pcb2b.cy + 36, p2b.zTop + 6);
   p2b.grp.add(makeTerminalBlock(pcb2bI2c.x, pcb2bI2c.y, p2b.zTop, 22, true, mats.termBlue, mats, 4));
 
-  // Straddling barrier: 3x PC847 DIP-16 Quad Optocouplers (12 channels)
-  [-42, 0, 42].forEach((dx) => {
-    p2b.grp.add(makeDipIc(pcb2b.cx + dx, barY, p2b.zTop, 20, 7.2, 4.2, 8, mats.optoIvory, mats, true));
-  });
+  // Straddling barrier: 12x hand-soldered PC817 DIP-4 Optocouplers
+  for (let k = 0; k < 12; k++) {
+    const ox = pcb2b.cx - 62 + k * 11.2;
+    p2b.grp.add(makeDipIc(ox, barY, p2b.zTop, 5.2, 6.8, 3.8, 2, mats.optoIvory, mats, true));
+  }
 
   // Below barrier (GND_PWR): 10x TO-220 MOSFETs + Flyback Diodes + Live LEDs
   for (let i = 0; i < 10; i++) {
@@ -348,13 +350,17 @@ export function buildDryPcbs() {
     dryCtx.channelLeds.outPumps.push(led);
   }
 
-  // Air Pump Driver Relay
+  // 2x Blue Miniature Relays: Air Pump + Upstream Mains Air-Gap NC Valve
   const airRly = new THREE.Mesh(relayGeo, mats.relayBlue);
-  airRly.position.set(pcb2b.cx + 58, pcb2b.cy - 12, p2b.zTop + 7.5);
+  airRly.position.set(pcb2b.cx + 58, pcb2b.cy - 4, p2b.zTop + 7.5);
   addEdges(airRly, 0x0c4a6e, 0.45);
-  p2b.grp.add(airRly);
-  const airLed = makeStatusLed(pcb2b.cx + 58, pcb2b.cy - 28, p2b.zTop, 0x10b981);
-  p2b.grp.add(airLed.mesh);
+  const mainsVlvRly = new THREE.Mesh(relayGeo, mats.relayBlue);
+  mainsVlvRly.position.set(pcb2b.cx + 58, pcb2b.cy - 28, p2b.zTop + 7.5);
+  addEdges(mainsVlvRly, 0x0c4a6e, 0.45);
+  p2b.grp.add(airRly, mainsVlvRly);
+  const airLed = makeStatusLed(pcb2b.cx + 46, pcb2b.cy - 4, p2b.zTop, 0x10b981);
+  const mainsLed = makeStatusLed(pcb2b.cx + 46, pcb2b.cy - 28, p2b.zTop, 0x38bdf8);
+  p2b.grp.add(airLed.mesh, mainsLed.mesh);
   dryCtx.channelLeds.airPump = airLed;
 
   // Bottom Terminals on PCB 2B
@@ -363,7 +369,7 @@ export function buildDryPcbs() {
   const pcb2bAirOut = new THREE.Vector3(pcb2b.cx + 54, pcb2b.cy - pcb2b.h / 2 + 9, p2b.zTop + 6);
   p2b.grp.add(makeTerminalBlock(pcb2bPwrIn.x, pcb2bPwrIn.y, p2b.zTop, 22, true, mats.termBlue, mats, 3));
   p2b.grp.add(makeTerminalBlock(pcb2bPumpOut.x, pcb2bPumpOut.y, p2b.zTop, 68, true, mats.termGreen, mats, 12));
-  p2b.grp.add(makeTerminalBlock(pcb2bAirOut.x, pcb2bAirOut.y, p2b.zTop, 24, true, mats.termGreen, mats, 3));
+  p2b.grp.add(makeTerminalBlock(pcb2bAirOut.x, pcb2bAirOut.y, p2b.zTop, 36, true, mats.termGreen, mats, 6));
 
   setShadowFlags(dryCtx.groups.pcbs, true, true);
 

@@ -82,7 +82,7 @@ export function createDryMaterials() {
 
     // Utility / Clay / Badges
     clayMat: new THREE.MeshStandardMaterial({ color: 0xd8dee9, roughness: 0.78, metalness: 0.05 }),
-    eldonBadge: new THREE.MeshBasicMaterial({ map: createBadgeTexture('ELECTRICALS • DRY CABINET', 'ELDON 500×400×210 • PC847 + I2C', '#facc15', '#fef08a') })
+    eldonBadge: new THREE.MeshBasicMaterial({ map: createBadgeTexture('ELECTRICALS • DRY CABINET', 'ELDON 500×400×210 • PC817 + HA/ESP32', '#facc15', '#fef08a') })
   };
 
   Object.values(m).forEach((mat) => {

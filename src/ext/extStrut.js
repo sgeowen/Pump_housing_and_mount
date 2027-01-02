@@ -310,7 +310,7 @@ export function buildBrickWallAndVerticals(grp, mats) {
   const strutCenterZ = EXT_M.wallFaceZ + EXT_M.strutD / 2; // -25.0 mm (open slot faces +Z)
   let anchorCount = 0;
 
-  // 2. Two Vertical 1,500 mm SS 316 P1000T Channels at ±320 mm (640 mm pitch, 219.5 mm clear of window jamb)
+  // 2. Two Vertical 1,350 mm SS 316 P1000T Channels (2.70 m total) at ±320 mm (640 mm pitch, 219.5 mm clear of window jamb)
   const halfPitch = EXT_M.vertPitchX / 2;
   const vH = EXT_M.vertLen;
   const vCenterY = EXT_M.vertBotY + vH / 2;

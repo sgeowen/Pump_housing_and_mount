@@ -33,7 +33,7 @@ export function buildDryIsoOverlay() {
   addZone(psuBay.cx, psuBay.cy, psuBay.w + 6, psuBay.h + 6, zOverlay, mats.pwrAmberZone);
   addZone(airBay.cx, airBay.cy, airBay.w + 6, airBay.h + 6, zOverlay, mats.pwrAmberZone);
 
-  // Glowing Isolation Barrier Lines across PC847 & Isolated DC-DC
+  // Glowing Isolation Barrier Lines across PC817 & Isolated DC-DC
   const lineMat = new THREE.LineDashedMaterial({
     color: 0xf8fafc,
     dashSize: 6,

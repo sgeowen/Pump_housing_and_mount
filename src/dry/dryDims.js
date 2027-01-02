@@ -76,18 +76,18 @@ export function buildDryDimensions() {
   addDryDim3D(grp, new THREE.Vector3(200, 0, 210), new THREE.Vector3(200, 500, 210), new THREE.Vector3(44, 0, 0), '500 mm H', 0xa78bfa, 10.5);
 
   // ESP32 PVC Pod & I2C Link
-  addDryTag(grp, new THREE.Vector3(podX, podBotY + podH + 40, podZ), 'ESP32 IN DN50 PVC (WIFI CLEAR)', '#06b6d4', 10.5);
+  addDryTag(grp, new THREE.Vector3(podX, podBotY + podH + 40, podZ), 'ESP32 IN DN50 PVC (HA + LOCAL TIMERS)', '#06b6d4', 10.2);
   addDryTag(grp, new THREE.Vector3(-226, 444, podZ + 12), 'I2C + 5V_ISO (~160 mm)', '#38bdf8', 9.2);
 
-  // Isolation Barrier Tag centered in open gap without covering PC847 chips
-  addDryTag(grp, new THREE.Vector3(0, 314, 52), 'GND_ISO (TOP) | PC847 BARRIER | GND_PWR (BOT)', '#f8fafc', 8.6);
+  // Isolation Barrier Tag centered in open gap without covering PC817 chips
+  addDryTag(grp, new THREE.Vector3(0, 314, 52), 'GND_ISO (TOP) | PC817 THT BARRIER | GND_PWR (BOT)', '#f8fafc', 8.4);
 
   // Bottom & Right External I/O Callouts
-  addDryTag(grp, new THREE.Vector3(glands.psuIn.x - 10, -124, glands.psuIn.z), '15V 6A PSU IN', '#f59e0b', 8.6);
+  addDryTag(grp, new THREE.Vector3(glands.psuIn.x - 10, -124, glands.psuIn.z), 'TAPO P110 → 15V 6A PSU', '#f59e0b', 8.4);
   addDryTag(grp, new THREE.Vector3(glands.wetSensUmb.x - 24, -104, glands.wetSensUmb.z), '23-CORE SENS UMB', '#94a3b8', 8.8);
   addDryTag(grp, new THREE.Vector3(glands.wetPumpUmb.x + 26, -138, glands.wetPumpUmb.z), '22-CORE PUMP UMB', '#38bdf8', 8.8);
-  addDryTag(grp, new THREE.Vector3(glands.tank10kValve.x + 52, -110, glands.tank10kValve.z), '10,000L TANK VALVE', '#60a5fa', 8.8);
+  addDryTag(grp, new THREE.Vector3(glands.tank10kValve.x + 56, -110, glands.tank10kValve.z), '800L TACTICAL VALVE (25mm)', '#60a5fa', 8.4);
   addDryTag(grp, new THREE.Vector3(270, 565, glands.airOutBarb.z), 'ANTI-SIPHON AIR LOOP > PVC TOP', '#34d399', 9.4);
-  addDryTag(grp, new THREE.Vector3(286, 442, glands.pvcSensors.z), 'PVC COL SENSORS', '#facc15', 8.8);
-  addDryTag(grp, new THREE.Vector3(282, 152, glands.pvcValve.z), 'PVC COL VALVE', '#60a5fa', 8.8);
+  addDryTag(grp, new THREE.Vector3(286, 442, glands.pvcSensors.z), 'PVC COL SENSORS + MAINS VLV', '#facc15', 8.4);
+  addDryTag(grp, new THREE.Vector3(282, 152, glands.pvcValve.z), '15mm HYDRO DUMP VALVE', '#60a5fa', 8.6);
 }

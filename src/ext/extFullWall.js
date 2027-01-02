@@ -873,14 +873,15 @@ export function buildFullWallEnvironment(grp, mats, brickTex, brickBumpTex) {
   grp.add(condShell);
   fwAddCyl(grp, 40.5, 40.5, 16, condX, 8, condZ, mats.ldpeBlack, 'y', 20);
   fwAddCyl(grp, 46.5, 46.5, 26, condX, 68, condZ, tapeMat, 'y', 24);
+  const hydroStripeMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.35 });
   [
-    { px: condX - 16, pz: condZ + 8, pipeH: 440 }, // Left riser: receives 25 mm PVC column outlet
-    { px: condX + 16, pz: condZ - 6, pipeH: 320 }  // Right riser: aligns at Y=320 with 25 mm tank valve line
-  ].forEach(({ px, pz, pipeH }) => {
-    fwAddCyl(grp, 12.5, 12.5, pipeH, px, pipeH / 2, pz, mats.ldpeBlack, 'y', 16);
+    { px: condX - 16, pz: condZ + 8, pipeH: 440, r: 7.5,  couplerR: 11.5, stripe: hydroStripeMat }, // Left 15 mm metric poly -> 1,000 L hydroponic reservoir
+    { px: condX + 16, pz: condZ - 6, pipeH: 320, r: 12.5, couplerR: 18.0, stripe: blueMdpeMat }     // Right 25 mm metric poly (10k tank -> 800 L tactical tank)
+  ].forEach(({ px, pz, pipeH, r, couplerR, stripe }) => {
+    fwAddCyl(grp, r, r, pipeH, px, pipeH / 2, pz, mats.ldpeBlack, 'y', 16);
     const stripeH = Math.max(40, pipeH - 110);
-    fwAddBox(grp, 3.5, stripeH, 1.6, px, 86 + stripeH / 2, pz + 12.1, blueMdpeMat, false);
-    fwAddCyl(grp, 18, 18, 34, px, pipeH, pz, mats.ldpeBlack, 'y', 16);
+    fwAddBox(grp, r > 10 ? 3.5 : 2.5, stripeH, 1.6, px, 86 + stripeH / 2, pz + r - 0.3, stripe, false);
+    fwAddCyl(grp, couplerR, couplerR, 30, px, pipeH, pz, mats.ldpeBlack, 'y', 16);
   });
 
   // =========================================================================
@@ -958,10 +959,10 @@ export function buildFullWallEnvironment(grp, mats, brickTex, brickBumpTex) {
       { pos: new THREE.Vector3(-3340, 974, wallZ + 80), offsetY: 620, label: 'HWS CONTROLLER', color: '#fb923c' },
       { pos: new THREE.Vector3(-1460, 1548, wallZ + 80), offsetY: 540, offsetX: -260, label: 'LOW WINDOW', color: '#94a3b8' },
       { pos: new THREE.Vector3(-1160, 4988, wallZ + 80), offsetY: 540, label: 'HIGH EAVE WINDOW', color: '#94a3b8' },
-      { pos: new THREE.Vector3(0, 3070, 180), offsetY: 640, label: 'PUMP MOUNT + GRILLSKÄR', color: '#facc15' },
-      { pos: new THREE.Vector3(-560, 40, condZ), offsetY: -460, label: 'Ø90 PVC CONDUIT', color: '#34d399' },
-      { pos: new THREE.Vector3(1360, 2610, wallZ + 80), offsetY: 980, offsetX: 320, label: 'GPO + MAINS TEE/PRV', color: '#fb923c' },
-      { pos: new THREE.Vector3(2240, 2180, tankZ), offsetY: 540, label: 'SLIMLINE WATER TANK (3.4×1.0m)', color: '#38bdf8' },
+      { pos: new THREE.Vector3(0, 3070, 180), offsetY: 640, label: 'PUMP MOUNT + GRILLSKÄR (2.7m STRUT)', color: '#facc15' },
+      { pos: new THREE.Vector3(-560, 40, condZ), offsetY: -460, label: 'Ø90 CONDUIT (15mm HYDRO + 25mm 800L)', color: '#34d399' },
+      { pos: new THREE.Vector3(1360, 2610, wallZ + 80), offsetY: 980, offsetX: 320, label: 'GPO + MAINS AIR-GAP BREAK', color: '#fb923c' },
+      { pos: new THREE.Vector3(2240, 2180, tankZ), offsetY: 540, label: '10,000L TANK (H=2,150mm)', color: '#38bdf8' },
       { pos: new THREE.Vector3(3020, 2670, wallZ + 80), offsetY: 960, offsetX: 200, label: 'EXHAUST VENT', color: '#cbd5e1' },
       { pos: new THREE.Vector3(4120, 1450, wallZ + 120), offsetY: 580, offsetX: 180, label: 'TANK OVERFLOW', color: '#34d399' },
       { pos: new THREE.Vector3(4790, 3550, wallZ + 80), offsetY: 720, label: 'DOWNPIPE #3', color: '#cbd5e1' },

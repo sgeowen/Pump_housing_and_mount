@@ -67,58 +67,58 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-09',
     childrenIds: [],
-    title: 'Inline EPT SZ Optical/Hall Barbed Water Flow Sensors (×10)',
-    subtitle: 'Compact barbed micro-flow pulse sensors staggered along the left UP wall riser with clear inspection domes, green PCBs & live flow LEDs',
+    title: 'Inline EPT SZ Optical/Hall Barbed Water Flow Sensors (×10, PP/PVDF on pH)',
+    subtitle: 'Compact barbed micro-flow pulse sensors staggered along the left UP wall riser with clear domes, LEDs & PP/PVDF wetted bodies on strong pH lines',
     domain: 'Wet Cabinet',
     category: 'Plumbing & Sensing',
     renderFile: 'l0_20.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     coreCadId: 'flowSensors',
     dxfKey: null,
-    qty: '10 pcs (1 per IN channel)',
+    qty: '10 pcs (PP/PVDF bodies on U9–U10 pH)',
     dims: 'Ø10.4 Body · 16.5 H (31 mm incl. barbs) · 3-pin JST',
-    material: 'POM/ABS Body · Clear Acrylic Dome · Green PCB · Emerald LED',
+    material: 'PP / PVDF Wetted Body (Zero POM/Brass on pH) · Clear Dome · Green PCB',
     datum: 'Left Wall X = -180 mm · Staggered Y = 126 / 164 mm · Z = 48..161',
-    unitCostAud: '~$45 AUD (set of 10)',
-    useCase: 'Provides real-time independent flow confirmation on every IN dosing line—instantly flagging an empty source bucket, airlocked intake, ruptured peristaltic squeeze tube, or failed pump motor within 2 seconds of motor energization instead of waiting for a long well-fill timeout.',
+    unitCostAud: '~$52 AUD (set of 10)',
+    useCase: 'Provides real-time independent flow confirmation on every IN dosing line—instantly flagging an empty source bucket, airlocked intake, ruptured squeeze tube, or failed pump motor within 2 seconds. Strong pH acid/KOH channels (U9–U10) strictly specify PP/PVDF/PSU wetted bodies (avoiding standard POM/acetal housings which hydrolyse in strong mineral acids).',
     specs: [
       ['Detection Method', 'Optical/Hall micro-impeller pulse train (~20–90 Hz @ 85 mL/min)'],
+      ['Wetted Body Spec', 'PP/PVDF/PSU chemical-grade housings on U9–U10 strong pH acid/KOH (zero POM/brass)'],
       ['Supply & Signal', '5V_ISO DC · 3-wire JST pigtail (Red +5V, Yellow Pulse, Black GND_ISO)'],
       ['Staggered Pitch', 'Alternating Y = 126 & 164 mm on 12.6 mm Z-pitch → 14+ mm air gap'],
-      ['Visual Telemetry', 'Built-in green LED pulses on every impeller rotation through clear dome'],
-      ['Identification', 'Color-coded unit collar ring matches U1–U10 palette']
+      ['Visual Telemetry', 'Built-in green LED pulses on every impeller rotation through clear dome']
     ],
     dfmNotes: [
       'Mount strictly vertically with flow direction arrow pointing UP along the left riser so entrained air bubbles purge upward cleanly rather than stalling the micro-impeller.',
-      'Route the 3-wire pigtails rearward along X = -195 mm into the dedicated center flow-sensor grommet (-148, 148) away from 24V pump power.'
+      'Order PP/PVDF-body flow sensor variants (or clip-on optical bubble sensors) for U9–U10 concentrated acid/KOH lines.'
     ],
     alternatives: [
       {
-        name: 'Inline EPT SZ Optical/Hall Barbed Micro-Flow Sensors (Baseline)',
+        name: 'Inline EPT SZ Optical/Hall Barbed Sensors (PP/PVDF on pH) (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$45 AUD for 10)',
-        scores: { cost: 9, reliability: 8, serviceability: 9, compactness: 10, durability: 8 },
+        costDelta: 'Baseline (~$52 AUD for 10)',
+        scores: { cost: 9, reliability: 9, serviceability: 9, compactness: 10, durability: 9 },
         pros: ['Tiny footprint fits 10 units cleanly on the left cabinet wall with 14+ mm clearance', 'Live pulsing green LEDs give instant visual confirmation with zero multimeter'],
-        cons: ['Miniature internal rotor can stall if unfiltered precipitate crystals enter line (use bucket intake mesh screens)'],
+        cons: ['Miniature internal rotor needs intake mesh screens on crystalline salt buckets'],
         verdict: 'Best price-to-telemetry ratio for micro-flow fault detection (85 mL/min range).'
       },
       {
-        name: 'Non-Invasive Clip-On Optical Bubble / Liquid-Presence Tube Sensors (×10)',
+        name: 'Non-Invasive Clip-On Optical Bubble / Liquid-Presence Tube Sensors (×2 on U9–U10 or ×10)',
         selected: false,
-        costDelta: '+$95 AUD (+211%)',
-        scores: { cost: 5, reliability: 9, serviceability: 10, compactness: 8, durability: 10 },
-        pros: ['Zero wetted parts, zero barb joints, zero clogging from salt crystals!'],
-        cons: ['Detects liquid presence (wet vs dry) rather than actual moving flow velocity; costs ~$14 each'],
-        verdict: 'Top upgrade for high-solids/slurry reagents that would foul a tiny impeller.'
+        costDelta: '+$28 AUD (pH pair) / +$95 AUD (all 10)',
+        scores: { cost: 6, reliability: 9, serviceability: 10, compactness: 8, durability: 10 },
+        pros: ['Zero wetted parts, zero barb joints, zero chemical attack even in 85% phosphoric acid!'],
+        cons: ['Detects liquid presence (wet vs dry) rather than moving pulse rate'],
+        verdict: 'Prime drop-in alternative specifically for U9–U10 concentrated pH channels.'
       },
       {
-        name: 'Pump Motor Current-Sense Telemetry (INA219/ACS712 — Zero Flow Hardware)',
+        name: 'Pump Motor Current-Sense Telemetry (Zero Flow Hardware)',
         selected: false,
-        costDelta: '-$35 AUD (-78%)',
+        costDelta: '-$35 AUD',
         scores: { cost: 10, reliability: 5, serviceability: 9, compactness: 10, durability: 9 },
         pros: ['Zero wetted sensors, zero extra wires into wet cabinet'],
-        cons: ['Peristaltic motor current barely changes between pumping water vs pumping air (roller friction dominates ~85% of torque!)'],
-        verdict: 'Cannot reliably distinguish an empty bucket from a normal dose; real inline fluid sensing is required.'
+        cons: ['Peristaltic motor current barely changes between pumping liquid vs air'],
+        verdict: 'Rejected — real inline fluid confirmation is required.'
       }
     ]
   },
@@ -127,58 +127,58 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-09',
     childrenIds: [],
-    title: '3×5 mm Silicone Tubing Loops, 4 mm Barbed Fittings & Anti-Kink Springs',
-    subtitle: '~10.4 m translucent soft silicone 3×5 mm fluid loops with stepped 90° elbows, inline break joiners & 20× stainless bend-guard springs',
+    title: 'Hybrid Tubing Loops (3×5 Silicone U1–U8 + Norprene/Viton U9–U10 pH) & PP Barbs',
+    subtitle: '~8.3 m silicone (U1–U8) + ~2.1 m Norprene/Santoprene/Viton acid tubing (U9–U10 pH) with virgin PP/PVDF elbows & 20× SS anti-kink springs',
     domain: 'Wet Cabinet',
     category: 'Plumbing & Sensing',
     renderFile: 'l0_21.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     coreCadId: 'tubing',
     dxfKey: null,
-    qty: '~10.4 m + ~40 elbows + 20 joiners + 20 springs',
-    dims: '3.0 mm ID × 5.0 mm OD (1.0 mm wall) · Alt: 4×2.5 mm PU',
-    material: 'Platinum-Cured Silicone · White Acetal/PP · 304SS Spring Steel',
+    qty: '~10.4 m hybrid tubing + PP/PVDF fittings + 20 springs',
+    dims: '3.0 mm ID × 5.0 mm OD (1.0 mm wall)',
+    material: 'Platinum Silicone (U1–U8) · Norprene/Santoprene/Viton (U9–U10 pH) · PP/PVDF · External 304SS Springs',
     datum: 'All 20 internal loops (Up L / Down R arch, 0 clashes)',
-    unitCostAud: '~$27 AUD (complete tube + fittings pack)',
-    useCase: 'Forms all 20 continuous fluid pathways linking bulkhead barbs → EPT flow sensors → IN pumps → well tees → OUT pumps → exit bulkhead barbs. Soft 3×5 mm silicone stretches tightly over 4 mm barbs for self-sealing grip, while stainless anti-kink spring guards reinforce every tight bend radius near the dual-barb tees.',
+    unitCostAud: '~$44 AUD (incl. acid-safe Norprene/Viton & PP kit)',
+    useCase: 'Forms all 20 continuous fluid pathways linking bulkhead barbs → EPT flow sensors → IN pumps → well tees → OUT pumps → exit bulkhead barbs. Channels U1–U8 use translucent 3×5 mm platinum silicone for standard hydroponic A/B mineral salts, while strong pH Down (phosphoric/nitric/sulfuric acid) and pH Up (KOH) channels U9–U10 strictly run acid/alkali-resistant Norprene / Santoprene / Viton tubing with virgin PP/PVDF elbows and joiners (zero brass, mild steel, or POM/acetal). External non-wetted 304SS helical spring guards reinforce tight bend radii.',
     specs: [
-      ['Primary Tubing', '3.0 mm ID × 5.0 mm OD platinum-cured translucent silicone'],
-      ['Computed Cut Length', '~9.0 m net + 15% waste allowance ≈ 10.4 m (live in BOM)'],
-      ['Minimum Bend Guard', '20× 304SS helical anti-kink spring coils + pinch clamps at tees'],
-      ['Service Break-Points', '20× 4 mm straight double-barb inline joiners on L/R risers'],
+      ['U1–U8 Mineral Tubing', '3.0 mm ID × 5.0 mm OD platinum-cured translucent silicone (~8.3 m)'],
+      ['U9–U10 Strong pH Tubing', '3.0×5.0 mm Norprene / Santoprene / Viton elastomer (~2.1 m + spares)'],
+      ['Wetted Barbs & Elbows', 'Virgin PP / PVDF 4 mm stepped elbows & break joiners (zero POM/brass)'],
+      ['External Bend Guard', '20× external non-wetted 304SS helical anti-kink springs at tees'],
       ['Pressure Drop', 'Negligible (<2.5 kPa @ 85 mL/min per 1D Darcy-Weisbach solver)']
     ],
     dfmNotes: [
-      'Slip stainless anti-kink coil springs onto the tubing BEFORE pushing cuffs onto the 32° well tees — impossible to retrofit after seating!',
-      'Install straight inline break joiners at uniform Y = 146 mm on the right DOWN risers so the pump deck or PVC stack detaches independently.'
+      'Slip external stainless anti-kink coil springs onto the tubing BEFORE pushing cuffs onto the 32° PP/PVDF well tees.',
+      'Color-tag U9 (pH Down Acid) and U10 (pH Up KOH) clearly so translucent silicone is NEVER accidentally fitted onto an aggressive pH channel during maintenance.'
     ],
     alternatives: [
       {
-        name: '3×5 mm Platinum Silicone + Acetal 4 mm Barbs + SS Anti-Kink Springs (Baseline)',
+        name: 'Hybrid Silicone (U1–U8) + Norprene/Santoprene/Viton (U9–U10 pH) + All-PP/PVDF Barbs (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$27 AUD)',
-        scores: { cost: 10, reliability: 9, serviceability: 9, compactness: 9, durability: 8 },
-        pros: ['Ultra-flexible routing with minimal side torque on plastic pump & sensor barbs', 'Translucent wall lets you visually spot trapped air bubbles immediately'],
-        cons: ['Can kink around tight corners without the stainless spring guards; slightly permeable to O2/CO2 over weeks'],
-        verdict: 'Best gentle, self-sealing, forgiving tubing for Kamoer barbed pumps.'
+        costDelta: 'Baseline (~$44 AUD)',
+        scores: { cost: 9, reliability: 10, serviceability: 10, compactness: 9, durability: 10 },
+        pros: ['Full strong-acid & KOH chemical survival on U9–U10 with zero POM/brass failure points (Goal 6)', 'Translucent silicone on U1–U8 keeps visual bubble tracing effortless on mineral salts'],
+        cons: ['Opaque amber/black Norprene on U9–U10 hides bubbles inside the hose itself (EPT sensor confirms flow)'],
+        verdict: 'Locked baseline — zero-mess reliability and complete chemical compatibility.'
       },
       {
-        name: '4 mm OD × 2.5 mm ID Semi-Rigid Polyurethane (PU) Pneumatic Tubing',
+        name: 'All-10 Channels Upgraded to Norprene / Santoprene Elastomer + PP/PVDF',
         selected: false,
-        costDelta: '+$8 AUD (+30%)',
-        scores: { cost: 9, reliability: 8, serviceability: 9, compactness: 10, durability: 7 },
-        pros: ['20% slimmer OD (4 mm vs 5 mm) increases tube-to-tube air clearance automatically', 'Naturally kink-resistant without coil springs; already toggleable in core-cad.html'],
-        cons: ['Very hard to stretch over 4 mm stepped barbs without warming ends; transmits stiffer spring force onto pump stubs'],
-        verdict: 'Great alternative if paired with all-plastic push-to-connect fittings.'
+        costDelta: '+$38 AUD',
+        scores: { cost: 8, reliability: 10, serviceability: 10, compactness: 9, durability: 10 },
+        pros: ['Zero chance of mixing up tubing types during a future swap; zero gas permeability across all 10 channels'],
+        cons: ['Opaque walls across all 10 lines'],
+        verdict: 'Strong reliability upgrade if uniform single-SKU spare tubing is preferred.'
       },
       {
-        name: 'FEP / PTFE Fluoropolymer Tubing (4×2 mm) w/ Flanged Compression Nuts',
+        name: 'FEP / PTFE Fluoropolymer Tubing (4×2 mm) w/ Flanged PVDF Compression Nuts',
         selected: false,
-        costDelta: '+$145 AUD (+537%)',
+        costDelta: '+$145 AUD',
         scores: { cost: 4, reliability: 10, serviceability: 7, compactness: 9, durability: 10 },
-        pros: ['100% chemically impervious to concentrated sulfuric/nitric/HCl acids, bleach, and solvents forever', 'Zero gas permeability or discoloration'],
-        cons: ['Too stiff for tight 30 mm internal cabinet sweeps; does NOT grip standard push-on barbs (needs expensive PEEK/PVDF ferrules)'],
-        verdict: 'Necessary only for concentrated aggressive laboratory solvents or strong oxidizers.'
+        pros: ['100% chemically impervious to fuming mineral acids and solvents forever'],
+        cons: ['Too stiff for tight 30 mm internal cabinet sweeps; does NOT grip push-on barbs (needs PVDF compression ferrules)'],
+        verdict: 'Reserve for lab solvents; Norprene/Viton grips 4 mm PP/PVDF barbs cleanly without rigid ferrules.'
       }
     ]
   },
@@ -448,47 +448,47 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-12',
     childrenIds: [],
-    title: 'PCB 2A/2B Isolated Output Drivers & 10-Dogbone 8-Ch Relay Controller',
-    subtitle: 'PC847 quad optocouplers straddling an unbroken galvanic moat driving 20× TO-220 MOSFETs & 8× HK4100F 720Ω relays via TD62083AP',
+    title: 'PCB 2A/2B Hand-Soldered PC817 Drivers & 10-Dogbone Relay Controller',
+    subtitle: '24× hand-soldered DIP-4 PC817 optocouplers straddling an unbroken galvanic moat driving 20× TO-220 MOSFETs & 4× relays (Hydro, 800 L, Mains Air-Gap, Air)',
     domain: 'Dry Cabinet',
     category: 'Power & Control',
     renderFile: 'l0_27.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     dxfKey: null,
-    qty: '2 driver PCBs (2A/2B) + 10-DB relay module',
+    qty: '2 THT driver PCBs (2A/2B) + 10-DB relay module',
     dims: 'PCB 2A/2B: 160×125 · 10-DB Perfboard: 76.2×109.2 mm (30×43 holes)',
-    material: 'FR-4 · 7× PC847 · TD62083AP · 20× MOSFET · 8× HK4100F · 5.08 mm Terms',
+    material: 'FR-4 · 24× DIP-4 PC817 · 20× TO-220 MOSFET · 4–8× HK4100F Relays · 5.08 mm Terms',
     datum: 'Dry Mid Bay: cx = ±88, cy = 242, Z = 29 mm',
-    unitCostAud: '~$78 AUD',
-    useCase: 'Switches all 20 high-inductance 24V peristaltic pumps, 2 motorized ball valves, and 1 diaphragm air pump across a true zero-copper-crossing optical isolation moat. The 10-dogbone relay revision condenses the 8-channel dual-rail (24V/12V) relay board 33% narrower (15→10 dogbones) while using series 5 mm LEDs (~2V drop) + TD62083AP Vce(sat) (~1V) to regulate the 15V bus cleanly to 12.0V across each 720 Ω HK4100F coil.',
+    unitCostAud: '~$84 AUD',
+    useCase: 'Designed explicitly for hand-soldered through-hole assembly and 5-minute soldering-iron repair. Switches all 20 brushed 24V peristaltic pumps plus 4 relays (15 mm hydro dump NC valve, 800 L tactical tank NC valve, upstream potable mains air-gap NC valve, and diaphragm air pump) across a true zero-copper-crossing optical isolation moat using individual DIP-4 PC817 optocouplers, TO-220 MOSFETs, 1N4007/1N5822 flybacks, and 5.08 mm screw terminals.',
     specs: [
-      ['Galvanic Moat', 'Unbroken copper break Col 8 | Col 9 (zero shared LOGIC/PWR GND)'],
-      ['Optocouplers', 'PC847 DIP-16 quad optos (~6–9 mA drive, saturates even at 50% CTR)'],
-      ['Relay Driver & Coils', 'TD62083AP DIP-18 (int. 2.7 kΩ + clamp) → 8× HK4100F-DC12V-SHG (720 Ω)'],
-      ['Pump MOSFET Stage', '20× TO-220 logic-level N-MOSFETs + 1N5819 / 1N4007 external flybacks'],
-      ['Compactness Win', '10-dogbone (30×43 holes) saves 33% board width vs 15-dogbone rev'],
-      ['Load Terminals', '5.08 mm screw terminals reinforced w/ 20–22 AWG wire for 2.5–3A']
+      ['Galvanic Moat', 'Unbroken copper break between GND_ISO and GND_PWR (zero shared GND)'],
+      ['Optocouplers', '24× hand-soldered DIP-4 PC817 through-hole optos (~6–9 mA drive)'],
+      ['4 Dedicated Relays', '15 mm Hydro Dump NC · 800 L Tactical NC · Upstream Mains Air-Gap NC · Air Pump'],
+      ['Pump MOSFET Stage', '20× TO-220 logic-level N-MOSFETs + through-hole 1N5819 / 1N4007 flybacks'],
+      ['10-Dogbone Relay Rev', '30×43 holes (76×109 mm) · TD62083AP DIP-18 + 720 Ω HK4100F coils'],
+      ['Load Terminals', '5.08 mm through-hole screw terminals reinforced for 2.5–3 A loads']
     ],
     dfmNotes: [
-      'Pre-solder check #1: Measure every HK4100F coil — MUST be ~720 Ω (0.2W sensitive H-coil, ~16.7 mA); never wire a 20 mA series LED with a 400 Ω (30 mA) batch!',
-      'Mount external 1N4007/1N5822 flyback diodes directly across every inductive pump/solenoid.'
+      'Individual DIP-4 PC817 optocouplers cost cents and desolder/replace effortlessly with a basic hand iron if a field fault ever stresses one channel.',
+      'Pre-solder check: Measure every HK4100F coil — MUST be ~720 Ω (0.2W sensitive H-coil, ~16.7 mA) when using series 5 mm dropper LEDs.'
     ],
     alternatives: [
       {
-        name: 'PC847 Opto-Isolated TO-220 MOSFETs + 10-Dogbone HK4100F Relay Board (Baseline)',
+        name: 'Hand-Soldered DIP-4 PC817 Optos + TO-220 MOSFETs + 4–8× HK4100F Relays (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$78 AUD)',
-        scores: { cost: 9, reliability: 9, serviceability: 9, compactness: 9, durability: 9 },
-        pros: ['True physical air/copper isolation moat eliminates ESP32 inductive crashes', 'MOSFETs give silent zero-wear pump switching; relays handle AC/reversing ball valves'],
-        cons: ['Requires verifying 720 Ω relay batch and soldering 3 underside JST-XH harnesses'],
-        verdict: 'Bulletproof engineering tailored precisely to mixed 24V pump + 12V valve loads.'
+        costDelta: 'Baseline (~$84 AUD)',
+        scores: { cost: 9, reliability: 10, serviceability: 10, compactness: 9, durability: 9 },
+        pros: ['100% hand-solderable & repairable at home with zero SMD hot-air gear (Goal 14)', 'True physical air/copper moat eliminates ESP32 inductive crashes', 'MOSFETs give silent zero-wear pump switching; relays drive fail-closed NC valves & air pump'],
+        cons: ['Slightly more solder joints than factory-assembled SMT modules'],
+        verdict: 'Locked baseline — bulletproof isolation and effortless DIY repairability.'
       },
       {
         name: 'All-Relay 24-Channel Mechanical Switching (No MOSFETs)',
         selected: false,
-        costDelta: '+$25 AUD (+32%)',
+        costDelta: '+$25 AUD',
         scores: { cost: 8, reliability: 7, serviceability: 8, compactness: 6, durability: 6 },
-        pros: ['Uniform switching topology for every channel; allows easy polarity reversal'],
+        pros: ['Uniform switching topology for every channel'],
         cons: ['24 mechanical relays click noisily, draw ~400 mA extra coil current, wear contacts under inductive arcing, and lose PWM speed trimming'],
         verdict: 'MOSFETs beat mechanical relays hands-down for unidirectional 24V DC pumps.'
       }
@@ -500,46 +500,46 @@ export const L0_COMPONENTS_B = [
     parentId: 'L1-12',
     childrenIds: [],
     title: 'PCB 3: Sensor Input & I2C Expander Hub (2× MCP23017 + RC Debounce)',
-    subtitle: '156×115 mm GND_ISO logic board expanding ESP32 I2C into 32 hardware-debounced digital inputs for all floats, flow sensors & column pucks',
+    subtitle: '156×115 mm hand-soldered GND_ISO logic board expanding ESP32 I2C into 32 RC-debounced digital inputs for floats, flow sensors & column pucks',
     domain: 'Dry Cabinet',
     category: 'Power & Control',
     renderFile: 'l0_28.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     dxfKey: null,
-    qty: '1 custom PCB (2× MCP23017)',
+    qty: '1 custom THT PCB (2× MCP23017)',
     dims: '156 W × 115 H × 24 D mm · M3×12 brass standoffs',
-    material: '1.6 mm FR-4 · 2× MCP23017-E/SP (DIP-28 Sockets) · RC Arrays · 5.08 mm Terms',
+    material: '1.6 mm FR-4 · 2× MCP23017-E/SP (DIP-28 Sockets) · THT RC Arrays · 5.08 mm Terms',
     datum: 'Dry Backplate Upper-Left: cx = -90, cy = 412, Z = 29 mm',
     unitCostAud: '~$32 AUD',
-    useCase: 'Lives strictly on the clean `GND_ISO` side right beside the external ESP32 PVC pod’s M12 I2C entry gland—reading all 10 M10 reed floats, 10 EPT flow sensors, and 3 DN150 mixing-column capacitive sensors via hardware RC low-pass debounce filters and interrupt-on-change (INTA/INTB) lines so the ESP32 never misses a float trip or flow edge.',
+    useCase: 'Lives strictly on the clean `GND_ISO` side right beside the external ESP32 PVC pod’s M12 I2C entry gland—reading all 10 M10 reed floats, 10 EPT flow sensors, and 3 DN150 mixing-column capacitive sensors via hand-soldered through-hole RC low-pass debounce filters and interrupt-on-change (INTA/INTB) lines so the ESP32 local safety loop never misses a float trip or flow pulse.',
     specs: [
       ['Expanders', '2× Microchip MCP23017-E/SP (DIP-28 in turned-pin sockets, 32 I/O)'],
       ['Bus Interface', '400 kHz I2C (SDA, SCL, INTA/INTB, 5V_ISO/3.3V, GND_ISO)'],
-      ['Hardware Filtering', 'Per-channel 10 kΩ / 100 nF RC debounce filters rejecting EMI chatter'],
-      ['Address Strapping', 'Hardware A0–A2 solder/jumper pins (0x20, 0x21; PCB 2A/2B use 0x22, 0x23)'],
-      ['Protection', 'Series 1 kΩ + Schottky ESD clamping on every long wet-box sensor wire']
+      ['Hardware Filtering', 'Through-hole 10 kΩ / 100 nF RC debounce filters rejecting EMI chatter'],
+      ['Address Strapping', 'Hardware A0–A2 jumper pins (0x20, 0x21; PCB 2A/2B use 0x22, 0x23)'],
+      ['Protection', 'Series 1 kΩ + Schottky ESD clamping on every wet-box sensor wire']
     ],
     dfmNotes: [
-      'Always use DIP-28 sockets for MCP23017 ICs — if an external lightning transient or accidental short fries a GPIO bank, swap the $3 chip in 15 seconds.'
+      'Always use DIP-28 sockets for MCP23017 ICs — if a lightning surge or wiring short fries a GPIO bank, swap the $3 chip in 15 seconds.'
     ],
     alternatives: [
       {
-        name: 'PCB 3 Dual MCP23017-E/SP I2C Hub w/ Hardware RC Debounce (Baseline)',
+        name: 'PCB 3 Socketed Dual MCP23017-E/SP I2C Hub w/ Through-Hole RC Debounce (Baseline)',
         selected: true,
         costDelta: 'Baseline (~$32 AUD)',
         scores: { cost: 10, reliability: 9, serviceability: 10, compactness: 9, durability: 9 },
-        pros: ['Native ESPHome / Arduino / Home Assistant first-class MCP23017 driver support', 'Interrupt-on-change flags let ESP32 stay responsive without tight polling'],
+        pros: ['Native ESPHome / Arduino / Home Assistant first-class MCP23017 support', '100% through-hole DIP repairable in seconds'],
         cons: ['I2C bus requires keeping ESP32 pod wire short (<300 mm) and shielded'],
         verdict: 'Cleanest, most maintainable high-pin-count I/O architecture for ESP32.'
       },
       {
         name: 'Dedicated Local RP2040 / STM32 Sensor Coprocessor Over Isolated RS-485',
         selected: false,
-        costDelta: '+$28 AUD (+88%)',
+        costDelta: '+$28 AUD',
         scores: { cost: 8, reliability: 10, serviceability: 6, compactness: 9, durability: 9 },
-        pros: ['Counts high-frequency EPT flow pulses locally in hardware PIO with zero I2C overhead', 'Immune to long-cable I2C lockups'],
-        cons: ['Requires maintaining a second firmware codebase & custom Modbus/UART protocol'],
-        verdict: 'Valuable upgrade ONLY if running all 10 flow sensors simultaneously at high pulse rates.'
+        pros: ['Counts high-frequency EPT flow pulses locally in hardware PIO with zero I2C overhead'],
+        cons: ['Requires maintaining a second firmware codebase & custom UART protocol'],
+        verdict: 'Only needed if running all 10 flow sensors simultaneously at high pulse rates.'
       }
     ]
   },
@@ -548,8 +548,8 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-13',
     childrenIds: [],
-    title: 'External DN50 PVC ESP32-WROOM-32 Wi-Fi Pod',
-    subtitle: 'Ø60×185 mm UV-stabilized white DN50 PVC screw-cap enclosure housing the ESP32-WROOM-32 outside the steel Faraday box',
+    title: 'External DN50 PVC ESP32-WROOM-32 Local-Timer & Safety Pod',
+    subtitle: 'Ø60×185 mm UV-stabilized DN50 PVC screw-cap pod housing the ESP32 owning fine local timers, local sensors & max-runtime safety cutoffs',
     domain: 'Dry Cabinet',
     category: 'Power & Control',
     renderFile: 'l0_29.webp',
@@ -560,35 +560,35 @@ export const L0_COMPONENTS_B = [
     material: 'UV-Stabilized DN50 PVC · Screw Cleanout Cap · M12 Gland · ESP32 DevKit',
     datum: 'Left of Dry Box: X = -265, Y = 295..480, Z = 55 mm (+125 mm door clear)',
     unitCostAud: '~$28 AUD',
-    useCase: 'Solves the steel ELDON Faraday-cage RF blackout problem cleanly and cheaply: places the ESP32-WROOM-32 microcontroller inside a vertical rainproof DN50 PVC cleanout pipe clamped just outside the left dry-box wall, preserving full Wi-Fi RSSI (-55 dBm vs unusable -92 dBm inside steel) while offering twist-cap access to the USB port.',
+    useCase: 'Solves the steel ELDON Faraday-cage RF blackout problem AND anchors the local half of the HA ↔ ESP32 orchestration split: Home Assistant owns schedules, recipes, remote UI, and Tapo P110 AC power switching, while this ESP32 owns deterministic fine local timers, real-time float/flow/column sensor polling, local max-runtime / max-dose safety interlocks (surviving Wi-Fi dropouts safely), and status reporting back to HA.',
     specs: [
+      ['Firmware Role', 'Fine local timers, local float/flow/column reads, max-runtime watchdogs & HA telemetry'],
       ['Pipe Body', 'DN50 UV-stabilized PVC (Ø60 OD / Ø53 ID × 185 mm) + threaded cap'],
-      ['MCU', 'ESP32-WROOM-32 DevKit (Wi-Fi / BLE / ESPHome / MQTT)'],
       ['Door Sweep Margin', '+125 mm clear behind fully opened 135° left-hinged door'],
       ['Link Cable', 'Short 5-wire shielded I2C + 5V_ISO via M12 IP66 gland at Y=412 mm'],
       ['Condensation Drain', 'Tiny Ø2 mm downward weep hole at bottom cap prevents moisture trap']
     ],
     dfmNotes: [
-      'Orient the ESP32’s onboard PCB trace antenna pointing UP into the upper air space beneath the plastic screw cap, furthest from the stainless pipe clamps.'
+      'Orient the ESP32 onboard PCB trace antenna pointing UP into the upper air space beneath the plastic screw cap, furthest from the stainless pipe clamps.'
     ],
     alternatives: [
       {
-        name: 'External DN50 PVC Screw-Cap RF Pod w/ Standard ESP32 DevKit (Baseline)',
+        name: 'External DN50 PVC Screw-Cap RF Pod w/ Local-Watchdog ESP32 (Baseline)',
         selected: true,
         costDelta: 'Baseline (~$28 AUD)',
-        scores: { cost: 10, reliability: 9, serviceability: 10, compactness: 8, durability: 9 },
-        pros: ['Zero RF coax loss, zero U.FL connector fragility, 10-second twist-cap USB access', 'Costs ~$12 in Bunnings PVC fittings'],
+        scores: { cost: 10, reliability: 10, serviceability: 10, compactness: 8, durability: 9 },
+        pros: ['Zero RF coax loss, 10-second twist-cap USB access, deterministic local safety cutoffs even if Wi-Fi drops', 'Costs ~$12 in off-the-shelf PVC fittings'],
         cons: ['Protrudes 85 mm off left wall of upper dry box'],
-        verdict: 'Genius practical Australian outdoor IoT enclosure.'
+        verdict: 'Locked baseline — robust local safety ownership with unattenuated Home Assistant Wi-Fi.'
       },
       {
         name: 'Internal ESP32-WROOM-32UE + IP67 Bulkhead SMA External Antenna',
         selected: false,
-        costDelta: '+$24 AUD (+86%)',
+        costDelta: '+$24 AUD',
         scores: { cost: 8, reliability: 8, serviceability: 7, compactness: 10, durability: 8 },
-        pros: ['Keeps all electronics inside the yellow cabinet with only a slim black rubber duck antenna outside'],
+        pros: ['Keeps all electronics inside the yellow cabinet with only a slim black whip outside'],
         cons: ['Tiny IPEX/U.FL coax pigtail snaps easily during servicing; slower USB reflashing'],
-        verdict: 'Choose if a completely flush cabinet side profile is essential.'
+        verdict: 'Choose only if a completely flush cabinet side profile is essential.'
       }
     ]
   },
@@ -597,47 +597,48 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-14',
     childrenIds: [],
-    title: 'Microsoft Surface Dock Gen 1 PSU (Model 1749, 15V 6A 90W) & Wire Ducts',
-    subtitle: 'High-efficiency ELV 15V DC 6A (90W) laptop-grade power brick in stainless clamping cradle + 2× 336×25×30 mm slotted PVC wiring ducts',
+    title: 'Tapo P110 Smart Plug (HA Cutoff) → Surface 15V 6A PSU & Wire Ducts',
+    subtitle: 'Home Assistant-switched Tapo P110 (IP55 box) providing hard 240V AC fail-closed cutoff + wattage telemetry ahead of 15V 6A Surface PSU & 2× wire ducts',
     domain: 'Dry Cabinet',
     category: 'Power & Control',
     renderFile: 'l0_30.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     dxfKey: null,
-    qty: '1 PSU + 1 cradle + 2× wire ducts',
-    dims: 'PSU: 130×70×30 mm · Ducts: 2× 336×25×30 mm',
-    material: 'UL94-V0 PC/ABS Brick · 304SS Cradle · Rigid Grey PVC Slotted Ducts',
-    datum: 'Dry Lower-Left Bay: (-90, 80) · Ducts Y = 157 & 330 mm',
-    unitCostAud: '~$47 AUD',
-    useCase: 'Provides a rock-solid, low-ripple, double-insulated 90W 15V DC Extra-Low-Voltage (ELV) feed—meaning zero hazardous 240V AC mains wiring enters the outdoor damp-adjacent enclosure—paired with two horizontal 336 mm slotted PVC wire ducts that separate logic signals (upper duct) cleanly from high-current pump buses (lower duct).',
+    qty: '1 Tapo P110 (owned) + IP55 box + 1 PSU + 2× ducts',
+    dims: 'PSU: 130×70×30 mm · Tapo P110 in IP55 Box · Ducts: 2× 336×25×30 mm',
+    material: 'Tapo P110 · IP55 PC Box · UL94-V0 Brick · 304SS Cradle · Rigid PVC Ducts',
+    datum: 'Tapo Upstream AC → Dry Lower-Left Bay: (-90, 80) · Ducts Y = 157 & 330 mm',
+    unitCostAud: '~$72 AUD (Tapo P110 owned)',
+    useCase: 'Pairs the already-purchased Tapo P110 smart plug (orchestrated by Home Assistant inside an IP55 weatherproof housing) strictly UPSTREAM of the double-insulated 90W 15V DC Surface Dock PSU—providing an independent hardware fail-closed 240V AC kill switch and live power-consumption watchdog while ensuring ONLY safe 15V Extra-Low-Voltage (ELV) enters the outdoor ELDON cabinet.',
     specs: [
-      ['PSU Rating', '15.0V DC @ 6.0A continuous (90W, Microsoft Model 1749)'],
-      ['Entry Protection', '5A–6A inline ATO blade fuse immediately after 7.4×5.0 mm input'],
+      ['HA AC Cutoff', 'Tapo P110 smart plug (IP55 box) — hard 240V AC master kill + live W/A telemetry'],
+      ['ELV PSU Rating', '15.0V DC @ 6.0A continuous (90W, Microsoft Model 1749) + 5A–6A ATO fuse'],
       ['Power Budget', 'Logic 3.5W + Air 6W + 1 Valve 4.5W + up to 10 Pumps @ 5.5W = ~69W (<90W)'],
-      ['Mounting Flexibility', 'Dual mode: internal SS cradle OR kept indoors feeding pure 15V DC outdoors'],
+      ['Fail-Closed Behavior', 'HA cuts Tapo P110 on fault/schedule end → NC valves auto-return closed & pumps halt'],
       ['Wiring Ducts', 'Upper (Y=330) separates PCB 1/3 logic; Lower (Y=157) routes 24V outputs']
     ],
     dfmNotes: [
-      'Always verify barrel polarity with a multimeter before wiring the 5A–6A inline fuse; stagger pump starts 250–500 ms so 6A overcurrent protection never latches.'
+      'Configure Tapo P110 power-on state to OFF after utility grid outage so a midnight power blink never leaves valves/pumps energized unattended.',
+      'Verify 15V barrel polarity with a multimeter before wiring the 5A–6A inline ATO fuse; stagger pump starts 250–500 ms.'
     ],
     alternatives: [
       {
-        name: 'Surface Dock 1749 (15V 6A 90W) ELV Brick + 2× Slotted PVC Ducts (Baseline)',
+        name: 'Home Assistant + Tapo P110 (IP55 Box) → Surface 15V 6A ELV Brick + 2× Wire Ducts (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$47 AUD)',
-        scores: { cost: 10, reliability: 9, serviceability: 9, compactness: 9, durability: 9 },
-        pros: ['Double-insulated medical/laptop EMC quality for $25–$35 secondhand', 'Keeps outdoor cabinet 100% ELV (≤24V DC, zero mains shock hazard)'],
-        cons: ['90W ceiling requires sequencing pumps rather than firing all 20 at once'],
-        verdict: 'Unbeatable safety, efficiency, and value for outdoor DIY automation.'
+        costDelta: 'Baseline (Tapo Owned)',
+        scores: { cost: 10, reliability: 10, serviceability: 10, compactness: 9, durability: 9 },
+        pros: ['Independent hardware 240V AC kill-switch + real-time watt anomaly detection via HA (Goal 8 & 13)', 'Keeps outdoor ELDON cabinets 100% ELV (≤24V DC, zero mains shock hazard)'],
+        cons: ['90W PSU ceiling requires sequencing pumps rather than firing all 20 at once'],
+        verdict: 'Locked baseline — dual-layer safety combining HA master AC cutoff with safe ELV outdoor wiring.'
       },
       {
-        name: 'IP67 MeanWell HLG-120H-24A Waterproof Brick (24V 5A 120W)',
+        name: 'IP67 MeanWell HLG-120H-24A Waterproof Brick (24V 5A 120W) Behind Tapo P110',
         selected: false,
-        costDelta: '+$65 AUD (+138%)',
+        costDelta: '+$65 AUD',
         scores: { cost: 6, reliability: 10, serviceability: 9, compactness: 8, durability: 10 },
         pros: ['7-year industrial outdoor warranty, native 24V eliminates boost converter completely'],
         cons: ['Higher cost and requires waterproof 240V AC input plug/conduit'],
-        verdict: 'Best commercial-grade outdoor PSU if building without an existing Surface brick.'
+        verdict: 'Strong future upgrade if replacing the Surface 15V brick later.'
       }
     ]
   },
@@ -696,47 +697,47 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-15',
     childrenIds: [],
-    title: 'SS316 41×41 mm Slotted Unistrut Channel (P1000T, 2× 1.50 m = 3.00 m)',
-    subtitle: 'Marine 316 stainless C-channel with 22 mm front slot, 7 mm inward lips, oblong rear slots, M10 masonry anchors & zebra channel nuts',
+    title: 'Purchased SS316 41×41 mm Slotted Unistrut (2× 1.35 m = 2.70 m)',
+    subtitle: 'Marine 316 stainless C-channel cut strictly in half from already-purchased 2.70 m stock (Y = 1,030..2,380 mm), 12× mid-brick M10 anchors & zebra nuts',
     domain: 'External Mount',
     category: 'Wall Structure',
     renderFile: 'l0_32.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     dxfKey: null,
-    qty: '2× 1,500 mm (3.00 m exact) + 6 anchors',
-    dims: '41.0 W × 41.0 D × 2.5 T mm · 1,500 mm length each',
+    qty: '2× 1,350 mm (2.70 m owned) + 12 M10 anchors',
+    dims: '41.0 W × 41.0 D × 2.5 T mm · 1,350 mm length each',
     material: '316 Marine Stainless Steel · M10 SS316 Zebra Nuts · Black LDPE Caps',
-    datum: 'Verticals @ X = ±320 mm · Y = 1,040..2,540 · Z = -45.5..-4.5 mm',
-    unitCostAud: '~$115 AUD',
-    useCase: 'Forms the heavy-duty corrosion-proof vertical structural spine anchored into the Australian terracotta brick pier. Cutting a single standard 3.00 m stock bar cleanly in half yields two 1,500 mm verticals spanning both stacked ELDON cabinets with zero leftover scrap.',
+    datum: 'Verticals @ X = ±320 mm · Y = 1,030..2,380 · Z = -45.5..-4.5 mm',
+    unitCostAud: 'Already purchased (2.70 m)',
+    useCase: 'Forms the corrosion-proof vertical structural spine anchored into the terracotta brick pier. Cutting the already-purchased 2.70 m stock bar cleanly in half yields two 1,350 mm verticals spanning Y = 1,030..2,380 mm (+79 mm below Rail 1, +99 mm above Rail 4) with zero leftover scrap, zero cabinet relocation, and 6 solid mid-brick M10 anchors per vertical.',
     specs: [
       ['Profile', 'P1000T 41×41×2.5 mm slotted channel (22 mm slot, 7 mm returned lips)'],
-      ['Rear Mounting Slots', '14 × 28 mm oblong slots on 50 mm centers (matches 86 mm brick courses)'],
-      ['Wall Anchors', '6× M10×75 mm 316SS sleeve/chemical anchors into solid brick faces'],
-      ['Window Clearance', '219.5 mm inset from window jamb (X=-560) eliminates brick edge cracking'],
+      ['Purchased Cut Budget', '2 × 1,350 mm = 2,700 mm exact (zero waste, zero cabinet shift)'],
+      ['Wall Anchors', '12× M10×75 mm 316SS anchors (6 per vertical, ≥ 55 mm rail-nut clearance)'],
+      ['Window Clearance', '219.5 mm inset from window/conduit edge (X=-560) eliminates brick spalling'],
       ['End Safety', '4× snap-in black LDPE 41×41 mm safety end caps']
     ],
     dfmNotes: [
-      'Always blow dust out of brick drill holes with a pump before setting M10 chemical/sleeve anchors; stay at least 150 mm away from brick pier corners.'
+      'Always blow dust out of brick drill holes before setting M10 chemical/sleeve anchors; land all 12 anchors cleanly in solid brick faces (never mortar).'
     ],
     alternatives: [
       {
-        name: '316 Marine Stainless Steel 41×41 mm P1000T Channel (3.00 m Exact) (Baseline)',
+        name: 'Already-Purchased 2.70 m 316SS 41×41 mm P1000T Channel (2× 1,350 mm) (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$115 AUD)',
-        scores: { cost: 8, reliability: 10, serviceability: 10, compactness: 9, durability: 10 },
-        pros: ['Zero rust stains on terracotta brick forever; exact 3.00 m zero-waste cut budget', 'Zebra spring nuts allow sliding rail heights anytime'],
+        costDelta: 'Baseline (Owned)',
+        scores: { cost: 10, reliability: 10, serviceability: 10, compactness: 9, durability: 10 },
+        pros: ['Zero extra strut expenditure; exact 2.70 m zero-waste fit with full 6-anchor grip per vertical', 'Zebra spring nuts allow sliding rail heights anytime'],
         cons: ['Harder to saw cleanly than mild steel (use dedicated stainless cut-off disc)'],
-        verdict: 'Lifetime architectural backbone worth every cent.'
+        verdict: 'Locked baseline — lifetime architectural backbone using owned hardware.'
       },
       {
         name: 'Shallow 41×21 mm P3300T Stainless Slotted Channel',
         selected: false,
-        costDelta: '-$28 AUD (-24%)',
+        costDelta: '-$28 AUD (if buying new)',
         scores: { cost: 9, reliability: 9, serviceability: 9, compactness: 10, durability: 10 },
-        pros: ['Tucks cabinets 20 mm closer to brick wall while cutting cost 24%'],
-        cons: ['Uses shallow springless channel nuts; leaves less depth behind timber rails for conduit clamps'],
-        verdict: 'Valid slimmer alternative since brick wall anchors carry the vertical span every ~500 mm.'
+        pros: ['Tucks cabinets 20 mm closer to brick wall'],
+        cons: ['Replaces already-purchased 41×41 mm strut and leaves less rear conduit clearance'],
+        verdict: 'Rejected — 41×41 mm 2.70 m strut is already on hand.'
       }
     ]
   },
@@ -746,7 +747,7 @@ export const L0_COMPONENTS_B = [
     parentId: 'L1-16',
     childrenIds: [],
     title: 'H3/H4 CCA-Free Treated Pine Cross-Rails (×4, 1,040×70×45 mm)',
-    subtitle: 'Four dressed exterior timber battens spanning the brick pier across the vertical stainless struts to mount both cabinets & mixing column',
+    subtitle: 'Four dressed exterior timber battens spanning the brick pier across the 2.70 m stainless struts to mount both cabinets & mixing column',
     domain: 'External Mount',
     category: 'Wall Structure',
     renderFile: 'l0_33.webp',
@@ -757,12 +758,12 @@ export const L0_COMPONENTS_B = [
     material: 'H3/H4 CCA-Free Dressed Pine · 316SS M10 Bolts & 40 mm Square Washers',
     datum: 'Y = 1144, 1596, 1794, 2246 mm · Z = -4.5..+40.5 mm',
     unitCostAud: '~$40 AUD (incl. bolts/washers)',
-    useCase: 'Bridges horizontally from X = -520 mm to +520 mm across the twin stainless verticals so all 8 ELDON corner mounting lugs AND the left-side DN150 mixing column clamps bolt into solid 45 mm thick cross-members without buying 4+ extra meters of costly 316SS Unistrut.',
+    useCase: 'Bridges horizontally from X = -520 mm to +520 mm across the twin 1,350 mm stainless verticals so all 8 ELDON corner mounting lugs AND the left-side DN150 mixing column clamps bolt into solid 45 mm thick cross-members without buying 4+ extra metres of costly 316SS Unistrut.',
     specs: [
       ['Dimensions', '4× 1,040 × 70 × 45 mm dressed exterior H3/H4 pine'],
       ['Treatment Spec', 'CCA-free (LOSP / MicroPro / ACQ) safe beside stainless & garden soil'],
       ['Elevation Datum', 'Exact lug heights: Wet (1144/1596) + Dry (1794/2246 mm)'],
-      ['Pier Clearances', '40 mm clear of low window jamb (-560) · 10 mm clear of tank (+530)']
+      ['Pier Clearances', '40 mm clear of window/conduit edge (-560) · 10 mm clear of tank (+530)']
     ],
     dfmNotes: [
       'Counterbore or use flat-head coach bolts on the front face wherever an ELDON cabinet lug or mixing column clamp lands near the ±320 mm strut bolt.'
@@ -773,16 +774,16 @@ export const L0_COMPONENTS_B = [
         selected: true,
         costDelta: 'Baseline (~$40 AUD)',
         scores: { cost: 10, reliability: 9, serviceability: 9, compactness: 9, durability: 8 },
-        pros: ['Saves >$200 vs all-stainless strut; accepts stainless coach screws anywhere along span', 'Acts as thermal break keeping afternoon sun-heated brick heat off cabinets'],
+        pros: ['Accepts stainless coach screws anywhere along span; keeps 100% of owned 2.70 m strut vertical', 'Acts as thermal break keeping afternoon sun-baked brick heat off cabinets'],
         cons: ['Needs exterior sealer/oil refresh every few years on exposed faces'],
         verdict: 'Smartest hybrid structural material choice.'
       },
       {
         name: '4× 50×50×2.5 mm Powder-Coated / Galvanized Steel RHS Bars',
         selected: false,
-        costDelta: '+$55 AUD (+138%)',
+        costDelta: '+$55 AUD',
         scores: { cost: 7, reliability: 10, serviceability: 7, compactness: 9, durability: 9 },
-        pros: ['Zero rot, zero warping, crisp industrial dark-charcoal finish matching GRILLSKÄR'],
+        pros: ['Zero rot, zero warping, crisp dark-charcoal finish matching GRILLSKÄR'],
         cons: ['Requires metal drilling/rivnuts for every lug and pipe clamp; cut ends must be sealed against rust'],
         verdict: 'Sleek visual upgrade if willing to drill 20+ steel holes.'
       }
@@ -793,47 +794,47 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-17',
     childrenIds: [],
-    title: 'IKEA GRILLSKÄR Outdoor Steel Chemical Cabinet (860×610×920 mm)',
-    subtitle: 'Matte charcoal powder-coated galvanized steel outdoor bench cabinet (AU 894.004.05) with brushed stainless top & 55 mm rear pipe chase',
+    title: 'IKEA GRILLSKÄR Bench w/ Twin 28 L HDPE Bund Trays & SS Tube Collar',
+    subtitle: '860×610×920 mm outdoor steel cabinet upgraded with twin 62 mm HDPE secondary spill trays, upturned SS worktop collar & EPDM shelf chase',
     domain: 'External Mount',
     category: 'Storage & Mixing',
     renderFile: 'l0_34.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     dxfKey: null,
-    qty: '1 cabinet unit',
-    dims: '860 W × 610 D × 920 H mm',
-    material: 'Powder-Coated Galvanized Steel · 304 Brushed Stainless Worktop',
+    qty: '1 cabinet + 2 HDPE bund trays + 1 SS worktop collar',
+    dims: '860 W × 610 D × 920 H mm · Bund Trays 62 mm H (28 L ea.)',
+    material: 'Powder-Coated Steel · 304SS Top & Collar · Chemical-Grade HDPE Bunds · EPDM',
     datum: 'X = -360..+500 mm · Y = 0..920 mm · Z = +9.5..+619.5 mm (55 mm rear chase)',
-    unitCostAud: '~$165 AUD (IKEA AU)',
-    useCase: 'Shelters 125 L of chemical stock from UV sun and rain directly beneath the wet pump housing while providing an ergonomic 920 mm tall brushed stainless worktop right below the bottom gland bulkhead (200 mm gap) for refilling, mixing, and testing reagents.',
+    unitCostAud: '~$225 AUD (incl. bund trays & SS collar)',
+    useCase: 'Shelters 125 L of hydroponic concentrates from UV sun and rain directly beneath the wet pump cabinet while enforcing Goal 7 zero-mess housekeeping: twin 62 mm high chemical-grade HDPE bund trays (28 L gross capacity each) line both internal steel shelves to contain an entire 20 L spill and shield the powder coat from strong pH acid/KOH, while an upturned brushed stainless worktop collar + rear EPDM mid-shelf grommet route all 10 intake tubes kink-free into the lower ELDON bulkhead.',
     specs: [
-      ['IKEA SKU', 'GRILLSKÄR Outdoor Kitchen Unit (AU combo 894.004.05)'],
-      ['Pier Fit', 'X = -360..+500 mm → 30 mm clear of tank (+530), 200 mm clear of window (-560)'],
-      ['Rear Service Chase', '55 mm clear gap behind back wall for 25 mm metric rainwater line'],
-      ['Top Clearance', '200 mm open gap from 920 mm worktop up to wet cabinet floor (Y=1,120)'],
-      ['Adjustable Feet', '4× leveling feet compensate for sloped outdoor concrete paving']
+      ['IKEA SKU', 'GRILLSKÄR Outdoor Kitchen Unit (AU 894.004.05, already chosen)'],
+      ['Secondary Spill Bunding', '2× 62 mm rimmed HDPE bund trays (28 L gross each — >140% single 20 L vessel)'],
+      ['Kink-Free Tubing Chase', 'Rear EPDM-edged mid-shelf slot + upturned 304SS worktop collar blocking bench runoff'],
+      ['Rear Pipe Chase', '55 mm clear gap behind back wall for 25 mm metric rainwater line'],
+      ['Top Clearance', '200 mm open gap from 920 mm worktop up to wet cabinet floor (Y=1,120)']
     ],
     dfmNotes: [
-      'Line both internal steel shelves with cheap rimmed polypropylene boot trays (~$8 Bunnings) to provide instant secondary spill bunding and protect the powder coat from acid drips.'
+      'Caulk the upturned 304SS worktop tubing collar perimeter with neutral-cure silicone so hosing down the stainless prep surface never drips water onto the shelves below.'
     ],
     alternatives: [
       {
-        name: 'IKEA GRILLSKÄR 860×610×920 mm Outdoor Steel Bench (Baseline)',
+        name: 'IKEA GRILLSKÄR + Twin 28 L HDPE Bund Trays + Upturned SS Collar (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$165 AUD)',
-        scores: { cost: 9, reliability: 9, serviceability: 10, compactness: 9, durability: 8 },
-        pros: ['Tailor-made width fits the 1,090 mm pier beside the rainwater tank like a glove', 'Brushed stainless top + magnetic double doors look clean and architectural'],
-        cons: ['Galvanized steel base is not acid-proof without plastic liner trays'],
-        verdict: 'Unbeatable outdoor utility aesthetics and exact dimensional fit.'
+        costDelta: 'Baseline (~$225 AUD)',
+        scores: { cost: 9, reliability: 10, serviceability: 10, compactness: 9, durability: 9 },
+        pros: ['Fits the 1,090 mm pier beside the rainwater tank cleanly', '28 L HDPE bund trays + upturned SS collar deliver true zero-mess strong-acid containment'],
+        cons: ['Requires adding custom upturned collar cutout on rear worktop edge'],
+        verdict: 'Locked baseline — combines owned GRILLSKÄR fit with real secondary spill bunding.'
       },
       {
         name: 'Keter Unity / XL Resin UV-Polymer Outdoor Prep Cabinet',
         selected: false,
-        costDelta: '+$85 AUD (+52%)',
+        costDelta: '+$85 AUD',
         scores: { cost: 7, reliability: 8, serviceability: 9, compactness: 7, durability: 9 },
-        pros: ['100% rust-proof polypropylene body impervious to spilled pH-Down acid'],
-        cons: ['Wider (~1,240 mm) than the 1,090 mm pier — collides with either rainwater tank or window'],
-        verdict: 'Corrosion-proof, but won’t fit the locked pier geometry.'
+        pros: ['100% rust-proof polypropylene body'],
+        cons: ['Wider (~1,240 mm) than the 1,090 mm pier — collides with rainwater tank or window/conduit'],
+        verdict: 'Rejected — physically exceeds locked 1,090 mm pier width.'
       }
     ]
   },
@@ -842,8 +843,8 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-17',
     childrenIds: [],
-    title: '10× HDPE Dosing Vessels (5× 20 L Side-QD Buckets + 5× 5 L Drums)',
-    subtitle: '125 L total translucent HDPE chemical inventory featuring zero-height 90° side-shoulder dry-break QDs on 20 L buckets & flush vacuum breathers',
+    title: '10× HDPE Dosing Vessels w/ < 2-Min Drip-Free QDs (PP/PVDF on pH)',
+    subtitle: '125 L translucent HDPE stock (5× 20 L side-shoulder 90° QD buckets + 5× 5 L drums) with acid-safe PP/PVDF QDs & Norprene dip tubes on pH',
     domain: 'External Mount',
     category: 'Storage & Mixing',
     renderFile: 'l0_35.webp',
@@ -851,38 +852,38 @@ export const L0_COMPONENTS_B = [
     dxfKey: null,
     qty: '5× 20 L buckets + 5× 5 L drums (125 L)',
     dims: '20 L: Ø300/270×385 mm · 5 L: Ø150×305 mm',
-    material: 'Food/Chemical-Grade Translucent HDPE · Acetal 90° QDs · Silicone Dip Tubes',
-    datum: 'Inside GRILLSKÄR lower & upper shelves (Y = 110..880 mm)',
-    unitCostAud: '~$50 AUD (vessels + breathers)',
-    useCase: 'Matches real reagent consumption rates (5 high-volume 20 L buckets for base macronutrients + 5 compact 5 L drums for trace additives/acids) inside the exact GRILLSKÄR shelf heights. Mounting 90° dry-break quick-disconnects into the SIDE SHOULDER of each 20 L bucket adds 0 mm above the 385 mm lid so buckets slide out effortlessly beneath the upper shelf without kinking hoses.',
+    material: 'HDPE Vessels · Valved PP/PVDF Dry-Break QDs (Zero Brass/POM on pH) · Silicone/Norprene Dip Tubes',
+    datum: 'Inside GRILLSKÄR twin HDPE bund trays (Y = 110..880 mm)',
+    unitCostAud: '~$110 AUD (vessels + valved dry-break QDs)',
+    useCase: 'Delivers zero-mess, < 2-minute concentrate swaps (Goal 7) across 5 high-volume 20 L mineral nutrient buckets and 5 compact 5 L additive/pH drums. Side-shoulder 90° valved dry-break quick-disconnects add 0 mm above the 385 mm bucket lid so full pails slide straight out over the bund lip without dripping. Strong pH acid (phosphoric/nitric/sulfuric) and KOH vessels strictly use PP/PVDF valved QDs, Viton seals, and Norprene/Viton dip tubes with ceramic/PVDF sinkers (zero brass or POM).',
     specs: [
       ['20 L Buckets (B1–B5)', 'Ø300 top / Ø270 bot × 385 mm H tapered HDPE w/ wire bail handle'],
-      ['Side-Shoulder 90° QDs', 'Zero overhead height penalty; internal weighted rigid dip tube to floor'],
+      ['< 2-Min Dry-Break QDs', 'Valved 90° side-shoulder QDs (self-sealing on unclip — zero drips!)'],
+      ['Strong pH Vessels (U9–U10)', 'HDPE drums + virgin PP/PVDF valved QDs + Viton O-rings + Norprene dip tube + ceramic weight'],
       ['Vacuum Breather', 'Flush 2.2 mm lid breather check-disc prevents vacuum collapse while pumping'],
-      ['5 L Drums (C6–C10)', 'Ø150 × 305 mm H HDPE jerrycans w/ vented top barb screw caps'],
-      ['Visual Readout', 'Translucent milk-white walls + bold unit color tags show fill level at a glance']
+      ['Visual Readout', 'Translucent milk-white walls + bold channel color tags show level at a glance']
     ],
     dfmNotes: [
-      'Always weight the bottom end of each internal silicone suction dip tube with a stainless 316 nut or ceramic sinker + fine mesh screen so the tube never curls upward above the liquid!'
+      'Never use brass nuts as dip-tube weights inside strong pH acid vessels (U9–U10) — use chemically inert ceramic, glass, or PTFE/PVDF sinkers + PP mesh screens.'
     ],
     alternatives: [
       {
-        name: '5× 20 L Side-Shoulder 90° QD Buckets + 5× 5 L Drums (125 L) (Baseline)',
+        name: '5× 20 L Side-Shoulder Valved QD Buckets + 5× 5 L Drums (PP/PVDF on pH) (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$50 AUD)',
-        scores: { cost: 10, reliability: 9, serviceability: 10, compactness: 9, durability: 9 },
-        pros: ['Zero-height side-shoulder 90° QDs unlock effortless straight-out bucket swaps inside tight shelf height', 'Asymmetric 20 L / 5 L split maximizes refill interval across all 10 nutrients'],
-        cons: ['Round buckets leave slightly more corner air space than square cube jerrycans'],
-        verdict: 'Cleverly engineered around exact GRILLSKÄR interior shelf height.'
+        costDelta: 'Baseline (~$110 AUD)',
+        scores: { cost: 9, reliability: 10, serviceability: 10, compactness: 9, durability: 10 },
+        pros: ['Zero-height side-shoulder valved dry-break QDs unlock drip-free < 2-min swaps', 'Virgin PP/PVDF QDs + ceramic sinkers survive concentrated pH acid & KOH indefinitely'],
+        cons: ['Round buckets leave slightly more corner space than square jerrycans'],
+        verdict: 'Locked baseline — satisfies Goal 6 acid safety and Goal 7 zero-mess < 2-min swaps.'
       },
       {
         name: '10× Narrow 10 L Rectangular Stackable HDPE Jerrycans (Top Cap Dip Tubes)',
         selected: false,
-        costDelta: '+$25 AUD (+50%)',
+        costDelta: '+$25 AUD',
         scores: { cost: 8, reliability: 9, serviceability: 8, compactness: 10, durability: 9 },
-        pros: ['Rectangular packing wastes zero shelf space; screw caps seal tighter for transport'],
-        cons: ['Top-mounted hose fittings clash with upper shelf during slide-out unless lowering capacity to 5–8 L'],
-        verdict: 'Side-shoulder 90° QDs on tapered 20 L pails win on vertical clearance and bulk capacity.'
+        pros: ['Rectangular packing wastes zero shelf space'],
+        cons: ['Top-mounted hose fittings clash with upper shelf during slide-out unless lowering capacity'],
+        verdict: 'Side-shoulder 90° QDs on 20 L buckets win on clearance and capacity.'
       }
     ]
   },
@@ -891,48 +892,58 @@ export const L0_COMPONENTS_B = [
     tier: 0,
     parentId: 'L1-18',
     childrenIds: [],
-    title: 'Tall DN150 DWV Mixing Column, UV Sleeve, Thrust Bracket & Capacitive Sensors',
-    subtitle: 'Wall-mounted Ø150 mm PVC batch chamber with black UV algae shield, front sight slit, 35 kg SS316 axial thrust bracket & 3× non-contact pucks',
+    title: 'DN150 Mixing Column, Elevated ≥ 60 mm Air-Gap Break & Ø90 Floor Conduit',
+    subtitle: 'Wall-mounted Ø150 mm PVC batch chamber fed via elevated AS/NZS 3500.1 stainless air-gap tundish (25 mm poly > 2,150 mm tank), draining by gravity via 15 mm poly into Ø90 floor conduit',
     domain: 'External Mount',
     category: 'Storage & Mixing',
     renderFile: 'l0_36.webp',
     renderSource: 'Cycles Ray-Traced CAD',
     dxfKey: null,
-    qty: '1 mixing column + 3 sensors + thrust bracket',
-    dims: 'Ø150 OD × 1,050+ H mm · 22 mm rail standoff',
-    material: 'DN150 DWV PVC · Matte UV Wrap · 316SS Thrust Bracket & Clamps · XKC-Y25',
-    datum: 'Left Pier X = -476 mm · Y = 1,120..2,220 mm · Z = +137.5 mm',
-    unitCostAud: '~$80 AUD',
-    useCase: 'Acts as the central aerated homogenization reactor where freshwater from the 10,000 L tank meets all 10 metered chemical charges. A heavy welded 316SS axial thrust bracket under the bottom reducer carries the full ~35 kg wet load safely into the brick wall, while bare-PVC windows cut cleanly through the black UV algae sleeve let 3 external non-contact capacitive sensors bond flush to the pipe wall with zero wetted penetrations.',
+    qty: '1 mixing column + air-gap break + 25×15 gravity outlet + Ø90 dual risers',
+    dims: 'Ø150 OD × 1,950 H mm · Air-Gap Tundish Ø86 mm @ Y ≥ 2,360..3,205 mm',
+    material: 'DN150 DWV PVC · 316SS Tundish & Thrust Bracket · XKC-Y25 · 25 mm & 15 mm Metric Poly',
+    datum: 'Column X = -476 · Floor Conduit Ø90 @ X = -560 · Tank Top Y = 2,150 mm',
+    unitCostAud: '~$210 AUD (complete column + mains air-gap assembly)',
+    useCase: 'Central aerated homogenization reactor combining High-Hazard potable mains protection (Goal 5) with pure-gravity floor-conduit discharge (Goals 1–2). Rainwater from the 10,000 L tank is primary supply; potable mains backup/rinse routes through upstream Iso + Dual Check + PRV + 24V NC Auto-Return Valve, climbs strictly above BOTH the 2,150 mm 10,000 L tank top and mixing column top cap, discharges across a visible ≥ 60 mm (≥ 2×25 mm) open physical air gap into a wall-mounted stainless Ø86 mm tundish, and flows continuously downhill via 25 mm metric poly into the column top cap. After air-stone agitation, the bottom NC ball valve opens to drain the entire batch + flush purely by gravity through a 25×15 mm reducer down the 15 mm metric poly riser inside the Ø90 concrete floor conduit to the 1,000 L hydroponic reservoir (right beside the 25 mm rainwater line feeding the 800 L tactical tank).',
     specs: [
-      ['Pipe Body', 'DN150 DWV PVC (~15.5 L/m internal capacity, 200 mm top foam zone)'],
-      ['UV / Algae Shield', 'Opaque matte-black sleeve w/ front vertical sight slit & 3 sensor cutouts'],
-      ['Non-Contact Sensors', '3× XKC-Y25 capacitive pucks (LOW, MID, HIGH) bonded flush to bare PVC'],
-      ['Axial Load Support', 'Heavy SS316 gusseted thrust ring bracket carrying 30–35 kg wet weight'],
-      ['Dump Discharge', 'Bottom concentric reducer + motorized 12V/24V stainless/PVC ball valve']
+      ['AS/NZS 3500.1 Air-Gap', 'Upstream Iso + Dual Check + PRV + 24V NC Valve → downward spout → ≥ 60 mm visible air gap → Ø86 mm open SS tundish'],
+      ['Tundish Elevation', 'airGapRimY = max(2,360, colTopY + 135) — always above 2,150 mm tank & column top cap'],
+      ['Downstream Mains Line', 'Continuous downhill 25 mm metric poly gravity feed directly into mixing column top cap'],
+      ['Column Body & Sensing', 'DN150 DWV PVC (~15.5 L/m) + UV sleeve w/ sight slit + 3× XKC-Y25 pucks + 35 kg SS thrust bracket'],
+      ['Gravity Floor Discharge', 'Bottom 24V NC ball valve → 25×15 reducer → 15 mm metric poly in Ø90 conduit → 1,000 L hydro reservoir'],
+      ['Shared Conduit Partner', '25 mm metric poly rainwater line (NC valve controlled) → 800 L tactical tank']
     ],
     dfmNotes: [
-      'Ensure capacitive sensor cutouts in the black UV sleeve are ≥ Ø45 mm so the Ø32 mm sensor puck + EPDM bezel sit dead-flat against bare PVC with zero sleeve step.',
-      'Auto-clamping algorithm in `extPvcColumn.js` guarantees top rail clamp never floats above a shortened column and adds a 3rd brick wall clamp if column rises >220 mm above top timber rail.'
+      'Visible ≥ 60 mm open air gap strictly exceeds the AS/NZS 3500.1 minimum (2× pipe ID ≥ 50 mm for 25 mm poly), providing permanent High-Hazard backflow compliance with ZERO annual licensed RPZD certification cost.',
+      'Auto-clamping algorithm in `extPvcColumn.js` guarantees top rail clamp never floats above a shortened column and adds a 3rd brick clamp when column rises >220 mm above top timber rail.'
     ],
     alternatives: [
       {
-        name: 'Wall-Mounted DN150 DWV PVC Column + SS Thrust Bracket + 3× Capacitive Pucks (Baseline)',
+        name: 'DN150 Column + Elevated ≥ 60 mm SS Air-Gap Tundish (25 mm Poly) + 15 mm Gravity Conduit Dump (Baseline)',
         selected: true,
-        costDelta: 'Baseline (~$80 AUD)',
-        scores: { cost: 10, reliability: 9, serviceability: 9, compactness: 10, durability: 9 },
-        pros: ['Fits narrow 150 mm left pier strip with zero walkway intrusion', 'Zero wetted sensor holes — capacitive pucks sense right through 4 mm PVC wall'],
-        cons: ['~15 L working batch volume requires multiple cycles for very large 100 L+ irrigation zones'],
-        verdict: 'Maximum mixing efficiency and instrumentation reliability in minimum wall space.'
+        costDelta: 'Baseline (~$210 AUD)',
+        scores: { cost: 9, reliability: 10, serviceability: 10, compactness: 9, durability: 10 },
+        pros: ['Permanent AS/NZS 3500.1 High-Hazard potable mains protection with zero annual RPZD fees', 'Pure gravity 15 mm discharge & flush to 1,000 L hydro reservoir with zero extra discharge pump', 'Non-contact XKC-Y25 capacitive sensors never touch liquid'],
+        cons: ['Overhead air-gap tundish rises above column top (~3.2 m wall height)'],
+        verdict: 'Locked baseline — satisfies Goals 1, 2, 4, and 5 via fail-safe gravity physics.'
+      },
+      {
+        name: 'Continuous Pressurized 4 mm / 25 mm Mains Connection w/ Testable RPZD Valve',
+        selected: false,
+        costDelta: '+$480 AUD + $180/yr test fee',
+        scores: { cost: 4, reliability: 8, serviceability: 6, compactness: 9, durability: 8 },
+        pros: ['Compact wall-mounted inline assembly without overhead tundish funnel'],
+        cons: ['AS/NZS 3500.1 High-Hazard chemical dosing mandates annual licensed plumber RPZD testing & water-authority registration forever'],
+        verdict: 'Rejected — physical elevated air-gap tundish is safer, cheaper over life, and maintenance-free.'
       },
       {
         name: 'Submersible Hydrostatic 4–20 mA Pressure Transducer (Continuous Level)',
         selected: false,
-        costDelta: '+$65 AUD (+81%)',
+        costDelta: '+$65 AUD',
         scores: { cost: 7, reliability: 9, serviceability: 8, compactness: 10, durability: 8 },
-        pros: ['Continuous 1 mm real-time liter readout across entire column height (replaces 3 discrete pucks)'],
-        cons: ['Wetted stainless diaphragm sits in aggressive mixed fertilizers; requires analog ADC + 4–20 mA shunt resistor'],
-        verdict: 'Nice upgrade if continuous batch-volume logging is desired; 3 external capacitive pucks are simpler and never touch liquid.'
+        pros: ['Continuous 1 mm real-time liter readout across entire column height'],
+        cons: ['Wetted stainless diaphragm sits in mixed acidic nutrient concentrate; adds ADC circuitry'],
+        verdict: '3 external non-contact capacitive pucks are simpler and never contact liquid.'
       }
     ]
   }

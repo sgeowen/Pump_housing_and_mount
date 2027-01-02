@@ -1604,12 +1604,12 @@
         ['Rail 3 (TS35 DIN + 90 Clips)', '1 rail', `380 mm at Y=${state.rail3Y} mm — wiring terminals only`],
         ['Rear 3-Sub-Loom Harness', '3 trunks', 'PET braided trunks + P-clips (Pump Power / Floats / Flow)'],
         ['Wall Mini 1/4" Bit Ratchet', '1 pcs', 'Stainless captive service tool on upper-right inner wall'],
-        ['Kamoer S10B + M3×16 Sets', '20 pcs', '40× M3×16 bolts, washers & blue Nylocs'],
-        ['DN25 Wells + Reducers + Tees', '10 sets', 'Double-collar guided • 32° dual-barb tees'],
-        ['Float Switches + M6 Cal Rods', '10 sets', 'U-slotted 45×25 plates + brass knurled nuts'],
-        ['Inline EPT Flow Sensors', '10 pcs', 'Staggered on left wall riser with LED indicators'],
-        ['Anti-Kink Spring Guards', '20 pcs', 'SS304 helical bend-radius guards over bottom gland barbs'],
-        ['Tubing (+15% Allowance)', `${tubeM} m`, `${state.tubingType === 'silicone' ? '3×5 Silicone' : '4×2.5 PU'} • ~${routing.elbows} elbows, ~${routing.joiners} joiners`]
+        ['Kamoer S10B + M3×16 Sets', '20 pcs', '40× M3×16 bolts, washers & blue Nylocs • Norprene/Viton heads on U9–U10 pH'],
+        ['DN25 Wells + Reducers + Tees', '10 sets', 'Double-collar guided • PP/PVDF/PVC 32° dual-barb tees (zero brass/POM on pH)'],
+        ['Float Switches + M6 Cal Rods', '10 sets', 'PP/PVDF float stems + U-slotted 45×25 plates + external adjustment nuts'],
+        ['Inline EPT Flow Sensors', '10 pcs', 'PP/PVDF body staggered on left wall riser with LED indicators'],
+        ['Anti-Kink Spring Guards', '20 pcs', 'SS304 external helical bend-radius guards over bottom PP/PVDF gland barbs'],
+        ['Tubing (+15% Allowance)', `${tubeM} m`, `${state.tubingType === 'silicone' ? '3×5 Silicone (U1–U8) + Norprene/Viton (U9–U10 pH)' : '4×2.5 PU (U1–U8) + Norprene/Viton (U9–U10 pH)'} • PP/PVDF barbs`]
       ];
       document.getElementById('bom-list').innerHTML = items.map(([name, qty, spec]) => `
         <div class="bom-item">

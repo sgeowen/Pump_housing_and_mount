@@ -1308,7 +1308,7 @@ input[type="range"].cad-slider-rose::-webkit-slider-thumb    { background: var(-
           <h1 class="cad-title">External Wall-Mount</h1>
           <span class="cad-badge-fit">IKEA GRILLSK&Auml;R</span>
         </div>
-        <p class="cad-subtitle">63-Course Brick Wall &bull; 41&times;41 SS 316 &bull; 5&times;20L + 5&times;5L</p>
+        <p class="cad-subtitle">63-Course Brick Wall &bull; 2.70m SS 316 Strut &bull; 5&times;20L + 5&times;5L &bull; 15mm Hydro</p>
       </div>
     </div>
 
@@ -1318,6 +1318,7 @@ input[type="range"].cad-slider-rose::-webkit-slider-thumb    { background: var(-
       <button id="btn-toggle-labels" type="button" class="tb-btn is-active">Labels</button>
       <button type="button" class="tb-btn" data-preset="fullwall">Full Wall</button>
       <button type="button" class="tb-btn is-active" data-preset="full">Pump Mount</button>
+      <button type="button" class="tb-btn" data-preset="airgap">Air Gap</button>
       <button type="button" class="tb-btn" data-preset="watertank">Water Tank</button>
       <button type="button" class="tb-btn" data-preset="hws">Hot Water</button>
       <button type="button" class="tb-btn" data-preset="nbnac">NBN &amp; AC</button>
@@ -1339,18 +1340,18 @@ input[type="range"].cad-slider-rose::-webkit-slider-thumb    { background: var(-
       </div>
       <div class="hud-cell">
         <div class="hud-label">41&times;41 SS 316 Strut</div>
-        <div id="hud-strut-len" class="hud-value cyan">3.00 / 3.00 m</div>
-        <div class="hud-sub">2&times;1.5m (&plusmn;320mm)</div>
+        <div id="hud-strut-len" class="hud-value cyan">2.70 / 2.70 m</div>
+        <div class="hud-sub">2&times;1.35m (&plusmn;320mm)</div>
       </div>
       <div class="hud-cell">
         <div class="hud-label">PVC DWV Vol</div>
         <div id="hud-pvc-spec" class="hud-value emerald">15.1 / 30.2 L</div>
-        <div id="hud-pvc-dim" class="hud-sub">&Oslash;150&rarr;25 &times; 1950</div>
+        <div id="hud-pvc-dim" class="hud-sub">&Oslash;150&rarr;15 &times; 1950</div>
       </div>
       <div class="hud-cell">
         <div class="hud-label">Ext. Tubing</div>
         <div id="hud-tube-len" class="hud-value emerald">0.0 m</div>
-        <div class="hud-sub">10 IN + 10 OUT</div>
+        <div class="hud-sub">10 IN + 10 OUT (Acid pH)</div>
       </div>
     </div>
   </header>
@@ -1451,8 +1452,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // --- Module: src/ext/extConstants.js ---
 /**
  * External Wall-Mount + IKEA GRILLSKÄR Chemical Cabinet 3D CAD Metric Constants (mm)
- * Strict 3.00 m (3,000 mm) Stainless 41x41 mm Slotted Channel Budget:
- *   - 2x Verticals (1,500 mm each = 3,000 mm) at ±320 mm (640 mm pitch, 220 mm clear of low window jamb)
+ * Strict 2.70 m (2,700 mm) Purchased Stainless 41x41 mm Slotted Channel Budget:
+ *   - 2x Verticals (1,350 mm each = 2,700 mm) at ±320 mm (640 mm pitch, 220 mm clear of low window jamb)
  *   - 4x Horizontal H3/H4 CCA-free treated pine rails (1040 x 70 x 45 mm) bolted to the 2 verticals
  *   - Both ELDON MAS0504021R1021 enclosures + sloped rain hood + tall PVC mixing column mount on the pier
  *   - Locked floor cabinet: IKEA GRILLSKÄR 860 x 610 x 920 mm (AU combo 894.004.05) with 55 mm rear chase
@@ -1466,7 +1467,7 @@ const GRILLSKAR_BASE = {
   chemCabX: 70.0,   // Spans X = -360 .. +500 mm: 30 mm clear of tank (+530) & 200 mm gap to window jamb (-560)
   rearChaseMm: 55.0, // Rear wall gap for 25 mm metric tank line & SS saddle clips
   wetBottomY: 1120.0,
-  vertBotY: 1040.0,
+  vertBotY: 1030.0,  // Strut spans Y = 1,030..2,380 mm (+79 mm below Rail 1, +99 mm above Rail 4)
   pvcColBottomY: 1120.0
 };
 
@@ -1494,7 +1495,7 @@ const EXT_M = {
   wetBottomY: GRILLSKAR_BASE.wetBottomY,
   cabGapY: 150.0,
 
-  // 41x41 mm Slotted Channel (SS 316 P1000T) — 2 x 1,500 mm = 3,000 mm exact
+  // 41x41 mm Slotted Channel (SS 316 P1000T) — 2 x 1,350 mm = 2,700 mm (2.70 m purchased)
   strutW: 41.0,
   strutD: 41.0,
   strutT: 2.5,
@@ -1504,7 +1505,7 @@ const EXT_M = {
   wallThick: 110.0,
   brickCourseH: 86.0, // Australian standard brick (76 mm + 10 mm mortar bed)
   vertPitchX: 640.0,  // ±320 mm centers (219.5 mm clear from low window jamb at -560 mm)
-  vertLen: 1500.0,    // 2 x 1.5 m = 3.00 m total
+  vertLen: 1350.0,    // 2 x 1.35 m = 2.70 m purchased stock
   vertBotY: GRILLSKAR_BASE.vertBotY,
 
   // 4x Horizontal H3/H4 Treated Pine Rails mounted on front of the 2 verticals (Z = -4.5 .. +40.5)
@@ -2409,7 +2410,7 @@ function buildBrickWallAndVerticals(grp, mats) {
   const strutCenterZ = EXT_M.wallFaceZ + EXT_M.strutD / 2; // -25.0 mm (open slot faces +Z)
   let anchorCount = 0;
 
-  // 2. Two Vertical 1,500 mm SS 316 P1000T Channels at ±320 mm (640 mm pitch, 219.5 mm clear of window jamb)
+  // 2. Two Vertical 1,350 mm SS 316 P1000T Channels (2.70 m total) at ±320 mm (640 mm pitch, 219.5 mm clear of window jamb)
   const halfPitch = EXT_M.vertPitchX / 2;
   const vH = EXT_M.vertLen;
   const vCenterY = EXT_M.vertBotY + vH / 2;
@@ -3310,14 +3311,15 @@ function buildFullWallEnvironment(grp, mats, brickTex, brickBumpTex) {
   grp.add(condShell);
   fwAddCyl(grp, 40.5, 40.5, 16, condX, 8, condZ, mats.ldpeBlack, 'y', 20);
   fwAddCyl(grp, 46.5, 46.5, 26, condX, 68, condZ, tapeMat, 'y', 24);
+  const hydroStripeMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.35 });
   [
-    { px: condX - 16, pz: condZ + 8, pipeH: 440 }, // Left riser: receives 25 mm PVC column outlet
-    { px: condX + 16, pz: condZ - 6, pipeH: 320 }  // Right riser: aligns at Y=320 with 25 mm tank valve line
-  ].forEach(({ px, pz, pipeH }) => {
-    fwAddCyl(grp, 12.5, 12.5, pipeH, px, pipeH / 2, pz, mats.ldpeBlack, 'y', 16);
+    { px: condX - 16, pz: condZ + 8, pipeH: 440, r: 7.5,  couplerR: 11.5, stripe: hydroStripeMat }, // Left 15 mm metric poly -> 1,000 L hydroponic reservoir
+    { px: condX + 16, pz: condZ - 6, pipeH: 320, r: 12.5, couplerR: 18.0, stripe: blueMdpeMat }     // Right 25 mm metric poly (10k tank -> 800 L tactical tank)
+  ].forEach(({ px, pz, pipeH, r, couplerR, stripe }) => {
+    fwAddCyl(grp, r, r, pipeH, px, pipeH / 2, pz, mats.ldpeBlack, 'y', 16);
     const stripeH = Math.max(40, pipeH - 110);
-    fwAddBox(grp, 3.5, stripeH, 1.6, px, 86 + stripeH / 2, pz + 12.1, blueMdpeMat, false);
-    fwAddCyl(grp, 18, 18, 34, px, pipeH, pz, mats.ldpeBlack, 'y', 16);
+    fwAddBox(grp, r > 10 ? 3.5 : 2.5, stripeH, 1.6, px, 86 + stripeH / 2, pz + r - 0.3, stripe, false);
+    fwAddCyl(grp, couplerR, couplerR, 30, px, pipeH, pz, mats.ldpeBlack, 'y', 16);
   });
 
   // =========================================================================
@@ -3395,10 +3397,10 @@ function buildFullWallEnvironment(grp, mats, brickTex, brickBumpTex) {
       { pos: new THREE.Vector3(-3340, 974, wallZ + 80), offsetY: 620, label: 'HWS CONTROLLER', color: '#fb923c' },
       { pos: new THREE.Vector3(-1460, 1548, wallZ + 80), offsetY: 540, offsetX: -260, label: 'LOW WINDOW', color: '#94a3b8' },
       { pos: new THREE.Vector3(-1160, 4988, wallZ + 80), offsetY: 540, label: 'HIGH EAVE WINDOW', color: '#94a3b8' },
-      { pos: new THREE.Vector3(0, 3070, 180), offsetY: 640, label: 'PUMP MOUNT + GRILLSKÄR', color: '#facc15' },
-      { pos: new THREE.Vector3(-560, 40, condZ), offsetY: -460, label: 'Ø90 PVC CONDUIT', color: '#34d399' },
-      { pos: new THREE.Vector3(1360, 2610, wallZ + 80), offsetY: 980, offsetX: 320, label: 'GPO + MAINS TEE/PRV', color: '#fb923c' },
-      { pos: new THREE.Vector3(2240, 2180, tankZ), offsetY: 540, label: 'SLIMLINE WATER TANK (3.4×1.0m)', color: '#38bdf8' },
+      { pos: new THREE.Vector3(0, 3070, 180), offsetY: 640, label: 'PUMP MOUNT + GRILLSKÄR (2.7m STRUT)', color: '#facc15' },
+      { pos: new THREE.Vector3(-560, 40, condZ), offsetY: -460, label: 'Ø90 CONDUIT (15mm HYDRO + 25mm 800L)', color: '#34d399' },
+      { pos: new THREE.Vector3(1360, 2610, wallZ + 80), offsetY: 980, offsetX: 320, label: 'GPO + MAINS AIR-GAP BREAK', color: '#fb923c' },
+      { pos: new THREE.Vector3(2240, 2180, tankZ), offsetY: 540, label: '10,000L TANK (H=2,150mm)', color: '#38bdf8' },
       { pos: new THREE.Vector3(3020, 2670, wallZ + 80), offsetY: 960, offsetX: 200, label: 'EXHAUST VENT', color: '#cbd5e1' },
       { pos: new THREE.Vector3(4120, 1450, wallZ + 120), offsetY: 580, offsetX: 180, label: 'TANK OVERFLOW', color: '#34d399' },
       { pos: new THREE.Vector3(4790, 3550, wallZ + 80), offsetY: 720, label: 'DOWNPIPE #3', color: '#cbd5e1' },
@@ -5192,11 +5194,14 @@ function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
   feed4mmLenMm += c4WetToPvc1.getLength();
   grp.add(new THREE.Mesh(new THREE.TubeGeometry(c4WetToPvc1, 56, 2.6, 8, false), feed4TankMat));
 
-  // Above-Tank Wall Stub: Brass Tee (+1325) -> Mini Iso Valve (+1296) -> AS/NZS 3500.1 Dual Check (+1260) -> Inline PRV (+1222)
+  // Above-Tank Wall Stub (Y=2,440 mm, +290 mm above 2,150 mm 10k tank):
+  // Brass Tee (+1325) -> Manual Iso (+1292) -> AS/NZS 3500.1 Dual Check (+1252) -> PRV (+1208) -> Upstream 24V NC Valve (+1148)
   const mainsY = 2440;
   const mainsZ = wallZ + 38;
   const brassMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.35, metalness: 0.65 });
   const dcMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.30, metalness: 0.72 });
+  const poly25Mat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.42, metalness: 0.08 });
+  const poly15Mat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.36, metalness: 0.06 });
 
   const mainsTee = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 32, 14), brassMat);
   mainsTee.rotation.z = Math.PI / 2;
@@ -5206,62 +5211,120 @@ function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
 
   const miniIso = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 24, 14), brassMat);
   miniIso.rotation.z = Math.PI / 2;
-  miniIso.position.set(1296, mainsY, mainsZ);
+  miniIso.position.set(1292, mainsY, mainsZ);
   const miniLever = new THREE.Mesh(new THREE.BoxGeometry(28, 7, 9), leverRedMat);
-  miniLever.position.set(1296, mainsY + 16, mainsZ + 2);
+  miniLever.position.set(1292, mainsY + 16, mainsZ + 2);
   grp.add(miniIso, miniLever);
 
-  // AS/NZS 3500.1 Dual Check Valve (backflow prevention on potable mains branch)
+  // AS/NZS 3500.1 Dual Check Valve (secondary upstream defence)
   const dualCheck = new THREE.Mesh(new THREE.CylinderGeometry(13.5, 13.5, 38, 8), dcMat);
   dualCheck.rotation.z = Math.PI / 2;
-  dualCheck.position.set(1260, mainsY, mainsZ);
+  dualCheck.position.set(1252, mainsY, mainsZ);
   addEdges(dualCheck, 0x78350f, 0.4);
   grp.add(dualCheck);
 
+  // Inline PRV
   const prvBody = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 30, 14), brassMat);
   prvBody.rotation.z = Math.PI / 2;
-  prvBody.position.set(1222, mainsY, mainsZ);
+  prvBody.position.set(1208, mainsY, mainsZ);
   const prvDome = new THREE.Mesh(new THREE.CylinderGeometry(10, 12, 20, 14), brassMat);
-  prvDome.position.set(1222, mainsY + 19, mainsZ);
+  prvDome.position.set(1208, mainsY + 19, mainsZ);
   addEdges(prvBody, 0x78350f, 0.4);
   addEdges(prvDome, 0x78350f, 0.35);
   grp.add(prvBody, prvDome);
 
-  // 4 mm Line #2A: Drops at X=+496 inside 41 mm rear cavity (Z=-25.5, clear behind rails & right of SS strut),
-  // crosses horizontally at Y=1005 mm (35 mm BELOW right vertical strut) -> Wet cabinet bottom gland (+112)
-  const c4WallToWet = new THREE.CatmullRomCurve3(
-    [
-      new THREE.Vector3(1206, mainsY, mainsZ),
-      new THREE.Vector3(1165, 2310, wallZ + 20),
-      new THREE.Vector3(496, 2310, wallZ + 20),
-      new THREE.Vector3(496, belowStrutY, wallZ + 20),
-      new THREE.Vector3(240, belowStrutY, wallZ + 28),
-      new THREE.Vector3(112, wetBotY - 55, cabZ + 88),
-      new THREE.Vector3(112, wetBotY - 4, cabZ + 88)
-    ],
-    false,
-    'catmullrom',
-    0.12
-  );
-  feed4mmLenMm += c4WallToWet.getLength();
-  grp.add(new THREE.Mesh(new THREE.TubeGeometry(c4WallToWet, 88, 2.6, 8, false), feed4WallMat));
+  // Upstream 24V NC Auto-Return Control Valve (strictly UPSTREAM of physical air gap — fails closed on power/Tapo cut)
+  const mainsNcBody = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 40, 16), valveBodyMat);
+  mainsNcBody.rotation.z = Math.PI / 2;
+  mainsNcBody.position.set(1148, mainsY, mainsZ);
+  const mainsNcAct = new THREE.Mesh(new THREE.BoxGeometry(44, 42, 46), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.32 }));
+  mainsNcAct.position.set(1148, mainsY + 26, mainsZ + 6);
+  addEdges(mainsNcBody, 0x0f172a, 0.4);
+  addEdges(mainsNcAct, 0x0369a1, 0.45);
+  grp.add(mainsNcBody, mainsNcAct);
 
-  // 4 mm Line #2B: Wet cabinet bottom gland (+112) -> Top of PVC column
-  const c4WetToPvc2 = new THREE.CatmullRomCurve3(
+  // AS/NZS 3500.1 High-Hazard Physical Air-Gap Break (>= 60 mm open vertical gap above 25 mm poly tundish)
+  // Always strictly above BOTH the 2,150 mm 10,000 L tank top AND the mixing column top (colTopY)
+  const airGapRimY = Math.max(2360, colTopY + 135);
+  const airGapMm = 60;
+  const spoutTipY = airGapRimY + airGapMm;
+  const tundishX = colX + (pvcOnLeft ? 175 : -175);
+  const tundishZ = wallZ + 52;
+
+  // Pressurised upstream mains supply pipe from NC Valve (+1126, Y=2440) -> rises above column -> downturned spout
+  const cMainsUpstream = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(112, wetBotY - 4, cabZ + 88),
-      new THREE.Vector3(112, wetBotY - 55, cabZ + 88),
-      new THREE.Vector3(bundleRiseX + 14, wetBotY - 42, bundleRiseZ - 8),
-      new THREE.Vector3(bundleRiseX + 14, colTopY + 55, bundleRiseZ - 8),
-      new THREE.Vector3(colX + capR4, colTopY + 86, colZ),
-      new THREE.Vector3(colX + capR4, colTopY + 34, colZ)
+      new THREE.Vector3(1126, mainsY, mainsZ),
+      new THREE.Vector3(1060, mainsY, wallZ + 32),
+      new THREE.Vector3(1060, spoutTipY + 55, wallZ + 32),
+      new THREE.Vector3(tundishX, spoutTipY + 55, tundishZ),
+      new THREE.Vector3(tundishX, spoutTipY + 10, tundishZ)
     ],
     false,
     'catmullrom',
-    0.25
+    0.10
   );
-  feed4mmLenMm += c4WetToPvc2.getLength();
-  grp.add(new THREE.Mesh(new THREE.TubeGeometry(c4WetToPvc2, 64, 2.6, 8, false), feed4WallMat));
+  grp.add(new THREE.Mesh(new THREE.TubeGeometry(cMainsUpstream, 72, 10.0, 12, false), feed4WallMat));
+
+  // Stainless Spout Nozzle terminating cleanly at Y = airGapRimY + 60 mm
+  const spoutNozzle = new THREE.Mesh(new THREE.CylinderGeometry(12, 9.5, 28, 16), mats.stainless);
+  spoutNozzle.position.set(tundishX, spoutTipY + 14, tundishZ);
+  addEdges(spoutNozzle, 0x334155, 0.45);
+  grp.add(spoutNozzle);
+
+  // Subtle translucent stream cue inside the open visible 60 mm vertical air gap
+  const gapStream = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.2, 4.2, airGapMm - 4, 12),
+    new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42, roughness: 0.1 })
+  );
+  gapStream.position.set(tundishX, airGapRimY + airGapMm / 2, tundishZ);
+  grp.add(gapStream);
+
+  // Stainless Wall Alignment Bracket holding spout coaxial over open tundish
+  const agWallPlate = new THREE.Mesh(new THREE.BoxGeometry(58, 195, 6), mats.stainless);
+  agWallPlate.position.set(tundishX, airGapRimY + 10, wallZ + 3);
+  addEdges(agWallPlate, 0x334155, 0.45);
+  const agTopArm = new THREE.Mesh(new THREE.BoxGeometry(20, 10, tundishZ - wallZ), mats.stainless);
+  agTopArm.position.set(tundishX, spoutTipY + 26, (wallZ + tundishZ) / 2);
+  const agBotArm = new THREE.Mesh(new THREE.BoxGeometry(24, 12, tundishZ - wallZ), mats.stainless);
+  agBotArm.position.set(tundishX, airGapRimY - 40, (wallZ + tundishZ) / 2);
+  grp.add(agWallPlate, agTopArm, agBotArm);
+
+  // Open High-Hazard Stainless Tundish / Funnel (Ø86 mm flared rim at airGapRimY -> 25 mm poly socket at airGapRimY - 72 mm)
+  const tundishPts = [
+    new THREE.Vector2(12.5, 0),
+    new THREE.Vector2(16.0, 0),
+    new THREE.Vector2(16.0, 18),
+    new THREE.Vector2(43.0, 72),
+    new THREE.Vector2(40.0, 72),
+    new THREE.Vector2(12.5, 18)
+  ];
+  const tundishMesh = new THREE.Mesh(new THREE.LatheGeometry(tundishPts, 28), mats.stainless);
+  tundishMesh.position.set(tundishX, airGapRimY - 72, tundishZ);
+  addEdges(tundishMesh, 0x334155, 0.45);
+  grp.add(tundishMesh);
+
+  // Gravity 25 mm Metric Poly Downcomer (R=12.5 mm) feeding continuously downhill from Tundish -> Mixing Column Top Cap
+  const cap25X = colX + (pvcOnLeft ? Math.min(extState.pvcColOD * 0.25, 34) : -Math.min(extState.pvcColOD * 0.25, 34));
+  const cMainsGravity25 = new THREE.CatmullRomCurve3(
+    [
+      new THREE.Vector3(tundishX, airGapRimY - 70, tundishZ),
+      new THREE.Vector3(tundishX, airGapRimY - 102, tundishZ),
+      new THREE.Vector3((tundishX + cap25X) * 0.5, colTopY + 76, (tundishZ + colZ) * 0.5),
+      new THREE.Vector3(cap25X, colTopY + 62, colZ),
+      new THREE.Vector3(cap25X, colTopY + 34, colZ)
+    ],
+    false,
+    'catmullrom',
+    0.18
+  );
+  const mains25mmLenMm = Math.round(cMainsUpstream.getLength() + cMainsGravity25.getLength());
+  grp.add(new THREE.Mesh(new THREE.TubeGeometry(cMainsGravity25, 48, 12.5, 14, false), poly25Mat));
+
+  // 25 mm poly entry compression bulkhead on mixing column top cap
+  const col25Entry = new THREE.Mesh(new THREE.CylinderGeometry(17.5, 17.5, 22, 16), mats.ldpeBlack);
+  col25Entry.position.set(cap25X, colTopY + 42, colZ);
+  grp.add(col25Entry);
 
   // --- 5. STRUT-MOUNTED IP55 TAPO P110M BOX + 240 V EXTENSION LEADS (41 mm REAR CAVITY, ZERO RAIL CLASH) ---
   const pwrGlandSide = pvcOnLeft ? 1 : -1;
@@ -5379,7 +5442,7 @@ function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
   grp.add(new THREE.Mesh(new THREE.TubeGeometry(cExt2, 72, 5.5, 10, false), extLeadMat));
   const powerLineLenMm = Math.round(cExt1.getLength() + cExt2.getLength());
 
-  // --- 6. 25 MM PVC OUTLET LINE (PVC valve tailpiece -> Left Ø90 conduit poly riser at X=-576, Y=440) ---
+  // --- 6. 15 MM METRIC POLY GRAVITY DISCHARGE LINE (25x15 reducer -> Left Ø90 conduit 15 mm riser -> 1,000 L Hydroponic Reservoir) ---
   const tailY = pvcInfo.tailBotY;
   const condPipePvcX = -576;
   const condPvcZ = condZ + 8;
@@ -5395,10 +5458,11 @@ function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
     0.18
   );
   const pvcToCondLenMm = Math.round(curvePvcToCond.getLength());
-  grp.add(new THREE.Mesh(new THREE.TubeGeometry(curvePvcToCond, 44, 12.5, 14, false), mats.pvcPipeWhite));
+  grp.add(new THREE.Mesh(new THREE.TubeGeometry(curvePvcToCond, 44, 7.5, 14, false), poly15Mat));
 
-  const pvcCoupler = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 26, 18), mats.pvcPressure);
-  pvcCoupler.position.set(colX, tailY, colZ);
+  // 25 mm -> 15 mm Metric Reducing Coupler below NC ball valve tailpiece
+  const pvcCoupler = new THREE.Mesh(new THREE.CylinderGeometry(16, 11.5, 32, 18), mats.pvcPressure);
+  pvcCoupler.position.set(colX, tailY - 2, colZ);
   addEdges(pvcCoupler, 0x334155, 0.4);
   grp.add(pvcCoupler);
 
@@ -5550,6 +5614,7 @@ function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
     outputLenMm: Math.round(outputLenMm),
     tankLineLenMm,
     feed4mmLenMm: Math.round(feed4mmLenMm),
+    mains25mmLenMm,
     powerLineLenMm,
     pvcToCondLenMm,
     controlCableLenMm: Math.round(controlCableLenMm),
@@ -5559,8 +5624,9 @@ function buildExternalTubing(grp, contInfo, pvcInfo, mats) {
       outputBundle: new THREE.Vector3(bundleRiseX, (wetBotY + colTopY) * 0.56, bundleRiseZ + 14),
       inputTubes: new THREE.Vector3(0, (EXT_M.chemCabH + wetBotY) * 0.5 + 10, cabZ + 118),
       gpo: new THREE.Vector3(1360, 2580, wallZ + 68),
-      mainsAssembly: new THREE.Vector3(1262, mainsY + 12, mainsZ + 10),
-      mainsLine: new THREE.Vector3(496, 1700, wallZ + 22),
+      mainsAssembly: new THREE.Vector3(1238, mainsY + 14, mainsZ + 12),
+      mainsAirGap: new THREE.Vector3(tundishX, airGapRimY + 28, tundishZ + 22),
+      mainsGravity25: new THREE.Vector3((tundishX + cap25X) * 0.5, colTopY + 76, (tundishZ + colZ) * 0.5),
       extLeads: new THREE.Vector3(lead1DropX, 1980, cavityLead1Z),
       tapoBox: new THREE.Vector3(tapoX + tapoBoxW / 2, tapoY, tapoCenterZ + 24),
       tapoPlate: new THREE.Vector3(strutSideX, tapoY + 74, plateFrontZ + 4),
@@ -5723,6 +5789,8 @@ function buildComponentLabels(rootGrp, strutInfo, cabInfo, pvcInfo, contInfo, tu
 
   // LEFT FAN-OUT COLUMN (sorted top -> bottom strictly matching pier elevations)
   const leftItems = [
+    { a: tubeInfo.anchors.mainsAirGap, t: 'AS/NZS 3500.1 Air-Gap Tundish (≥60 mm >2.15m Tank)', c: '#38bdf8' },
+    { a: tubeInfo.anchors.mainsGravity25, t: '25 mm Gravity Mains Rinse/Fill → Column', c: '#3b82f6' },
     { a: pvcInfo.anchors.ventCap, t: 'Screened Breather Vent Cap', c: '#34d399' },
     { a: pvcInfo.anchors.topCap, t: 'Top DWV Socket Cap (99 mm Air Gap)', c: '#34d399' },
     pvcInfo.anchors.upperClamp ? { a: pvcInfo.anchors.upperClamp, t: '3rd Upper Brick Wall Clamp (SS)', c: '#e2e8f0' } : null,
@@ -5731,7 +5799,7 @@ function buildComponentLabels(rootGrp, strutInfo, cabInfo, pvcInfo, contInfo, tu
     { a: tubeInfo.anchors.airCheckValve, t: '4 mm Air Mixing Line + Check Valve', c: '#38bdf8' },
     { a: pvcInfo.anchors.timberClamp, t: `Rail Saddle Clamps (×${pvcInfo.clampHeights.length}, +${EXT_M.pvcStandoffMm} mm Standoff)`, c: '#e2e8f0' },
     { a: pvcInfo.anchors.sensMid, t: 'Capacitive Sensor — MID (Bare PVC Cutout)', c: '#06b6d4' },
-    extState.showTubes ? { a: tubeInfo.anchors.outputBundle, t: '10× Dosing Output Tubes + UV Split Sleeve', c: '#a78bfa' } : null,
+    extState.showTubes ? { a: tubeInfo.anchors.outputBundle, t: '10× Dosing Tubes (Acid-Safe pH) + UV Sleeve', c: '#a78bfa' } : null,
     { a: pvcInfo.anchors.uvSleeve, t: 'UV / Algae Shield Sleeve + Sight Slit', c: '#94a3b8' },
     { a: tubeInfo.anchors.elvCables, t: 'ELV Sensor & Valve Cables (Rear Cavity)', c: '#f59e0b' },
     { a: pvcInfo.anchors.sensLow, t: 'Capacitive Sensor — LOW (Bare PVC Cutout)', c: '#10b981' },
@@ -5739,17 +5807,17 @@ function buildComponentLabels(rootGrp, strutInfo, cabInfo, pvcInfo, contInfo, tu
     { a: cabInfo.anchors.drainPlug, t: 'IP67 Breather-Drain Plugs (×2)', c: '#facc15' },
     { a: pvcInfo.anchors.thrustBracket, t: 'Axial Thrust-Support Bracket (SS 316)', c: '#e2e8f0' },
     { a: pvcInfo.anchors.reducers, t: `Stepped Reducers (${pvcInfo.stepLabel} mm, ×${pvcInfo.stepCount})`, c: '#34d399' },
-    { a: pvcInfo.anchors.ballValve, t: '25 mm NC Ball Valve + Anti-Torque Bracket', c: '#34d399' },
+    { a: pvcInfo.anchors.ballValve, t: '25 mm NC Ball Valve + 25×15 Reducer', c: '#34d399' },
     { a: pvcInfo.anchors.overflow, t: '25 mm Air-Gapped Overflow Pipe', c: '#cbd5e1' },
-    { a: tubeInfo.anchors.pvcOutletLine, t: `25 mm PVC Outlet → Left Riser (Tail Y=${tailClr})`, c: '#34d399' },
+    { a: tubeInfo.anchors.pvcOutletLine, t: `15 mm Gravity Poly → 1,000 L Hydro (Y=${tailClr})`, c: '#10b981' },
     { a: tubeInfo.anchors.dryRunSensor, t: '4 mm Tank Line + Capacitive Dry-Run Sensor', c: '#06b6d4' },
     { a: tubeInfo.anchors.tankTee, t: '25 mm Supply Tee (Pre-Valve Branch)', c: '#38bdf8' },
-    { a: tubeInfo.anchors.tankValve, t: '25 mm IP67 NC Tank Ball Valve', c: '#38bdf8' },
-    { a: tubeInfo.anchors.conduit, t: 'Ø90 Slab Conduit + Dual 25 mm Risers', c: '#10b981' }
+    { a: tubeInfo.anchors.tankValve, t: '25 mm IP67 NC Tank Valve → 800 L Tactical', c: '#38bdf8' },
+    { a: tubeInfo.anchors.conduit, t: 'Ø90 Slab Conduit (15 mm Hydro + 25 mm 800 L)', c: '#10b981' }
   ].filter(Boolean);
 
   const leftEdgeX = Math.min(-780, pvcInfo.colX - 290);
-  const leftYs = layoutColumnYs(leftItems, Math.max(3300, pvcInfo.colTopY + 180), 90, 128);
+  const leftYs = layoutColumnYs(leftItems, Math.max(3480, pvcInfo.colTopY + 320), 90, 124);
   leftItems.forEach((item, i) => {
     addComponentCallout(localGrp, item.a, leftEdgeX, leftYs[i], labelZ, item.t, item.c, 'right', {
       worldH: 74,
@@ -5757,19 +5825,19 @@ function buildComponentLabels(rootGrp, strutInfo, cabInfo, pvcInfo, contInfo, tu
     });
   });
 
-  // ABOVE-TANK FIXTURE CALLOUTS (placed cleanly ABOVE Y=2600 so physical GPO, brass tee, iso, dual check & PRV stay visible)
+  // ABOVE-TANK FIXTURE CALLOUTS (placed cleanly ABOVE Y=2600 so physical GPO, brass tee, iso, dual check, PRV & upstream NC valve stay visible)
   addComponentCallout(localGrp, tubeInfo.anchors.gpo, 1460, 2960, labelZ, 'Above-Tank Weatherproof GPO', '#fb923c', 'left', {
     worldH: 70,
     kneeOffset: 75
   });
-  addComponentCallout(localGrp, tubeInfo.anchors.mainsAssembly, 1460, 2820, labelZ, 'Mains Tee + Iso + AS/NZS 3500 Dual Check + PRV', '#f59e0b', 'left', {
+  addComponentCallout(localGrp, tubeInfo.anchors.mainsAssembly, 1460, 2820, labelZ, 'Mains Iso + Dual Check + PRV + Upstream NC Valve', '#f59e0b', 'left', {
     worldH: 70,
     kneeOffset: 95
   });
 
   // RIGHT FAN-OUT COLUMN (capped below Y=2310 to keep the above-tank GPO & mains assembly unobstructed)
   const rightItems = [
-    { a: new THREE.Vector3(strutInfo.halfPitch, strutInfo.strutTopY - 45, strutInfo.strutCenterZ + 18), t: '2× SS 316 Strut Verticals (41×41×1500 mm)', c: '#38bdf8' },
+    { a: new THREE.Vector3(strutInfo.halfPitch, strutInfo.strutTopY - 45, strutInfo.strutCenterZ + 18), t: '2× SS 316 Strut Verticals (41×41×1350 mm = 2.70 m)', c: '#38bdf8' },
     { a: cabInfo.anchors.hood, t: 'Sloped SS Rain / Sun Hood (432×276 mm)', c: '#e2e8f0' },
     { a: cabInfo.anchors.timberRail, t: '4× H3/H4 Treated Pine Rails (1040×70×45)', c: '#d97706' },
     { a: cabInfo.anchors.eldonLug, t: '8× ELDON Rear Lugs + EPDM IP66 Washers', c: '#facc15' },
@@ -5779,20 +5847,19 @@ function buildComponentLabels(rootGrp, strutInfo, cabInfo, pvcInfo, contInfo, tu
     { a: new THREE.Vector3(strutInfo.halfPitch, strutInfo.anchorYs[3] || strutInfo.anchorYs[2], strutInfo.strutCenterZ + 10), t: '12× M10 SS Masonry Anchors (Mid-Brick)', c: '#e2e8f0' },
     { a: cabInfo.anchors.wetCab, t: 'Wet Pump Enclosure (ELDON 500×400×210)', c: '#facc15' },
     { a: tubeInfo.anchors.tapoPlate, t: 'Strut-Mounted Tapo Adapter Plate (SS 316)', c: '#e2e8f0' },
-    { a: tubeInfo.anchors.tapoBox, t: 'IP55 Weatherproof Box + Tapo P110M', c: '#fb923c' },
-    { a: tubeInfo.anchors.mainsLine, t: '4 mm Mains Fill Line (Cavity, Below Strut)', c: '#3b82f6' },
+    { a: tubeInfo.anchors.tapoBox, t: 'IP55 Weatherproof Box + Tapo P110 (HA AC)', c: '#fb923c' },
     { a: cabInfo.anchors.glandPlate, t: 'Wet Bottom Gland Bulkhead (294×86 mm)', c: '#94a3b8' },
-    extState.showTubes ? { a: tubeInfo.anchors.inputTubes, t: '10× Chemical Suction Tubes (Cab → Wet)', c: '#a78bfa' } : null,
+    extState.showTubes ? { a: tubeInfo.anchors.inputTubes, t: '10× Chemical Suction Tubes (Acid-Safe U9/U10)', c: '#a78bfa' } : null,
     extState.showFloorCab ? { a: contInfo.anchors.worktopCollar, t: 'Weatherproof SS Worktop Collar + EPDM Seal', c: '#38bdf8' } : null,
     extState.showFloorCab ? { a: contInfo.anchors.cabinet, t: 'IKEA GRILLSKÄR Cabinet (860×610×920 mm)', c: '#f8fafc' } : null,
     extState.showFloorCab ? { a: contInfo.anchors.louvreVent, t: 'Passive Side Louvre Vent Grilles (×2)', c: '#94a3b8' } : null,
     extState.showFloorCab ? { a: contInfo.anchors.drums5L, t: '5× 5 L HDPE Drums (C6–C10, Top Shelf)', c: '#10b981' } : null,
     extState.showFloorCab ? { a: contInfo.anchors.topBund, t: 'Top HDPE Bund Tray (28 L, Offset Weir)', c: '#eab308' } : null,
     extState.showFloorCab ? { a: contInfo.anchors.midShelf, t: 'Mid Shelf + Rear EPDM Tube Pass-Through', c: '#94a3b8' } : null,
-    { a: tubeInfo.anchors.tankBulkhead, t: '25 mm Tank Bulkhead Flange', c: '#38bdf8' },
+    { a: tubeInfo.anchors.tankBulkhead, t: '25 mm Tank Bulkhead Flange (10,000 L Tank)', c: '#38bdf8' },
     { a: tubeInfo.anchors.tankIsoValve, t: '25 mm Manual Iso Valve + Barrel Union', c: '#ef4444' },
     { a: tubeInfo.anchors.tankYStrainer, t: '25 mm Inline Mesh Y-Strainer', c: '#38bdf8' },
-    { a: tubeInfo.anchors.tankLine25, t: '25 mm Metric Tank Line (55 mm Chase)', c: '#0284c7' },
+    { a: tubeInfo.anchors.tankLine25, t: '25 mm Rainwater Line (→ 800 L Tactical Tank)', c: '#0284c7' },
     extState.showFloorCab ? { a: contInfo.anchors.buckets20L, t: '5× 20 L HDPE Buckets (Side-Shoulder 90° QD)', c: '#06b6d4' } : null,
     extState.showFloorCab ? { a: contInfo.anchors.botBund, t: 'Bottom HDPE Bund Tray (28 L, 32° Weir)', c: '#eab308' } : null,
     extState.showFloorCab ? { a: contInfo.anchors.supportFeet, t: '2× SS Under-Shelf Load Bearers (50 kg Mod)', c: '#e2e8f0' } : null
@@ -5944,50 +6011,50 @@ function rebuildExternalScene() {
   const totalTubeM = ((tubeInfo.inputLenMm + tubeInfo.outputLenMm) / 1000).toFixed(1);
 
   const hudStrut = document.getElementById('hud-strut-len');
-  if (hudStrut) hudStrut.textContent = `${(totalStrutMm / 1000).toFixed(2)} / 3.00 m`;
+  if (hudStrut) hudStrut.textContent = `${(totalStrutMm / 1000).toFixed(2)} / 2.70 m`;
   const hudTube = document.getElementById('hud-tube-len');
   if (hudTube) hudTube.textContent = `${totalTubeM} m`;
   const hudPvc = document.getElementById('hud-pvc-spec');
   if (hudPvc) hudPvc.textContent = `${pvcInfo.currentVolL.toFixed(1)} / ${pvcInfo.maxVolL.toFixed(1)} L`;
   const hudPvcDim = document.getElementById('hud-pvc-dim');
-  if (hudPvcDim) hudPvcDim.textContent = `Ø${extState.pvcColOD}→25 × ${extState.pvcColH}`;
+  if (hudPvcDim) hudPvcDim.textContent = `Ø${extState.pvcColOD}→15 × ${extState.pvcColH}`;
   const valPvcFill = document.getElementById('val-pvc-fill');
   if (valPvcFill) {
     valPvcFill.textContent = `${pvcInfo.currentVolL.toFixed(1)} / ${pvcInfo.maxVolL.toFixed(1)} L (${Math.round(extState.pvcFill * 100)}%)`;
   }
 
   extState.bomItems = [
-    { item: '41×41 mm SS 316 Slotted Channel (P1000T)', qty: `${(totalStrutMm / 1000).toFixed(2)} m`, note: '2× 1,500 mm verticals @ ±320 mm (640 mm pitch, 219.5 mm clear of window jamb)' },
+    { item: '41×41 mm SS 316 Slotted Channel (P1000T, Purchased)', qty: `${(totalStrutMm / 1000).toFixed(2)} m`, note: '2× 1,350 mm verticals = 2.70 m exact @ ±320 mm (Y=1,030..2,380 mm; 219.5 mm off window jamb)' },
     { item: 'H3/H4 CCA-Free Treated Structural Pine Rails', qty: '4 pcs', note: '1040×70×45 mm w/ sealed cut ends; copper-safe with SS 316 fasteners' },
-    { item: 'M10 SS 316 Mechanical Masonry Anchor Screws', qty: `${strutInfo.anchorCount + 4} pcs`, note: `6×/vertical aligned to mid-brick courses (${strutInfo.anchorYs.join(', ')} mm, ≥55 mm off rail nuts) + 4× thrust/valve wall brackets` },
+    { item: 'M10 SS 316 Mechanical Masonry Anchor Screws', qty: `${strutInfo.anchorCount + 6} pcs`, note: `6×/vertical aligned to mid-brick courses (${strutInfo.anchorYs.join(', ')} mm, ≥55 mm off rail nuts) + thrust/valve/air-gap brackets` },
     { item: 'SS 316 Rail-to-Strut Bolts, Channel Nuts & Washers', qty: '8 sets', note: 'M10×70 SS 316 hex bolts + P1000T spring channel nuts + Ø32 mm mudguard washers' },
     { item: 'SS 316 ELDON Through-Bolts & EPDM Sealing Washers', qty: '8 sets', note: 'M8×65 SS 316 through-bolts w/ penny washers & EPDM gaskets (preserves IP66)' },
     { item: 'SS 316 Clamp Screws & Strut Tapo Bracket Bolts', qty: '6 + 2 sets', note: 'M8 coach screws for PVC rail saddles + 2× M10 channel-nut bolts for Tapo plate' },
     { item: 'Sloped SS / Powder-Coated Rain & Sun Hood', qty: '1 pc', note: '432×276 mm (9° pitch, drip lip) above Dry Electricals; clears dosing tube bundle' },
-    { item: 'ELDON MAS0504021R1021 Yellow Enclosures', qty: '2 pcs', note: `Dry Electricals (Y=${Math.round(cabInfo.elecY)} mm) + Wet (Y=${Math.round(cabInfo.wetY)} mm), IP67 breather-drain plugs` },
+    { item: 'ELDON MAS0504021R1021 Yellow Enclosures (Purchased)', qty: '2 pcs', note: `Dry Electricals (Y=${Math.round(cabInfo.elecY)} mm) + Wet (Y=${Math.round(cabInfo.wetY)} mm), IP67 breather-drain plugs` },
     { item: 'IP68 UV Liquid-Tight Corrugated Conduit Umbilical', qty: `${(cabInfo.umbilicalLenMm / 1000).toFixed(2)} m`, note: 'Ø25 mm nylon conduit + 2× flanged IP68 glands (no moisture-wicking braid)' },
-    { item: `PVC DWV Column (Ø${extState.pvcColOD} mm, ${pvcInfo.maxVolL.toFixed(1)} L / ${pvcInfo.usableVolL.toFixed(1)} L usable)`, qty: `${(extState.pvcColH / 1000).toFixed(2)} m`, note: `@ X=${Math.round(pvcInfo.colX)}, Z=${pvcInfo.colZ.toFixed(1)} mm (+${EXT_M.pvcStandoffMm} mm off rails); UV sleeve w/ bare-PVC sensor cutouts (verify AU DN150=160 mm OD)` },
+    { item: `PVC DWV Column (Ø${extState.pvcColOD} mm, ${pvcInfo.maxVolL.toFixed(1)} L / ${pvcInfo.usableVolL.toFixed(1)} L usable)`, qty: `${(extState.pvcColH / 1000).toFixed(2)} m`, note: `@ X=${Math.round(pvcInfo.colX)}, Z=${pvcInfo.colZ.toFixed(1)} mm (+${EXT_M.pvcStandoffMm} mm off rails); UV sleeve w/ bare-PVC sensor cutouts` },
     { item: 'SS 316 Axial Thrust Bracket & Valve Anti-Torque Bracket', qty: '1 + 1 pc', note: 'Carries ~30–35 kg wet column load under reducer shoulder & reacts ball-valve torque' },
     { item: 'PVC Screened Breather Vent & 25 mm Air-Gapped Overflow', qty: '1 set', note: `99 mm physical air gap above overflow invert; ${((pvcInfo.overflowLenMm || 0) / 1000).toFixed(2)} m vertical drop` },
     { item: '3× External Non-Contact Capacitive Level Sensors', qty: '3 pcs', note: 'High / Mid / Low bonded direct to bare PVC cutouts w/ silicone rain hoods (200 mm foam headspace)' },
     { item: '20 mm Pressure PVC Air Mixing Lance + 4 mm Airline & Check Valve', qty: '1 set', note: `Base diffuser + ${((tubeInfo.airLineLenMm || 0) / 1000).toFixed(2)} m 4 mm airline via anti-siphon loop (≥35–40 kPa diaphragm pump)` },
     { item: `Stepped PVC Reducers (${pvcInfo.stepLabel} mm) + DWV→Pressure Bush`, qty: `${pvcInfo.stepCount} + 1 pcs`, note: 'Socket reducer fittings + short PVC stubs + DWV-to-DN25 (33.5 mm OD) pressure transition' },
-    { item: '25 mm 2-Wire Auto-Return NC Motorised Ball Valve (PVC Col)', qty: '1 pc', note: 'True-union fail-safe NC valve (EPDM/FKM/PTFE seals checked against dosing chemistry)' },
+    { item: '25 mm 2-Wire Auto-Return NC Motorised Ball Valve + 25×15 Reducer', qty: '1 + 1 pc', note: 'True-union fail-safe NC valve (EPDM/FKM/PTFE acid-safe seals) transitioning to 15 mm hydro discharge' },
     { item: 'IKEA GRILLSKÄR Outdoor Cabinet (860×610×920 mm)', qty: '1 unit', note: `AU combo 894.004.05 @ X=${Math.round(EXT_M.chemCabX)}, Z=${EXT_M.chemCabZ0.toFixed(1)} mm (55 mm rear chase; slide out to service rear valve)` },
-    { item: 'SS Under-Shelf Load Bearers + Leveling Pads (Load Mod)', qty: '2 bearers / 4 pads', note: '36×18 mm front-to-back SS bearers on 4 leveling pads transfer ~84 kg (4×20 L) straight to slab (bypasses IKEA 50 kg shelf rating)' },
-    { item: '62 mm HDPE Spill / Bund Trays (28.0 L gross ea.) + Louvre Vents', qty: '2 trays + 2 vents', note: 'Exceeds 110% of 20 L bucket (22 L); 32° angled bottom weir (B1+B2 | B3+B4) + offset top weir (B5+C8 | C6–C10)' },
-    { item: 'Weatherproof SS Worktop Tube Collar + Mid-Shelf EPDM Slot', qty: '1 + 1 pc', note: 'Upturned 32 mm flanged benchtop collar sheds washdown/rain; slotted mid-shelf grommet protects B1–B4 tubes' },
-    { item: '20 L HDPE Buckets (Side-Shoulder 90° QD + Breather) & 5 L Drums', qty: '5 + 5 pcs', note: '125 L total; upper-shoulder QDs add 0 mm height (+17 mm bottom / +26 mm top lid clearance)' },
-    { item: 'Input Suction Tubes (10× GRILLSKÄR → Wet Gland)', qty: `${(tubeInfo.inputLenMm / 1000).toFixed(1)} m`, note: 'B1–B4 via mid-shelf rear EPDM slot; all 10 through upturned SS worktop collar' },
-    { item: 'Grouped Output Dosing Tubes + UV Split Corrugated Sleeve', qty: `${(tubeInfo.outputLenMm / 1000).toFixed(1)} m`, note: '10-tube harness at X=-246 mm (14 mm clear of rain hood) → PVC top cap' },
-    { item: '25 mm Metric Poly Line (Tank Shoulder → Ø90 Right Riser)', qty: `${((tubeInfo.tankLineLenMm || 0) / 1000).toFixed(2)} m`, note: 'Tank bulkhead (+688) → Iso (+615) → Y-Strainer (+568) → Tee (-430) → NC Valve (-498) → Riser (-544)' },
+    { item: 'SS Under-Shelf Load Bearers + Leveling Pads (Load Mod)', qty: '2 bearers / 4 pads', note: '36×18 mm front-to-back SS bearers on 4 leveling pads transfer ~84 kg (4×20 L) straight to slab' },
+    { item: '62 mm HDPE Spill / Bund Trays (28.0 L gross ea.) + Louvre Vents', qty: '2 trays + 2 vents', note: 'Exceeds 110% of 20 L bucket (22 L); dual segregated bund trays protect GRILLSKÄR & slab from acid/nutrient spills' },
+    { item: 'Weatherproof SS Worktop Tube Collar + Mid-Shelf EPDM Slot', qty: '1 + 1 pc', note: 'Upturned 32 mm flanged benchtop collar sheds rain; slotted mid-shelf grommet & rear chase prevent kinking' },
+    { item: '20 L HDPE Buckets (Side-Shoulder 90° QD + Breather) & 5 L Drums', qty: '5 + 5 pcs', note: '125 L total; <2 min drip-free swap; strong pH acid/KOH vessels use PP/PVDF/HDPE QDs (zero brass/POM)' },
+    { item: 'Input Suction Tubes (10× GRILLSKÄR → Wet Gland)', qty: `${(tubeInfo.inputLenMm / 1000).toFixed(1)} m`, note: 'Silicone on mineral salts + Norprene/Santoprene/Viton on strong pH acid/KOH channels (U9/U10)' },
+    { item: 'Grouped Output Dosing Tubes + UV Split Corrugated Sleeve', qty: `${(tubeInfo.outputLenMm / 1000).toFixed(1)} m`, note: '10-tube harness at X=-246 mm (14 mm clear of rain hood) → PVC top cap; acid-safe elastomer on U9/U10' },
+    { item: '25 mm Metric Poly Line (10,000 L Tank → 800 L Tactical Tank)', qty: `${((tubeInfo.tankLineLenMm || 0) / 1000).toFixed(2)} m`, note: 'Tank bulkhead (+688) → Iso (+615) → Y-Strainer (+568) → Tee (-430) → NC Valve (-498) → Ø90 Right Riser (-544)' },
     { item: '25 mm Manual Iso Valve, Barrel Union, Mesh Y-Strainer & 4× SS Clips', qty: '1 set', note: 'In tank-shoulder pocket; 4× SS 316 saddle clips along 55 mm rear chase' },
-    { item: '25 mm Supply Tee + 2-Wire Auto-Return NC IP67 Tank Valve', qty: '1 + 1 pc', note: 'Pre-valve tee feeds 4 mm tank suction line; fails closed on Tapo power cut' },
-    { item: 'Mains Tee + Mini Iso + AS/NZS 3500.1 Dual Check + PRV + 4 mm Lines', qty: `${((tubeInfo.feed4mmLenMm || 0) / 1000).toFixed(1)} m`, note: 'Backflow-protected branch drops at X=+496 mm in 41 mm cavity & crosses below SS strut (Y=1005 mm)' },
-    { item: '4 mm Tank Suction Capacitive Dry-Run Sensor (X=-430)', qty: '1 pc', note: 'Triggers automatic mains failover when rainwater tank empties' },
+    { item: '25 mm Supply Tee + 2-Wire Auto-Return NC IP67 Tank Valve', qty: '1 + 1 pc', note: 'Controls 10,000 L → 800 L tactical tank feed; fails closed on Tapo P110 power cut' },
+    { item: 'AS/NZS 3500.1 High-Hazard Mains Air-Gap Break (≥60 mm Tundish + 25 mm Gravity Line)', qty: `${((tubeInfo.mains25mmLenMm || 0) / 1000).toFixed(2)} m`, note: 'Upstream Iso + Dual Check + PRV + 24V NC Valve (Y=2,440 mm) → ≥60 mm visible air gap above 2,150 mm tank → open SS tundish → 25 mm gravity poly to mixing column' },
+    { item: '4 mm Tank Suction Line + Capacitive Dry-Run Sensor (X=-430)', qty: `${((tubeInfo.feed4mmLenMm || 0) / 1000).toFixed(1)} m`, note: 'Triggers automatic mains air-gap failover when 10,000 L rainwater tank runs dry' },
     { item: 'ELV Valve & Capacitive Sensor Cables (→ Dry Cab PG9)', qty: `${((tubeInfo.controlCableLenMm || 0) / 1000).toFixed(2)} m`, note: 'Routed inside 41 mm rear cavity behind pine rails w/ downward drip loops' },
-    { item: 'Strut-Mounted IP55 Box + Tapo P110M & 2× 240 V Extension Leads', qty: `${((tubeInfo.powerLineLenMm || 0) / 1000).toFixed(2)} m`, note: 'SS adapter plate on front of +320 mm strut (zero clash); leads routed in 41 mm cavity w/ drip loops' },
-    { item: '25 mm PVC Outlet Line (Valve Tailpiece → Ø90 Left Riser)', qty: `${((tubeInfo.pvcToCondLenMm || 0) / 1000).toFixed(2)} m`, note: `Valve tailpiece (Y=${Math.round(pvcInfo.tailBotY)} mm) → left poly riser (-576, Y=440 mm)` }
+    { item: 'Strut-Mounted IP55 Box + Tapo P110 & 2× 240 V Extension Leads', qty: `${((tubeInfo.powerLineLenMm || 0) / 1000).toFixed(2)} m`, note: 'Home Assistant orchestrates Tapo P110 AC power switching & hard fail-closed cutoff' },
+    { item: '15 mm Metric Poly Gravity Discharge (Column → 1,000 L Hydroponic Reservoir)', qty: `${((tubeInfo.pvcToCondLenMm || 0) / 1000).toFixed(2)} m`, note: `25×15 reducer below valve (Y=${Math.round(pvcInfo.tailBotY)} mm) → Ø90 conduit left 15 mm poly riser (-576, Y=440 mm) → 1,000 L reservoir` }
   ];
   renderBomList();
 }
@@ -6014,9 +6081,12 @@ function flyToPreset(name) {
   const cabX = EXT_M.chemCabX;
   const cabMidY = EXT_M.chemCabH * 0.52;
   const cabZ = EXT_M.chemCabZ0 + EXT_M.chemCabD * 0.5;
+  const colTopY = EXT_M.pvcColBottomY + extState.pvcColH;
+  const airGapY = Math.max(2360, colTopY + 135);
   const presets = {
     fullwall: { pos: new THREE.Vector3(-5230, 3150, 22000), target: new THREE.Vector3(-5230, 2350, 0) },
     full: { pos: new THREE.Vector3(20, 1780, 5650), target: new THREE.Vector3(20, 1680, 120) },
+    airgap: { pos: new THREE.Vector3(380, airGapY - 120, 2350), target: new THREE.Vector3(320, airGapY - 220, 40) },
     watertank: { pos: new THREE.Vector3(2850, 1900, 5300), target: new THREE.Vector3(2800, 1280, 420) },
     hws: { pos: new THREE.Vector3(-5050, 1550, 4600), target: new THREE.Vector3(-5050, 1180, 180) },
     nbnac: { pos: new THREE.Vector3(-12900, 1550, 6900), target: new THREE.Vector3(-12900, 1050, 120) },
@@ -6184,7 +6254,7 @@ function init() {
     } else if (sel === 'mount' && extCtx.groups.cabinets) {
       box.setFromObject(extCtx.groups.cabinets);
       if (moveTitle) moveTitle.textContent = 'SS Channel & Mount (Up / Down)';
-      if (moveCoord) moveCoord.textContent = `Strut Y=${Math.round(EXT_M.vertBotY)}..${Math.round(EXT_M.vertBotY + 1500)} | Wet=${Math.round(EXT_M.wetBottomY)}`;
+      if (moveCoord) moveCoord.textContent = `Strut Y=${Math.round(EXT_M.vertBotY)}..${Math.round(EXT_M.vertBotY + EXT_M.vertLen)} (2.70m) | Wet=${Math.round(EXT_M.wetBottomY)}`;
       if (moveSlider) { moveSlider.min = -400; moveSlider.max = 900; moveSlider.value = extState.mountOffsetY; }
       if (btnMoveSnap) btnMoveSnap.textContent = 'Above GRILLSKÄR';
     }
